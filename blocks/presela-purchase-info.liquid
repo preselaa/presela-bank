@@ -23,6 +23,9 @@
       {% assign in_stock = true %}
     {% endif %}
   {% endif %}
+  {% if stock_unverified %}
+    <div class="ps-purchase-status" role="status"><span class="ps-stock ps-stock--muted">Supplier availability not confirmed. Contact us before ordering.</span></div>
+  {% endunless %}
   {% unless stock_unverified %}
     <div class="ps-purchase-status" id="ps-status-{{ section.id }}-{{ block.id }}" aria-live="polite" aria-atomic="true">
       {% if in_stock %}
@@ -49,7 +52,7 @@
         {% for type in preferred_types %}{% if enabled_types contains type %}<li>{{ type | payment_type_svg_tag: class: 'ps-payment-logo' }}</li>{% endif %}{% endfor %}
         {% for type in enabled_types %}{% unless preferred_types contains type %}<li>{{ type | payment_type_svg_tag: class: 'ps-payment-logo' }}</li>{% endunless %}{% endfor %}
       </ul>
-    {% elsif block.settings.show_planned_payments or request.design_mode %}
+    {% elsif request.design_mode and block.settings.show_planned_payments %}
       <div class="ps-payment-preview">
         <ul class="ps-purchase-payments" role="list" aria-label="{{ 'presela.product.planned_payments' | t | escape }}">
           {% for type in preferred_types %}<li>{{ type | payment_type_svg_tag: class: 'ps-payment-logo' }}</li>{% endfor %}
@@ -57,13 +60,13 @@
       </div>
     {% endif %}
   {% endif %}
-  {% if block.settings.show_reviews %}
+  {% if block.settings.show_reviews and product.metafields.reviews.rating.value != blank %}
     <div class="ps-product-reviews">
       <h2>{{ block.settings.reviews_heading | escape }}</h2>
       {% if product.metafields.reviews.rating.value != blank %}
         <p>{{ product.metafields.reviews.rating.value.rating }} / {{ product.metafields.reviews.rating.value.scale_max }} · {{ product.metafields.reviews.rating_count.value }} reviews</p>
       {% endif %}
-      {% if block.settings.review_content != blank %}{{ block.settings.review_content }}{% else %}<p>{{ block.settings.empty_reviews | escape }}</p>{% endif %}
+      
     </div>
   {% endif %}
   {% liquid
@@ -77,28 +80,26 @@
     endfor
     assign product_size_guide = product.metafields.custom.size_guide
   %}
+  <div class="ps-product-accordions">
   {% if size_option != blank or product_size_guide.value != blank %}
-    <details class="ps-compact-size">
+    <details class="ps-product-detail">
       <summary>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v3m4-3v5m4-5v3m4-3v5"/></svg>
         <span>{{ block.settings.size_heading | escape }}</span>
-        <span aria-hidden="true" class="ps-compact-size-arrow">⌄</span>
+        <span class="ps-detail-plus" aria-hidden="true"></span>
       </summary>
-      <div class="ps-compact-size-content">
+      <div class="ps-detail-content">
         {% if size_option != blank %}
           <p><strong>Available sizes:</strong> {{ size_option.values | join: ', ' | escape }}</p>
         {% endif %}
         {% if product_size_guide.value != blank %}
           {{ product_size_guide | metafield_tag }}
-        {% elsif block.settings.size_content != blank %}
-          {{ block.settings.size_content }}
         {% else %}
-          <p>Check the product details for fit information. For exact measurements or help choosing a size, <a href="mailto:{{ shop.email | escape }}">contact us</a> before ordering.</p>
+          <p>Exact garment or item measurements are not yet listed. For help confirming fit, <a href="mailto:{{ shop.email | escape }}">contact us</a> before ordering.</p>
         {% endif %}
       </div>
     </details>
   {% endif %}
-  <div class="ps-product-accordions">
     <details class="ps-product-detail">
       <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.8a5 5 0 0 0-7.1 0L12 7.5l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21l8.8-8.1a5 5 0 0 0 0-7.1Z"/></svg><span>{{ block.settings.guarantee_heading | escape }}</span><span class="ps-detail-plus" aria-hidden="true"></span></summary>
       <div class="ps-detail-content">
@@ -132,16 +133,6 @@
   {% endif %}
 </div>
 {% stylesheet %}
-.ps-compact-size{margin:4px 0 12px;font-size:13px;color:#192b60}
-.ps-compact-size summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;min-height:32px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.ps-compact-size summary::-webkit-details-marker{display:none}
-.ps-compact-size summary::marker{content:''}
-.ps-compact-size summary svg{width:19px;height:19px;flex:none}
-.ps-compact-size-arrow{font-size:15px;text-decoration:none;display:inline-block}
-.ps-compact-size[open] .ps-compact-size-arrow{transform:rotate(180deg)}
-.ps-compact-size-content{background:#f5f8fc;border:1px solid #dce5f0;border-radius:9px;padding:12px 14px;margin-top:5px;line-height:1.55;overflow-wrap:anywhere}
-.ps-compact-size-content p{margin:0 0 7px}.ps-compact-size-content p:last-child{margin-bottom:0}.ps-compact-size-content a{text-decoration:underline;text-underline-offset:2px}.ps-compact-size-content table{width:100%;border-collapse:collapse;font-size:12px}.ps-compact-size-content td,.ps-compact-size-content th{padding:6px;border-bottom:1px solid #dce5f0;text-align:left}
-
 .ps-purchase-vip{border-top:1px solid #d9e3f0;padding-top:16px;color:#465e7b;font-size:14px;line-height:1.7}
 .ps-purchase-vip h2{display:flex;align-items:baseline;gap:8px;color:#102c69;font-size:12px;letter-spacing:.12em;line-height:1.5;text-transform:uppercase;font-weight:700;margin:0 0 12px}
 .ps-purchase-vip h2 span{width:7px;height:7px;background:#214f98;flex:none;align-self:center}
