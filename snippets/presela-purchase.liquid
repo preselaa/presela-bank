@@ -158,7 +158,7 @@
           <button type="button" class="ps-bundle-card" data-ps-qty="{{ ps_qty }}"{% if template.suffix == "plush" or template.suffix == "highland-cow" %} data-plush-variant="{{ ps_variant.id }}"{% endif %}{% if i == 2 %} data-ps-default{% endif %} aria-pressed="{% if ps_min == ps_qty %}true{% else %}false{% endif %}">
             <span class="ps-bundle-radio" aria-hidden="true"></span>
             <span class="ps-bundle-copy">
-              <span class="ps-bundle-title-row"><strong>{{ block.settings[title_key] | escape }}</strong>{% if template.suffix == "plush" or template.suffix == "highland-cow" or template.suffix == "sun-kissed-sweatshirt" or template.suffix == "pearl-necklace" or template.suffix == "cat-paw-projection" or template.suffix == "cyber-truck-speaker" or template.suffix == "squirrel-dog-toy" or template.suffix == "christian-mug" %}<span class="ps-plush-low-stock">Low Stock</span>{% endif %}{{ ps_save_tags }}</span>
+              <span class="ps-bundle-title-row"><strong>{{ block.settings[title_key] | escape }}</strong>{{ ps_save_tags }}</span>
               {% if template.suffix == 'rose-gift-box' %}
                 <span class="ps-rose-sub">Rose box + heart necklace</span><span class="ps-rose-stock">Limited stock</span>
               {% elsif template.suffix == 'pearl-necklace' %}

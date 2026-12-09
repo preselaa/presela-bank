@@ -256,7 +256,7 @@
                 "title_2": "Our Guarantee",
                 "answer_2": "<p>We offer a 30-day money-back guarantee.</p>",
                 "title_3": "Shipping & Delivery",
-                "answer_3": "<p>All orders ship within 24 hours. Delivery takes 3–5 days for all orders.</p>",
+                "answer_3": "<p>All orders ship within 24 hours. Delivery takes 8–15 days for all orders.</p>",
                 "text_color": "#19376A",
                 "divider_color": "#D6E7F0"
               }
@@ -383,7 +383,7 @@
           "type": "question",
           "settings": {
             "question": "When will my order ship?",
-            "answer": "<p>All orders ship within 24 hours. Delivery takes 3–5 days for all orders.</p>",
+            "answer": "<p>All orders ship within 24 hours. Delivery takes 8–15 days for all orders.</p>",
             "policy": "shipping",
             "link_text": "View shipping policy"
           }

@@ -534,7 +534,7 @@
           "type": "question",
           "settings": {
             "question": "When will my order ship?",
-            "answer": "<p>All orders ship within 24 hours. Delivery takes 3–5 days for all orders.</p>",
+            "answer": "<p>All orders ship within 24 hours. Delivery takes 8–15 days for all orders.</p>",
             "open_by_default": false,
             "policy": "shipping",
             "link_text": "View shipping policy"

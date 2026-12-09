@@ -198,7 +198,7 @@
                 "presela_notice_rule": "#bcdce4",
                 "presela_fulfillment": false,
                 "presela_stock_text": "In stock",
-                "presela_dispatch_text": "Ships out in 1 business day",
+                "presela_dispatch_text": "Ships within 48–72 hours",
                 "presela_backorder_text": "Available to order",
                 "presela_unavailable_text": "Out of stock",
                 "inventory_threshold": 10,
@@ -239,8 +239,8 @@
                 "presela_faq_target": true,
                 "presela_full_width": true,
                 "presela_delivery_estimate": true,
-                "presela_delivery_label": "Order now for estimated delivery by:",
-                "presela_delivery_days": 4,
+                "presela_delivery_label": "Order now for estimated delivery:",
+                "presela_delivery_days": 8,
                 "presela_bundle_choices": true,
                 "presela_subscription_choices": true,
                 "presela_bundle_heading": "Choose your quantity",
@@ -277,7 +277,8 @@
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-end": 0,
+                "presela_delivery_days_max": 15
               },
               "blocks": {
                 "quantity": {
@@ -322,7 +323,7 @@
                 "singular_text": "person bought this in the last hour",
                 "plural_text": "people bought this in the last hour",
                 "stock_text": "In stock",
-                "dispatch_text": "Ships within 24 hours"
+                "dispatch_text": "Ships within 48–72 hours"
               },
               "blocks": {}
             },
@@ -364,7 +365,7 @@
                 "title_2": "Our Guarantee",
                 "answer_2": "<p>We offer a 30-day money-back guarantee.</p>",
                 "title_3": "Shipping & Delivery",
-                "answer_3": "<p>All orders ship within 24 hours. Shipping takes 5 to 8 days for all orders.</p>",
+                "answer_3": "<p>All orders ships within 48–72 hours. Delivery takes 8–15 days for all orders.</p>",
                 "title_4": "",
                 "answer_4": "",
                 "title_5": "",
@@ -422,7 +423,7 @@
           "type": "question",
           "settings": {
             "question": "When will my order ship?",
-            "answer": "<p>All orders ship within 24 hours. Delivery takes 5–8 days for all orders.</p>",
+            "answer": "<p>All orders ships within 48–72 hours. Delivery takes 8–15 days for all orders.</p>",
             "open_by_default": false,
             "policy": "shipping",
             "link_text": "View shipping policy"
@@ -461,7 +462,7 @@
         "purchase_link": "",
         "purchase_button_color": "#19376a",
         "purchase_button_text": "#ffffff",
-        "purchase_shipping_text": "Ships within 24 hours",
+        "purchase_shipping_text": "Ships within 48–72 hours",
         "eyebrow": "",
         "heading": "Frequently asked questions",
         "introduction": "",

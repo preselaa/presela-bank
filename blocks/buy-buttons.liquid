@@ -241,7 +241,7 @@
                 data-days="5"
                 data-requires-eligible
               {% else %}
-                data-days="{{ block_settings.presela_delivery_days }}"
+                data-days="{{ block_settings.presela_delivery_days }}"{% if block_settings.presela_delivery_days_max > block_settings.presela_delivery_days %} data-days-max="{{ block_settings.presela_delivery_days_max }}"{% endif %}
               {% endif %}
               data-skip-node-update
               {% if can_add_to_cart and variant.requires_shipping %}
@@ -503,6 +503,15 @@
         const today = new Date();
         const deliveryDate = new Date(today);
         deliveryDate.setDate(today.getDate() + Number(this.dataset.days));
+        if (this.dataset.daysMax) {
+          const latest = new Date(today);
+          latest.setDate(today.getDate() + Number(this.dataset.daysMax));
+          const fmt = new Intl.DateTimeFormat(document.documentElement.lang || 'en', { month: 'short', day: 'numeric' });
+          dateElement.dateTime = latest.toISOString().slice(0, 10);
+          dateElement.textContent = `${fmt.format(deliveryDate)} – ${fmt.format(latest)}`;
+          this.hidden = false;
+          return;
+        }
 
         const month = String(deliveryDate.getMonth() + 1).padStart(2, '0');
         const day = String(deliveryDate.getDate()).padStart(2, '0');
@@ -538,6 +547,7 @@
     {"type": "checkbox", "id": "presela_delivery_estimate", "label": "Show delivery estimate above Add to cart", "default": false},
     {"type": "text", "id": "presela_delivery_label", "label": "Delivery estimate text", "default": "Order now for estimated delivery by", "visible_if": "{{ block.settings.presela_delivery_estimate }}"},
     {"type": "range", "id": "presela_delivery_days", "label": "Estimated calendar days", "min": 1, "max": 30, "step": 1, "default": 4, "visible_if": "{{ block.settings.presela_delivery_estimate }}"},
+    {"type": "range", "id": "presela_delivery_days_max", "label": "Latest estimated calendar days (0 = single date)", "min": 0, "max": 30, "step": 1, "default": 0, "visible_if": "{{ block.settings.presela_delivery_estimate }}"},
     {
       "type": "header",
       "content": "Presela purchase options"
