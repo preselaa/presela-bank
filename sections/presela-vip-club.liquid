@@ -1,6 +1,6 @@
 {% liquid
   assign vip_url = section.settings.collection.url | default: '/collections/vip-shop'
-  assign portal_url = section.settings.portal_url | default: settings.presela_reign_portal_url | default: '/pages/cancel-membership'
+  assign portal_url = section.settings.portal_url | default: settings.presela_reign_portal_url | default: 'https://membership.presela.com'
   assign membership = section.settings.membership_product | default: all_products['presela-vip-membership']
   assign member_variant = membership.selected_or_first_available_variant
   assign active_member = false

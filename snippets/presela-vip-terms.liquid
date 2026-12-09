@@ -1,0 +1,34 @@
+{%- doc -%}
+  Presela VIP subscription disclosure, shown next to every button that adds or pays for the membership.
+  @param {string} [id_suffix] - unique suffix for the consent checkbox id
+  @param {boolean} [consent] - render the required, unchecked consent checkbox
+  @param {string} [form_id] - id of the form the checkbox belongs to
+{%- enddoc -%}
+{%- liquid
+  assign vip = all_products['presela-vip-membership']
+  assign vip_price = vip.selected_or_first_available_variant.price | default: 2999 | money_with_currency
+  assign cid = 'ps-vip-consent-' | append: id_suffix
+-%}
+<div class="ps-vip-terms" data-ps-vip-terms>
+  <p class="ps-vip-terms__price"><strong>Presela VIP Membership: {{ vip_price }} every 28 days</strong></p>
+  <p>Includes 50% off eligible VIP merchandise, free standard shipping on VIP orders and access to members-only products.</p>
+  <p>Your membership renews automatically and you are charged {{ vip_price }} every 28 days until you cancel. Cancel anytime online at <a href="https://membership.presela.com" target="_blank" rel="noopener">membership.presela.com</a>, by email at <a href="mailto:support@presela.com">support@presela.com</a> or by phone at +1 (888) 837-1163. Buying other products never enrolls you.</p>
+  <p class="ps-vip-terms__links"><a href="/pages/subscription-policy">Subscription Policy</a> · <a href="/pages/terms-of-service">Terms of Service</a> · <a href="/pages/refund-policy">Refund Policy</a></p>
+  {%- if consent -%}
+    <label class="ps-vip-terms__consent" for="{{ cid }}">
+      <input type="checkbox" id="{{ cid }}" data-ps-vip-consent required{% if form_id != blank %} form="{{ form_id }}"{% endif %} name="attributes[VIP subscription consent]" value="Agreed: {{ vip_price | strip_html }} every 28 days until canceled">
+      <span>I agree to the Presela VIP Membership: I will be charged {{ vip_price }} every 28 days until I cancel. I have read the Subscription Policy and Terms of Service.</span>
+    </label>
+    <p class="ps-vip-terms__error" data-ps-vip-consent-error hidden role="alert">Please tick the box to agree to the membership terms.</p>
+  {%- endif -%}
+</div>
+{% stylesheet %}
+  .ps-vip-terms{display:grid;gap:6px;margin:12px 0;padding:12px 14px;border:1px solid #c9dbef;border-radius:10px;background:#f4f8fd;color:#19376a;font-size:13px;line-height:1.45;text-align:left}
+  .ps-vip-terms p{margin:0}
+  .ps-vip-terms a{color:#102c69;text-decoration:underline}
+  .ps-vip-terms__price{font-size:14px}
+  .ps-vip-terms__links{font-size:12px}
+  .ps-vip-terms__consent{display:flex;gap:10px;align-items:flex-start;margin-top:4px;padding:10px;border:1px solid #102c69;border-radius:8px;background:#fff;cursor:pointer;font-weight:600}
+  .ps-vip-terms__consent input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:#102c69}
+  .ps-vip-terms__error{color:#b42318;font-weight:700}
+{% endstylesheet %}

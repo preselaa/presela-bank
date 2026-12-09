@@ -25,6 +25,15 @@ class PreselaVipCart extends HTMLElement {
     const button = event.target.closest('button');
     if (!button || this.#pending) return;
 
+    const consent = this.parentElement?.querySelector('[data-ps-vip-consent]');
+    const consentError = this.parentElement?.querySelector('[data-ps-vip-consent-error]');
+    if (consent && !consent.checked) {
+      if (consentError) consentError.hidden = false;
+      consent.focus();
+      return;
+    }
+    if (consentError) consentError.hidden = true;
+
     this.#pending = true;
     button.setAttribute('aria-disabled', 'true');
     this.setAttribute('aria-busy', 'true');

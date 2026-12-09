@@ -276,14 +276,18 @@
   {% if cart_product_handles contains 'presela-vip-cart-test' %}
     <p class="cart-primary-typography">Remove the unavailable item to continue to checkout.</p>
   {% else %}
+    {% if cart_product_handles contains 'presela-vip-membership' %}
+      {% render 'presela-vip-terms', id_suffix: 'cart', consent: true %}
+    {% endif %}
     <button
       type="submit"
       id="checkout"
       class="cart__checkout-button button"
       name="checkout"
-      {% if cart == empty %}
+      {% if cart == empty or cart_product_handles contains 'presela-vip-membership' %}
         disabled
       {% endif %}
+      {% if cart_product_handles contains 'presela-vip-membership' %}data-ps-vip-gated{% endif %}
       form="cart-form"
     >
       <span class="button-text">
@@ -313,6 +317,31 @@
     {% if ps_payment_icons != blank %}<div class="ps-payment ps-checkout-payments" aria-label="Accepted payment methods">{{ ps_payment_icons }}</div>{% endif %}
   {% endif %}
 </div>
+
+{% if cart_product_handles contains 'presela-vip-membership' %}
+<script>
+  (function () {
+    function sync(root) {
+      root.querySelectorAll('.cart__ctas').forEach(function (ctas) {
+        var box = ctas.querySelector('[data-ps-vip-consent]');
+        var btn = ctas.querySelector('[data-ps-vip-gated]');
+        if (!box || !btn) return;
+        btn.disabled = !box.checked;
+        var err = ctas.querySelector('[data-ps-vip-consent-error]');
+        if (err && box.checked) err.hidden = true;
+      });
+    }
+    if (!window.__psVipConsentBound) {
+      window.__psVipConsentBound = true;
+      document.addEventListener('change', function (e) {
+        if (e.target.matches && e.target.matches('[data-ps-vip-consent]')) sync(document);
+      });
+      new MutationObserver(function () { sync(document); }).observe(document.documentElement, { childList: true, subtree: true });
+    }
+    sync(document);
+  })();
+</script>
+{% endif %}
 
 {% stylesheet %}
   .ps-cart-savings-message {

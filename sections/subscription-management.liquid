@@ -1,5 +1,5 @@
 {% liquid
-  assign ps_portal_link = section.settings.portal_url | default: settings.presela_reign_portal_url | default: '/pages/cancel-membership'
+  assign ps_portal_link = section.settings.portal_url | default: settings.presela_reign_portal_url | default: 'https://membership.presela.com'
 %}
 <style>
   #shopify-section-{{ section.id }} .ps-portal {

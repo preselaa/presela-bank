@@ -14,7 +14,7 @@
       "settings": {
         "interval": "every 28 days",
         "renewal": "$29.99 is charged when you enroll and every 28 days after that. Your membership renews automatically until you cancel. Buying a product alone never enrolls you.",
-        "support_copy": "<p>You can cancel any time on our <a href=\"/pages/cancel-membership\">cancel membership page</a>. Read the full <a href=\"/pages/subscription-policy\">subscription policy</a>.</p>",
+        "support_copy": "<p>You can cancel any time on our <a href=\"https://membership.presela.com\">cancel membership page</a>. Read the full <a href=\"/pages/subscription-policy\">subscription policy</a>.</p>",
         "benefits_heading": "Everything you get with VIP"
       },
       "blocks": {
@@ -58,7 +58,7 @@
             "icon": "account",
             "heading": "Cancel anytime",
             "description": "No contracts. Manage or cancel your membership online in a few clicks.",
-            "link": "/pages/cancel-membership",
+            "link": "https://membership.presela.com",
             "link_label": "Manage membership"
           }
         },
@@ -80,7 +80,7 @@
           "type": "question",
           "settings": {
             "question": "How do I manage or cancel my membership?",
-            "answer": "<p>Visit the <a href=\"/pages/cancel-membership\">membership portal</a> and use your membership email. If you need help, <a href=\"#vip-cancellation\">contact support</a>.</p>"
+            "answer": "<p>Visit the <a href=\"https://membership.presela.com\">membership portal</a> and use your membership email. If you need help, <a href=\"#vip-cancellation\">contact support</a>.</p>"
           }
         }
       },

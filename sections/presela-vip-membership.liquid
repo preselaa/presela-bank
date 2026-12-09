@@ -36,6 +36,7 @@
       <div class="ps-vip__intro">{{ section.settings.intro }}</div>
       <div class="ps-vip__actions">
         {% if cart_available %}
+          {% render 'presela-vip-terms', id_suffix: section.id, consent: true %}
           <presela-vip-cart
             data-variant="{{ membership_variant.id }}"
             data-selling-plan="{{ membership_plan.id }}"
