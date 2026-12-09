@@ -45,7 +45,6 @@
             role="list"
           >
             {% for link in block_settings.menu.links %}
-{%- if link.url contains 'vip-collection' -%}{%- unless customer and customer.tags contains 'presela-vip-active' -%}{%- continue -%}{%- endunless -%}{%- endif -%}
               <li>
                 <a
                   href="{{ link.url }}"
@@ -94,7 +93,6 @@
 
     {% capture children %}
       {% for link in block_settings.menu.links %}
-{%- if link.url contains 'vip-collection' -%}{%- unless customer and customer.tags contains 'presela-vip-active' -%}{%- continue -%}{%- endunless -%}{%- endif -%}
         <li
           class="menu-list__list-item"
           on:blur="/deactivate"

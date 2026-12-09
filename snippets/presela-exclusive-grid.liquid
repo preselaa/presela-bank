@@ -6,7 +6,8 @@
     </div>
     {% assign exclusive_count = 0 %}
     <div class="ps-exclusive-grid">
-      {% for item in collection.products %}
+      {% for pass in (1..2) %}{% for item in collection.products %}
+        {% if pass == 1 and item.featured_image == blank %}{% continue %}{% endif %}{% if pass == 2 and item.featured_image != blank %}{% continue %}{% endif %}
         {% if item.tags contains 'presela-vip-only' or item.tags contains 'vip-only' %}
           {% assign exclusive_count = exclusive_count | plus: 1 %}
           <article class="ps-exclusive-card">
@@ -38,7 +39,7 @@
             </div>
           </article>
         {% endif %}
-      {% endfor %}
+      {% endfor %}{% endfor %}
     </div>
     {% if exclusive_count == 0 %}
       <p>New VIP pieces are coming soon.</p>
@@ -50,6 +51,11 @@
   .ps-exclusive-price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:6px 0 10px;color:#19376a;font-size:15px}
   .ps-exclusive-price s{color:#6b7280;font-size:13px}
   .ps-exclusive-save{background:#19376a;color:#fff;border-radius:4px;padding:2px 6px;font-size:11px;font-weight:700}
+  .ps-exclusive-info{display:flex;flex-direction:column;gap:12px;padding:14px 14px 16px}
+  .ps-exclusive-info h3{margin:0}
+  .ps-exclusive-info .ps-vip-price-box{margin:0}
+  .ps-exclusive-info .ps-vip-form{padding:0;margin-top:auto}
   .ps-exclusive-info .ps-vip-add{width:100%}
+  .ps-exclusive-grid{gap:16px}
 </style>
 <script type="module" src="{{ 'product-form.js' | asset_url }}"></script>

@@ -110,7 +110,6 @@
             {% assign first_accordion_open = false %}
             {% assign animation_index = 0 %}
             {%- for link in linklist.links -%}
-{%- if link.url contains 'vip-collection' -%}{%- unless customer and customer.tags contains 'presela-vip-active' -%}{%- continue -%}{%- endunless -%}{%- endif -%}
               {% assign animation_index = animation_index | plus: 1 %}
               <li
                 style="--menu-drawer-animation-index: {{ animation_index }};"
@@ -264,7 +263,6 @@
             {%- endcomment -%}
             {% assign animation_index = 0 %}
             {%- for link in linklist.links -%}
-{%- if link.url contains 'vip-collection' -%}{%- unless customer and customer.tags contains 'presela-vip-active' -%}{%- continue -%}{%- endunless -%}{%- endif -%}
               {% assign animation_index = animation_index | plus: 1 %}
               <li
                 class="menu-drawer__list-item"
