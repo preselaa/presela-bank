@@ -12,10 +12,11 @@
     {% form 'product', vip_product %}
       <input type="hidden" name="id" ref="variantId" value="{{ vip_variant.id }}">
       {% if vip_plan != blank %}<input type="hidden" name="selling_plan" value="{{ vip_plan.selling_plan.id }}">{% endif %}
-      <input type="hidden" name="properties[Billing terms]" value="$29.99 every 28 days, renews until canceled">
+      <input type="hidden" name="properties[Billing terms]" value="10-day free trial, then $29.99 USD every 28 days until canceled">
       <input type="hidden" name="quantity" value="1">
       {% render 'presela-vip-terms', id_suffix: 'join', consent: true %}
       <button type="submit" class="ps-member-primary ps-member-join">Add to Cart <span aria-hidden="true">→</span></button>
+      <p class="ps-vip-terms-under">10-day free trial, then {{ all_products['presela-vip-membership'].price | default: 2999 | money }} USD every 28 days until canceled. Cancel anytime at <a href="https://membership.presela.com" target="_blank" rel="noopener">membership.presela.com</a>.</p>
       <span ref="liveRegion" class="visually-hidden" aria-live="polite"></span>
       <span ref="addToCartTextError" class="hidden ps-member-form-error" role="alert"></span>
     {% endform %}
@@ -26,3 +27,5 @@
     <p id="ps-vip-join-status-{{ section.id }}" class="ps-vip-billing-status" role="status" hidden>Membership checkout is not ready yet. Please try again later.</p>
   </div>
 {% endif %}
+
+<style>.ps-vip-terms-under{margin:8px 0 0;font-size:12px;line-height:1.4;color:#19376a;text-align:center}.ps-vip-terms-under a{color:inherit;text-decoration:underline}</style>

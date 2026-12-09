@@ -12,8 +12,8 @@
     "main": {
       "type": "presela-vip-membership",
       "settings": {
-        "interval": "every 28 days",
-        "renewal": "$29.99 is charged when you enroll and every 28 days after that. Your membership renews automatically until you cancel. Buying a product alone never enrolls you.",
+        "interval": "every 28 days after a 10-day free trial",
+        "renewal": "Start with a 10-day free trial. If you don't cancel, you are charged $29.99 USD on day 10 and every 28 days after that until you cancel. Buying a product alone never enrolls you.",
         "support_copy": "<p>You can cancel any time on our <a href=\"https://membership.presela.com\">cancel membership page</a>. Read the full <a href=\"/pages/subscription-policy\">subscription policy</a>.</p>",
         "benefits_heading": "Everything you get with VIP"
       },
@@ -66,7 +66,7 @@
           "type": "question",
           "settings": {
             "question": "How does billing work?",
-            "answer": "<p>Presela VIP is optional. You pay $29.99 when you enroll, then $29.99 every 28 days until you cancel. Buying a regular product never signs you up.</p>"
+            "answer": "<p>Presela VIP is optional. You start with a 10-day free trial. If you don't cancel, you pay $29.99 on day 10, then $29.99 every 28 days until you cancel. Cancel before the trial ends and you pay nothing for the membership. Buying a regular product never signs you up.</p>"
           }
         },
         "faq_access": {

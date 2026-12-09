@@ -10,14 +10,15 @@
   assign cid = 'ps-vip-consent-' | append: id_suffix
 -%}
 <div class="ps-vip-terms" data-ps-vip-terms>
-  <p class="ps-vip-terms__price"><strong>Presela VIP Membership: {{ vip_price }} every 28 days</strong></p>
-  <p>Includes 50% off eligible VIP merchandise, free standard shipping on VIP orders and access to members-only products.</p>
-  <p>Your membership renews automatically and you are charged {{ vip_price }} every 28 days until you cancel. Cancel anytime online at <a href="https://membership.presela.com" target="_blank" rel="noopener">membership.presela.com</a>, by email at <a href="mailto:support@presela.com">support@presela.com</a> or by phone at +1 (888) 837-1163. Buying other products never enrolls you.</p>
+  <p class="ps-vip-terms__price"><strong>Presela VIP Membership: 10-day free trial, then {{ vip_price }} every 28 days</strong></p>
+  <p><strong>What's included:</strong> 50% off eligible VIP merchandise, free standard shipping on VIP orders and access to members-only products.</p>
+  <p><strong>How billing works:</strong> Your free trial starts today and nothing is charged for the membership during the 10 days. If you don't cancel, you will be charged {{ vip_price }} on day 10, and then {{ vip_price }} every 28 days until you cancel. Your membership renews automatically.</p>
+  <p><strong>How to cancel:</strong> Cancel anytime online at <a href="https://membership.presela.com" target="_blank" rel="noopener">membership.presela.com</a>, by email at <a href="mailto:support@presela.com">support@presela.com</a> or by phone at +1 (888) 837-1163. Cancel before your trial ends and you won't be charged. Buying other products never enrolls you.</p>
   <p class="ps-vip-terms__links"><a href="/pages/subscription-policy">Subscription Policy</a> · <a href="/pages/terms-of-service">Terms of Service</a> · <a href="/pages/refund-policy">Refund Policy</a></p>
   {%- if consent -%}
     <label class="ps-vip-terms__consent" for="{{ cid }}">
-      <input type="checkbox" id="{{ cid }}" data-ps-vip-consent required{% if form_id != blank %} form="{{ form_id }}"{% endif %} name="attributes[VIP subscription consent]" value="Agreed: {{ vip_price | strip_html }} every 28 days until canceled">
-      <span>I agree to the Presela VIP Membership: I will be charged {{ vip_price }} every 28 days until I cancel. I have read the Subscription Policy and Terms of Service.</span>
+      <input type="checkbox" id="{{ cid }}" data-ps-vip-consent required{% if form_id != blank %} form="{{ form_id }}"{% endif %} name="attributes[VIP subscription consent]" value="Agreed: 10-day free trial, then {{ vip_price | strip_html }} every 28 days until canceled">
+      <span>I agree to the Presela VIP Membership. After my 10-day free trial, I will be charged {{ vip_price }}, then {{ vip_price }} every 28 days until I cancel. I have read the Subscription Policy and Terms of Service.</span>
     </label>
     <p class="ps-vip-terms__error" data-ps-vip-consent-error hidden role="alert">Please tick the box to agree to the membership terms.</p>
   {%- endif -%}
