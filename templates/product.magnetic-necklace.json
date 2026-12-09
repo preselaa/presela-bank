@@ -265,7 +265,7 @@
                 "title_2": "Our Guarantee",
                 "answer_2": "<p>We offer a 30-day money-back guarantee.</p>",
                 "title_3": "Shipping & Delivery",
-                "answer_3": "<p>All orders ship within 24 hours. Delivery takes 3\u20135 days for all orders.</p>",
+                "answer_3": "<p>All orders ship within 24 hours. Delivery takes 3–5 days for all orders.</p>",
                 "text_color": "#19376A",
                 "divider_color": "#D6E7F0"
               }
@@ -280,18 +280,11 @@
                 "text_color": "#19376A"
               }
             },
-            "presela_shop_notice": {
-              "type": "custom-liquid",
-              "name": "Shopping notice",
-              "settings": {
-                "custom_liquid": "{% if product.handle == 'leopard-jelly-cat' %}\n<aside aria-labelledby=\"presela-low-stock-heading\" style=\"display:grid;grid-template-columns:22px minmax(0,1fr);gap:11px;align-items:start;padding:12px 14px;border:2px dashed #fff;border-radius:9px;background:#fceaea;color:#171717;font-size:.875rem;line-height:1.4\">\n  <span aria-hidden=\"true\" style=\"display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border:2px solid #fff;border-radius:50%;background:#c62347;color:#fff;font-size:.875rem;font-weight:800;line-height:1\">i</span>\n  <div>\n    <strong id=\"presela-low-stock-heading\" style=\"display:block;margin-bottom:3px;font-size:.95rem\">WARNING: Low Stock Notice</strong>\n    <p style=\"margin:0\">This product sold out 12 times last year. We encourage you to take advantage of the limited time sale and buy now. PS: Only available here, don\u2019t buy fakes on Amazon/eBay</p>\n  </div>\n</aside>\n{% else %}\n<aside aria-label=\"Shopping notice\" style=\"display:grid;grid-template-columns:17px minmax(0,1fr);gap:9px;align-items:start;padding:11px 13px;border:1px dashed #ce9693;border-radius:9px;background:#fff0ef;color:#713b36;font-size:.825rem;line-height:1.45\">\n  <span aria-hidden=\"true\" style=\"display:grid;place-items:center;width:17px;height:17px;margin-top:2px;border-radius:50%;background:#ab4038;color:#fff;font-size:.72rem;font-weight:800;line-height:1\">!</span>\n  <div><strong style=\"display:block;margin-bottom:2px;color:#8b3029;font-size:.875rem\">Watch Out For Cheap Replicas</strong>Our brand guarantees the highest quality, and our products are loved by thousands.</div>\n</aside>\n{% endif %}"
-              }
-            },
             "presela_review_summary": {
               "type": "custom-liquid",
               "name": "Trustpilot review banner",
               "settings": {
-                "custom_liquid": "<div class=\"presela-plush-trustpilot\" style=\"margin:0 0 -9px;width:100%;max-width:100%;position:relative;top:3px\"><img src=\"{{ '694f5e8f83f9_trustpilot-50000-customers_4.png' | file_url }}\" alt=\"Trustpilot \u2014 50k+ Satisfied Customers\" width=\"1388\" height=\"113\" loading=\"eager\" style=\"display:block;width:100%;max-width:285px;height:auto;object-fit:contain;object-position:left center\"></div>"
+                "custom_liquid": "<div class=\"presela-plush-trustpilot\" style=\"margin:0 0 -9px;width:100%;max-width:100%;position:relative;top:3px\"><img src=\"{{ '694f5e8f83f9_trustpilot-50000-customers_4.png' | file_url }}\" alt=\"Trustpilot — 50k+ Satisfied Customers\" width=\"1388\" height=\"113\" loading=\"eager\" style=\"display:block;width:100%;max-width:285px;height:auto;object-fit:contain;object-position:left center\"></div>"
               }
             }
           },
@@ -303,7 +296,6 @@
             "buy_buttons_eYQEYi",
             "presela_dispatch_status",
             "presela_payment",
-            "presela_shop_notice",
             "presela_product_dropdowns"
           ]
         },
@@ -333,7 +325,7 @@
     "presela_promise": {
       "type": "custom-liquid",
       "settings": {
-        "custom_liquid": "<style>\n#shopify-section-{{ section.id }},#shopify-section-{{ section.id }}>.section{width:100%;min-width:0;max-width:100%}\n.ps-promise{width:100%;max-width:700px;min-width:0;box-sizing:border-box;margin:0 auto;border:1.5px solid #19376a;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#f2f6fc,#fff);color:#19376a;text-align:center}\n.ps-promise *{box-sizing:border-box}\n.ps-promise__ribbon{background:#19376a;color:#fff;font-size:11px;letter-spacing:.22em;font-weight:650;padding:10px 8px;text-transform:uppercase}\n.ps-promise__body{padding:20px 16px 16px}\n.ps-promise__shield{display:grid;place-items:center;margin:0 auto 12px;width:58px;height:58px;border-radius:50%;border:2px dashed #bdd5e9;background:#e7f1fa;color:#19376a}\n.ps-promise__shield svg{width:29px;height:29px}\n.ps-promise__tag{display:inline-block;border-radius:999px;padding:5px 13px;background:#19376a;color:#fff;font-size:11px;font-weight:600}\n.ps-promise h2{font-size:clamp(22px,4.5vw,28px);font-weight:650;line-height:1.2;margin:12px 0 8px;color:#19376a}\n.ps-promise p{font-size:14px;line-height:1.55;margin:0 auto;color:#465872;max-width:550px}\n.ps-promise__rows{display:grid;gap:8px;margin:18px 0 0;padding:0;list-style:none;text-align:left}\n.ps-promise__rows li{display:flex;align-items:center;gap:10px;border:1px solid #dce7f0;border-radius:8px;background:#fff;padding:10px 12px;font-size:13px;line-height:1.4}\n.ps-promise__check{display:grid;place-items:center;background:#19376a;color:#fff;border-radius:5px;width:23px;height:23px;flex:none;font-weight:bold}\n.ps-promise__foot{margin-top:15px!important;font-size:12px!important;font-style:italic}\n.ps-promise__foot a{color:#19376a;text-decoration:underline}\n@media(max-width:600px){.ps-promise__body{padding:16px 12px 14px}.ps-promise__rows{margin-top:14px}.ps-promise__rows li{padding:9px 10px}}\n</style>\n<div class=\"ps-promise\">\n<div class=\"ps-promise__ribbon\">Our Promise To You</div>\n<div class=\"ps-promise__body\">\n<div class=\"ps-promise__shield\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2 3.5 5.5v6.2c0 4.8 3.5 8.1 8.5 10.3 5-2.2 8.5-5.5 8.5-10.3V5.5L12 2Z\"/><path d=\"m8.2 12 2.5 2.5 5.1-5.2\"/></svg></div>\n<span class=\"ps-promise__tag\">30-Day Money Back Guarantee</span>\n<h2>Love It or Your Money Back</h2>\n{% if product.handle == 'leopard-jelly-cat' %}<p>If you don\u2019t love it, send it back within 30 days and we\u2019ll refund you.</p>{% else %}<p>We're confident you'll love your purchase. If you're not satisfied, our 30-day money-back guarantee applies in accordance with our return policy.</p>{% endif %}\n<ul class=\"ps-promise__rows\"><li><span class=\"ps-promise__check\" aria-hidden=\"true\">\u2713</span>30-day money-back guarantee</li><li><span class=\"ps-promise__check\" aria-hidden=\"true\">\u2713</span>Refunds for eligible returns</li><li><span class=\"ps-promise__check\" aria-hidden=\"true\">\u2713</span>Contact our support team for help</li></ul>\n<p class=\"ps-promise__foot\">Your satisfaction is our priority.</p>\n</div></div>",
+        "custom_liquid": "<style>\n#shopify-section-{{ section.id }},#shopify-section-{{ section.id }}>.section{width:100%;min-width:0;max-width:100%}\n.ps-promise{width:100%;max-width:700px;min-width:0;box-sizing:border-box;margin:0 auto;border:1.5px solid #19376a;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#f2f6fc,#fff);color:#19376a;text-align:center}\n.ps-promise *{box-sizing:border-box}\n.ps-promise__ribbon{background:#19376a;color:#fff;font-size:11px;letter-spacing:.22em;font-weight:650;padding:10px 8px;text-transform:uppercase}\n.ps-promise__body{padding:20px 16px 16px}\n.ps-promise__shield{display:grid;place-items:center;margin:0 auto 12px;width:58px;height:58px;border-radius:50%;border:2px dashed #bdd5e9;background:#e7f1fa;color:#19376a}\n.ps-promise__shield svg{width:29px;height:29px}\n.ps-promise__tag{display:inline-block;border-radius:999px;padding:5px 13px;background:#19376a;color:#fff;font-size:11px;font-weight:600}\n.ps-promise h2{font-size:clamp(22px,4.5vw,28px);font-weight:650;line-height:1.2;margin:12px 0 8px;color:#19376a}\n.ps-promise p{font-size:14px;line-height:1.55;margin:0 auto;color:#465872;max-width:550px}\n.ps-promise__rows{display:grid;gap:8px;margin:18px 0 0;padding:0;list-style:none;text-align:left}\n.ps-promise__rows li{display:flex;align-items:center;gap:10px;border:1px solid #dce7f0;border-radius:8px;background:#fff;padding:10px 12px;font-size:13px;line-height:1.4}\n.ps-promise__check{display:grid;place-items:center;background:#19376a;color:#fff;border-radius:5px;width:23px;height:23px;flex:none;font-weight:bold}\n.ps-promise__foot{margin-top:15px!important;font-size:12px!important;font-style:italic}\n.ps-promise__foot a{color:#19376a;text-decoration:underline}\n@media(max-width:600px){.ps-promise__body{padding:16px 12px 14px}.ps-promise__rows{margin-top:14px}.ps-promise__rows li{padding:9px 10px}}\n</style>\n<div class=\"ps-promise\">\n<div class=\"ps-promise__ribbon\">Our Promise To You</div>\n<div class=\"ps-promise__body\">\n<div class=\"ps-promise__shield\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2 3.5 5.5v6.2c0 4.8 3.5 8.1 8.5 10.3 5-2.2 8.5-5.5 8.5-10.3V5.5L12 2Z\"/><path d=\"m8.2 12 2.5 2.5 5.1-5.2\"/></svg></div>\n<span class=\"ps-promise__tag\">30-Day Money Back Guarantee</span>\n<h2>Love It or Your Money Back</h2>\n{% if product.handle == 'leopard-jelly-cat' %}<p>If you don’t love it, send it back within 30 days and we’ll refund you.</p>{% else %}<p>We're confident you'll love your purchase. If you're not satisfied, our 30-day money-back guarantee applies in accordance with our return policy.</p>{% endif %}\n<ul class=\"ps-promise__rows\"><li><span class=\"ps-promise__check\" aria-hidden=\"true\">✓</span>30-day money-back guarantee</li><li><span class=\"ps-promise__check\" aria-hidden=\"true\">✓</span>Refunds for eligible returns</li><li><span class=\"ps-promise__check\" aria-hidden=\"true\">✓</span>Contact our support team for help</li></ul>\n<p class=\"ps-promise__foot\">Your satisfaction is our priority.</p>\n</div></div>",
         "section_width": "page-width",
         "padding-block-start": 20,
         "padding-block-end": 24
@@ -370,7 +362,7 @@
           "type": "question",
           "settings": {
             "question": "When will my order ship?",
-            "answer": "<p>All orders ship within 24 hours. Delivery takes 3\u20135 days.</p>",
+            "answer": "<p>All orders ship within 24 hours. Delivery takes 3–5 days.</p>",
             "policy": "shipping",
             "link_text": "View shipping policy"
           }
@@ -455,7 +447,7 @@
         "magic_heading": "Watch the magnetic magic happen",
         "photo_heading": "See the set up close",
         "apart_heading": "Apart in life, together forever",
-        "apart_copy": "<p>Life gets busy. Distance happens. The people you laugh with, cry with, and never want to lose can still feel close.</p><p>These three celestial pendants \u2014 star, moon, and sun \u2014 magnetically connect into one circle. Each person wears their own chain. Apart, every piece is a reminder. Together, they click back into one.</p><p>Give them a gift they will actually keep.</p>",
+        "apart_copy": "<p>Life gets busy. Distance happens. The people you laugh with, cry with, and never want to lose can still feel close.</p><p>These three celestial pendants — star, moon, and sun — magnetically connect into one circle. Each person wears their own chain. Apart, every piece is a reminder. Together, they click back into one.</p><p>Give them a gift they will actually keep.</p>",
         "moment_heading": "The magnetic moment that changes everything",
         "moment_copy": "<p>The moment they realize it is not just jewelry. It is a reminder that no matter where life takes you, you still find your way back to each other.</p><p>When they are struggling, celebrating, or just want to feel close, they can touch their pendant and know their people are with them.</p>",
         "love_heading": "Here's why you'll love it",

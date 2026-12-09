@@ -12,9 +12,6 @@
   if product.handle == 'presela-vip-membership' or product.handle == 'shipping-protection' or product.tags contains 'presela-vip-only' or product.tags contains 'vip-only'
     assign show_offer = false
   endif
-  if customer and customer.tags contains 'presela-vip-active'
-    assign show_offer = false
-  endif
   assign vip_price = vip_variant.price | money_with_currency
 -%}
 {%- if show_offer -%}
