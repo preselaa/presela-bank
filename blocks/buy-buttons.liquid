@@ -255,6 +255,7 @@
               <span>{{ block_settings.presela_delivery_label | escape }} <time></time></span>
             </presela-delivery-estimate>
           {% endif %}
+          {% render 'presela-vip-offer' %}
 
           {% content_for 'block',
             type: 'add-to-cart',
