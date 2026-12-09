@@ -113,16 +113,8 @@
                 class="cart-drawer__content"
                 aria-label="{{ 'accessibility.cart' | t }}"
               >
-                <presela-cart-review class="ps-cart-ribbon">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                  <span>Your cart is reserved for <b data-review-time>05:00</b></span>
-                </presela-cart-review>
                 <scroll-hint class="cart-drawer__items">
-                  {% render 'cart-products', context: 'drawer' %}
-                  {% if settings.presela_cart_stock_notice and settings.presela_cart_stock_count > 0 %}
-                    <div class="ps-cart-stock-notice">
-                      <span class="ps-cart-stock-dot" aria-hidden="true"></span>
-                      <strong>Hurry, there {% if settings.presela_cart_stock_count == 1 %}is{% else %}are{% endif %} only {{ settings.presela_cart_stock_count }} left!</strong>
+                  {% render 'cart-products', context: 'drawer' %} only {{ settings.presela_cart_stock_count }} left!</strong>
                     </div>
                   {% endif %}
                 </scroll-hint>

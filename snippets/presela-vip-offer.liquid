@@ -12,7 +12,7 @@
   if product.handle == 'presela-vip-membership' or product.handle == 'shipping-protection' or product.tags contains 'presela-vip-only' or product.tags contains 'vip-only'
     assign show_offer = false
   endif
-  assign vip_price = vip_variant.price | money_with_currency
+  assign vip_price = '$29.99 USD'
 -%}
 {%- if show_offer -%}
   <presela-vip-offer class="ps-vip-offer" data-variant="{{ vip_variant.id }}" data-consent="Agreed: 10-day free trial, then {{ vip_price | strip_html }} every 28 days until canceled">

@@ -295,7 +295,7 @@
       </span>
     </button>
 
-    {% if cart_product_handles contains 'presela-vip-membership' %}<p class="ps-vip-terms-under">10-day free trial, then {{ all_products['presela-vip-membership'].price | default: 2999 | money }} USD every 28 days until canceled. Cancel anytime at <a href="https://membership.presela.com" target="_blank" rel="noopener">membership.presela.com</a>.</p><style>.ps-vip-terms-under{margin:8px 0 0;font-size:12px;line-height:1.4;color:#19376a;text-align:center}.ps-vip-terms-under a{color:inherit;text-decoration:underline}</style>{% endif %}
+    {% if cart_product_handles contains 'presela-vip-membership' %}<p class="ps-vip-terms-under">10-day free trial, then $29.99 USD every 28 days until canceled. Cancel anytime at <a href="https://membership.presela.com" target="_blank" rel="noopener">membership.presela.com</a>.</p><style>.ps-vip-terms-under{margin:8px 0 0;font-size:12px;line-height:1.4;color:#19376a;text-align:center}.ps-vip-terms-under a{color:inherit;text-decoration:underline}</style>{% endif %}
     {% liquid
       assign ps_payment_types = shop.enabled_payment_types
       if settings.presela_checkout_payment_types != blank
