@@ -2,7 +2,7 @@
   <section class="ps-wrap ps-exclusive-shop" aria-labelledby="ps-exclusive-heading">
     <div class="ps-exclusive-heading">
       <h2 id="ps-exclusive-heading">VIP-only products</h2>
-      <p>Exclusive Presela designs for active VIP members.</p>
+      <p>Members-only Presela pieces at half price. Ready to order.</p>
     </div>
     {% assign exclusive_count = 0 %}
     <div class="ps-exclusive-grid">
@@ -20,10 +20,20 @@
             </div>
             <div class="ps-exclusive-info">
               <h3>{{ item.title | escape }}</h3>
-              {% if item.tags contains 'design-development' or item.tags contains 'sourcing-pending' %}
-                <p class="ps-exclusive-status">Design preview · Not available for purchase</p>
+              {% assign ps_v = item.selected_or_first_available_variant %}
+              <p class="ps-exclusive-price"><strong>{{ ps_v.price | money }}</strong>{% if ps_v.compare_at_price > ps_v.price %} <s>{{ ps_v.compare_at_price | money }}</s> <span class="ps-exclusive-save">50% off</span>{% endif %}</p>
+              {% if item.available %}
+                <product-form-component data-product-id="{{ item.id }}" data-quantity-default="1" class="ps-vip-form" on:submit="/handleSubmit">
+                  {% form 'product', item %}
+                    <input type="hidden" name="id" ref="variantId" value="{{ ps_v.id }}">
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="ps-vip-add">Add to cart</button>
+                    <span ref="liveRegion" class="visually-hidden" aria-live="polite"></span>
+                    <span ref="addToCartTextError" class="hidden" role="alert"></span>
+                  {% endform %}
+                </product-form-component>
               {% else %}
-                <p class="ps-exclusive-status">Member-exclusive design</p>
+                <p class="ps-exclusive-status">Sold out</p>
               {% endif %}
             </div>
           </article>
@@ -35,3 +45,11 @@
     {% endif %}
   </section>
 {% endif %}
+
+<style>
+  .ps-exclusive-price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:6px 0 10px;color:#19376a;font-size:15px}
+  .ps-exclusive-price s{color:#6b7280;font-size:13px}
+  .ps-exclusive-save{background:#19376a;color:#fff;border-radius:4px;padding:2px 6px;font-size:11px;font-weight:700}
+  .ps-exclusive-info .ps-vip-add{width:100%}
+</style>
+<script type="module" src="{{ 'product-form.js' | asset_url }}"></script>

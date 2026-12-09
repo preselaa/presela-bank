@@ -64,7 +64,7 @@
             </li>
           {% endfor %}
         {% else %}
-          {% for product in products limit: limit %}{%- comment %}<locksmith:f07f>{% endcomment -%}{%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}{%- comment %}</locksmith:f07f>{% endcomment -%}{% if product.handle == 'shipping-protection' %}{% continue %}{% endif %}
+          {% for product in products limit: limit %}{%- if product.tags contains 'presela-vip-only' or product.tags contains 'vip-only' -%}{%- unless customer and customer.tags contains 'presela-vip-active' -%}{%- continue -%}{%- endunless -%}{%- endif -%}{%- comment %}<locksmith:f07f>{% endcomment -%}{%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}{%- comment %}</locksmith:f07f>{% endcomment -%}{% if product.handle == 'shipping-protection' %}{% continue %}{% endif %}
             <li
               class="predictive-search-results__card predictive-search-results__card--product"
               ref="recentlyViewedItems[]"
@@ -92,7 +92,7 @@
       {% liquid
         assign limit = limit | default: 8
       %}
-      {% for product in products limit: limit %}{%- comment %}<locksmith:2636>{% endcomment -%}{%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}{%- comment %}</locksmith:2636>{% endcomment -%}{% if product.handle == 'shipping-protection' %}{% continue %}{% endif %}
+      {% for product in products limit: limit %}{%- if product.tags contains 'presela-vip-only' or product.tags contains 'vip-only' -%}{%- unless customer and customer.tags contains 'presela-vip-active' -%}{%- continue -%}{%- endunless -%}{%- endif -%}{%- comment %}<locksmith:2636>{% endcomment -%}{%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}{%- comment %}</locksmith:2636>{% endcomment -%}{% if product.handle == 'shipping-protection' %}{% continue %}{% endif %}
         <li
           class="predictive-search-results__card predictive-search-results__card--product"
           ref="resultsItems[]"

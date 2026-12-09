@@ -1170,8 +1170,20 @@ window.addEventListener('pageshow', function (e) {
         data-template="{{ template }}"
       >
         {% capture ps_page_content %}{{ content_for_layout }}{% endcapture %}
-        {% if template.name == 'product' and product.tags contains 'presela-vip-only' or template.name == 'product' and product.tags contains 'vip-only' %}
-          <div class="ps-exclusive-route"><h1>VIP-only collection</h1><p>Exclusive designs are available through the VIP Collection.</p><a href="/collections/vip-collection">Go to VIP Collection</a></div>
+        {% liquid
+          assign ps_is_vip = false
+          if customer and customer.tags contains 'presela-vip-active'
+            assign ps_is_vip = true
+          endif
+          assign ps_vip_item = false
+          if template.name == 'product'
+            if product.tags contains 'presela-vip-only' or product.tags contains 'vip-only'
+              assign ps_vip_item = true
+            endif
+          endif
+        %}
+        {% if ps_vip_item and ps_is_vip == false %}
+          <div class="ps-exclusive-route"><h1>For Presela VIP members</h1><p>This item is part of the members-only VIP Collection. Sign in with your VIP account to shop it, or learn about the membership.</p><a href="{{ routes.account_login_url }}">Sign in</a> <a href="/pages/vip-club">About Presela VIP</a></div>
         {% elsif template.name == "product" and product.handle == "presela-vip-membership" %}
           {% render "presela-vip-product" %}
         {% elsif template.name == "collection" and collection.handle == "vip-collection" %}
