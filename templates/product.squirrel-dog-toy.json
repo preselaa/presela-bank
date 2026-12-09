@@ -188,29 +188,6 @@
                 "price_tVjtKg"
               ]
             },
-            "presela_stock_notice": {
-              "type": "product-inventory",
-              "name": "Stock notice above options",
-              "settings": {
-                "presela_stock_notice": true,
-                "presela_notice_low": "LOW STOCK - SELLING FAST",
-                "presela_notice_available": "LOW STOCK - SELLING FAST",
-                "presela_notice_rule": "#ffc9a3",
-                "presela_fulfillment": false,
-                "presela_stock_text": "In stock",
-                "presela_dispatch_text": "Ships within 48–72 hours",
-                "presela_backorder_text": "Available to order",
-                "presela_unavailable_text": "Out of stock",
-                "inventory_threshold": 10,
-                "show_inventory_quantity": true,
-                "text_color": "#151515",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
             "variant_picker_R3rGDr": {
               "type": "variant-picker",
               "settings": {
@@ -437,7 +414,6 @@
           },
           "block_order": [
             "group_icgrde",
-            "presela_stock_notice",
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
             "presela_dispatch_status",

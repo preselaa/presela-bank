@@ -261,13 +261,6 @@
               "settings": {
                 "custom_liquid": "{% assign rr = closest.product.metafields.reviews.rating.value %}{% assign rc = closest.product.metafields.reviews.rating_count.value %}{% if rr != blank and rc > 0 %}<div class=\"ps-rating-row\" style=\"display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.3;font-size:13px;margin:0 0 2px;color:#222\"><span aria-hidden=\"true\" style=\"display:inline-flex;align-items:center;gap:3px;flex:none\">{% assign ps_star_art = 'data:image/webp;base64,UklGRtIBAABXRUJQVlA4IMYBAACwCgCdASoqACoAPkUajEQioaGVWq4AKAREtABi++tO3XhL6AHlcexT+1/pVPFq4OxdbOL9JKfSKRjY/+eFGFxKcUaXCqWbgeaiCypAPY3P1N8i352VkWbEH/Fu3rQAAP4UsQtAwdb//9zNUB//91Jex//uqYH//dqmeTuF5Dc+0ZMl7lCTOo/s//xMTIlxGTpxUzudHD9FCSk8a1MMWhRyJIToOODnJQJ1c4PX4rgemdSoGWUGvynYvODwC/NUT8jSQ/vkmDf37zCBjjGKzj/mJjq4mLU/d8czk/hZZUYuzec9DqME++YtdGXNag+m3P2d8/f/VhdqshPAN7n/2tHtttJ0MY3BxCq+esB/+h8H3kNSMLkMuKNsVSs39tffQ1hFmQFi/lF1As1xaL7Qcr+uNYy2u5i67HD0UJ6UuDZZLY7RbKhK4hvf7iZlv82Msf/JWkz6Ny3jyX9c9J5BSP/8Wz53y6JkB/nL/aT6kLry3ke1Kw/ySYutIqr4RFzeX2YoctnpydE4M+w5FQeXbYtwiPWo0oFxZfzGNWatHaU5nuJzFiNzYJEep90yb1Zd3B/Y0TEZdmcpa/xf0FlrYHAz/npaeYAA' %}{% for i in (1..5) %}<img src=\"{{ ps_star_art }}\" alt=\"\" width=\"18\" height=\"18\" style=\"display:block;width:18px;height:18px;border-radius:0;object-fit:contain\">{% endfor %}</span><span>{{ rr.rating }}/{{ rr.scale_max }} · {{ rc }} Customer Reviews</span></div>{% else %}<a href=\"#customer-reviews\" class=\"ps-rating-row\" style=\"display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.3;font-size:13px;margin:0 0 2px;color:#222;text-decoration:none\"><span aria-hidden=\"true\" style=\"display:inline-flex;align-items:center;gap:3px;flex:none\">{% assign ps_star_art = 'data:image/webp;base64,UklGRtIBAABXRUJQVlA4IMYBAACwCgCdASoqACoAPkUajEQioaGVWq4AKAREtABi++tO3XhL6AHlcexT+1/pVPFq4OxdbOL9JKfSKRjY/+eFGFxKcUaXCqWbgeaiCypAPY3P1N8i352VkWbEH/Fu3rQAAP4UsQtAwdb//9zNUB//91Jex//uqYH//dqmeTuF5Dc+0ZMl7lCTOo/s//xMTIlxGTpxUzudHD9FCSk8a1MMWhRyJIToOODnJQJ1c4PX4rgemdSoGWUGvynYvODwC/NUT8jSQ/vkmDf37zCBjjGKzj/mJjq4mLU/d8czk/hZZUYuzec9DqME++YtdGXNag+m3P2d8/f/VhdqshPAN7n/2tHtttJ0MY3BxCq+esB/+h8H3kNSMLkMuKNsVSs39tffQ1hFmQFi/lF1As1xaL7Qcr+uNYy2u5i67HD0UJ6UuDZZLY7RbKhK4hvf7iZlv82Msf/JWkz6Ny3jyX9c9J5BSP/8Wz53y6JkB/nL/aT6kLry3ke1Kw/ySYutIqr4RFzeX2YoctnpydE4M+w5FQeXbYtwiPWo0oFxZfzGNWatHaU5nuJzFiNzYJEep90yb1Zd3B/Y0TEZdmcpa/xf0FlrYHAz/npaeYAA' %}{% for i in (1..5) %}<img src=\"{{ ps_star_art }}\" alt=\"\" width=\"18\" height=\"18\" style=\"display:block;width:18px;height:18px;border-radius:0;object-fit:contain\">{% endfor %}</span><span>1,100+ Customer Reviews</span></a>{% endif %}"
               }
-            },
-            "presela_shop_notice": {
-              "type": "custom-liquid",
-              "name": "Low stock notice",
-              "settings": {
-                "custom_liquid": "<aside aria-labelledby=\"presela-low-stock-heading\" style=\"display:grid;grid-template-columns:22px minmax(0,1fr);gap:11px;align-items:start;padding:12px 14px;border:2px dashed #fff;border-radius:9px;background:#fceaea;color:#171717;font-size:.875rem;line-height:1.4\">\n  <span aria-hidden=\"true\" style=\"display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border:2px solid #fff;border-radius:50%;background:#c62347;color:#fff;font-size:.875rem;font-weight:800;line-height:1\">i</span>\n  <div>\n    <strong id=\"presela-low-stock-heading\" style=\"display:block;margin-bottom:3px;font-size:.95rem\">WARNING: Low Stock Notice</strong>\n    <p style=\"margin:0\">This product sold out 12 times last year. We encourage you to take advantage of the limited time sale and buy now. PS: Only available here, don’t buy fakes on Amazon/eBay</p>\n  </div>\n</aside>"
-              }
             }
           },
           "block_order": [
@@ -276,7 +269,6 @@
             "buy_buttons_eYQEYi",
             "presela_dispatch_status",
             "presela_payment",
-            "presela_shop_notice",
             "presela_product_dropdowns"
           ]
         },

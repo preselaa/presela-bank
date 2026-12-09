@@ -29,36 +29,7 @@
     </label>
     <p class="ps-vip-offer__status" data-ps-vip-offer-status role="status" aria-live="polite"></p>
   </presela-vip-offer>
-  <script>
-    if (!customElements.get('presela-vip-offer')) {
-      customElements.define('presela-vip-offer', class extends HTMLElement {
-        connectedCallback() {
-          const box = this.querySelector('[data-ps-vip-offer-toggle]');
-          const status = this.querySelector('[data-ps-vip-offer-status]');
-          const root = (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
-          const id = Number(this.dataset.variant);
-          fetch(root + 'cart.js').then(r => r.json()).then(c => { box.checked = c.items.some(i => i.variant_id === id); }).catch(() => {});
-          box.addEventListener('change', async () => {
-            box.disabled = true; status.textContent = '';
-            try {
-              if (box.checked) {
-                const r = await fetch(root + 'cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ items: [{ id, quantity: 1, properties: { 'Subscription consent': this.dataset.consent } }] }) });
-                if (!r.ok) throw new Error();
-                status.textContent = 'Presela VIP added to your cart.';
-              } else {
-                const r = await fetch(root + 'cart/change.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ id: String(id), quantity: 0 }) });
-                if (!r.ok) throw new Error();
-                status.textContent = 'Presela VIP removed from your cart.';
-              }
-              document.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true }));
-            } catch (e) {
-              box.checked = !box.checked; status.textContent = 'Something went wrong. Please try again.';
-            } finally { box.disabled = false; }
-          });
-        }
-      });
-    }
-  </script>
+  <script type="module" src="{{ 'presela-vip-offer.js' | asset_url }}"></script>
   <style>
     .ps-vip-offer{display:grid;gap:8px;margin:4px 0 12px;padding:14px;border:1.5px solid #c9dbef;border-radius:12px;background:#f4f8fd;color:#19376a;font-size:13px;line-height:1.45;text-align:left}
     .ps-vip-offer__title{margin:0;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;font-size:15px}

@@ -233,18 +233,6 @@
                 "gap": 10
               }
             },
-            "presela_stock_notice": {
-              "type": "product-inventory",
-              "name": "Stock notice above options",
-              "settings": {
-                "presela_stock_notice": true,
-                "presela_notice_low": "LOW STOCK - SELLING FAST",
-                "presela_notice_available": "LOW STOCK - SELLING FAST",
-                "presela_notice_rule": "#BCDCE4",
-                "inventory_threshold": 10,
-                "text_color": "#19376A"
-              }
-            },
             "presela_product_dropdowns": {
               "type": "presela-product-dropdowns",
               "settings": {
@@ -291,7 +279,6 @@
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
             "presela_payment",
-            "presela_stock_notice",
             "presela_product_dropdowns",
             "presela_dispatch_status",
             "presela_review_summary",

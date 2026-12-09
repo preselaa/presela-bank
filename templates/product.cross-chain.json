@@ -222,13 +222,6 @@
                 "divider_color": "#D6E7F0"
               }
             },
-            "presela_chain_stock": {
-              "type": "custom-liquid",
-              "name": "Stock message",
-              "settings": {
-                "custom_liquid": "<p class=\"presela-chain-stock\">Low stock - 16 units left</p>\n<style>\n.presela-chain-stock{display:flex;align-items:center;gap:12px;margin:0;color:#19376a;font-size:.82rem;font-weight:750;line-height:1.3;letter-spacing:.04em;text-align:center;text-transform:uppercase}\n.presela-chain-stock::before,.presela-chain-stock::after{content:'';height:2px;background:#bdd9e3;flex:1}\n</style>\n<style>\n  sticky-add-to-cart[data-product-id=\"15543383752932\"] .sticky-add-to-cart__bar {border-color:#c5dce8;box-shadow:0 8px 28px #19376a20}\n  sticky-add-to-cart[data-product-id=\"15543383752932\"] .sticky-add-to-cart__title::after {\n    content:\"Buy 1 Get 1 Free\"; display:block; width:fit-content; margin-top:3px; padding:2px 7px;\n    border-radius:4px; color:#19376a; background:#e7f2f8; font-size:.6875rem; font-weight:750; line-height:1.35;\n  }\n  sticky-add-to-cart[data-product-id=\"15543383752932\"] .sticky-add-to-cart__button {background:#19376a;color:#fff}\n</style>"
-              }
-            },
             "count": {
               "type": "custom-liquid",
               "name": "Customer review stars",
@@ -253,13 +246,6 @@
                 "text_color": "#19376A"
               }
             },
-            "notice": {
-              "type": "custom-liquid",
-              "name": "Low stock notice",
-              "settings": {
-                "custom_liquid": "<aside aria-labelledby=\"presela-low-stock-heading\" style=\"display:grid;grid-template-columns:22px minmax(0,1fr);gap:11px;align-items:start;padding:12px 14px;border:2px dashed #fff;border-radius:9px;background:#fceaea;color:#171717;font-size:.875rem;line-height:1.4\">\n  <span aria-hidden=\"true\" style=\"display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border:2px solid #fff;border-radius:50%;background:#c62347;color:#fff;font-size:.875rem;font-weight:800;line-height:1\">i</span>\n  <div>\n    <strong id=\"presela-low-stock-heading\" style=\"display:block;margin-bottom:3px;font-size:.95rem\">WARNING: Low Stock Notice</strong>\n    <p style=\"margin:0\">This product sold out 12 times last year. We encourage you to take advantage of the limited time sale and buy now. PS: Only available here, don’t buy fakes on Amazon/eBay</p>\n  </div>\n</aside>"
-              }
-            },
             "material": {
               "type": "variant-picker",
               "settings": {
@@ -278,12 +264,10 @@
             "count",
             "group_icgrde",
             "intro",
-            "presela_chain_stock",
             "material",
             "buy_buttons_eYQEYi",
             "presela_dispatch_status",
             "presela_payment",
-            "notice",
             "presela_product_dropdowns"
           ]
         },
