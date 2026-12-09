@@ -1,0 +1,213 @@
+{% doc %}
+  Renders the Rat Plush bundle cards inside the existing Shopify product form.
+  @param {product} product - Rat Plush with its Buy 1, Buy 2 and Buy 3 variants
+  @param {section} section - Product section used to scope the picker IDs
+{% enddoc %}
+
+{% liquid
+  assign rat_colors = 'Brown,Gray,White' | split: ','
+  assign offer_image = product.featured_image
+%}
+
+<presela-rat-bundle class="ps-rat-bundle" data-product-id="{{ product.id }}">
+  <input type="hidden" name="quantity" value="1">
+  <fieldset class="ps-rat-options">
+    <legend class="visually-hidden">Choose your bundle</legend>
+    {% for count in (1..3) %}
+      {% liquid
+        assign offer_name = 'Buy ' | append: count
+        assign offer_variants = product.variants | where: 'option1', offer_name
+        assign available_offer = offer_variants | where: 'available', true | first
+        assign offer = available_offer | default: offer_variants.first
+        assign extra_colors = offer.option3 | split: ' + '
+      %}
+      <div class="ps-rat-option">
+        <input type="radio" name="presela_rat_offer" id="ps-rat-{{ section.id }}-{{ count }}" value="{{ count }}"{% if count == 2 %} checked{% endif %}>
+        <div class="ps-rat-panel">
+          {% if count == 2 %}
+            <span class="ps-bundle-popular" aria-label="Most Popular">
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0c.9 4.9 3.1 7.1 8 8-4.9.9-7.1 3.1-8 8C7.1 11.1 4.9 8.9 0 8 4.9 7.1 7.1 4.9 8 0Z"/></svg>
+                <span class="ps-bundle-popular-text"><span>Most</span><span>Popular</span></span>
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0c.9 4.9 3.1 7.1 8 8-4.9.9-7.1 3.1-8 8C7.1 11.1 4.9 8.9 0 8 4.9 7.1 7.1 4.9 8 0Z"/></svg>
+              </span>
+          {% elsif count == 3 %}
+            <span class="ps-rat-badge">Best Value</span>
+          {% endif %}
+          <label class="ps-rat-row{% unless offer_image %} ps-rat-row--no-image{% endunless %}" for="ps-rat-{{ section.id }}-{{ count }}">
+            <span class="ps-rat-radio" aria-hidden="true"></span>
+            {% if offer_image %}
+              {{ offer_image | image_url: width: 140 | image_tag: class: 'ps-rat-thumb', alt: '', width: 48, height: 48 }}
+            {% endif %}
+            <span class="ps-rat-label">
+              <strong>Buy {{ count }}</strong>
+              <small>{{ count }} Rat Plushie{% if count > 1 %}s{% endif %}</small>
+            </span>
+            <span class="ps-rat-price-stack">
+              <strong class="ps-rat-price">{{ offer.price | money }}</strong>
+              {% if offer.compare_at_price > offer.price %}
+                <small class="ps-rat-saving">Save {{ offer.compare_at_price | minus: offer.price | money }}</small>
+              {% endif %}
+            </span>
+          </label>
+
+          {% for slot in (1..count) %}
+            {% liquid
+              assign default_color = offer.option2
+              if slot > 1
+                assign extra_index = slot | minus: 2
+                assign default_color = extra_colors[extra_index]
+              endif
+            %}
+            <div class="ps-rat-design">
+              <label for="ps-rat-color-{{ section.id }}-{{ count }}-{{ slot }}">
+                {% if count == 1 %}Color{% else %}Rat {{ slot }} color{% endif %}
+              </label>
+              <select id="ps-rat-color-{{ section.id }}-{{ count }}-{{ slot }}" data-rat-color>
+                {% for color in rat_colors %}
+                  <option value="{{ color }}"{% if color == default_color %} selected{% endif %}>{{ color }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          {% endfor %}
+
+          <template data-rat-price>
+            {% render 'price', product_resource: product, show_sale_price_first: true, presela_main_price: true, bundle_price: offer.price, bundle_compare_price: offer.compare_at_price %}
+          </template>
+          <template data-rat-sticky-price>
+            {% render 'price', product_resource: product, show_sale_price_first: true, bundle_price: offer.price, bundle_compare_price: offer.compare_at_price %}
+          </template>
+        </div>
+      </div>
+    {% endfor %}
+  </fieldset>
+  <p class="ps-rat-error" data-rat-error role="status" hidden>This color combination is unavailable. Please choose another combination.</p>
+  <span class="visually-hidden" data-rat-status aria-live="polite"></span>
+  <script type="application/json" data-rat-variants>
+    [
+      {% for variant in product.variants %}
+        {"id":{{ variant.id | json }},"options":{{ variant.options | json }},"available":{{ variant.available | json }}}{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  </script>
+</presela-rat-bundle>
+
+<style>
+  .ps-rat-bundle{display:block;width:100%;color:var(--ps-navy,#19376a)}
+  .presela-theme product-form-component:has(.ps-rat-bundle) presela-delivery-estimate.presela-delivery-estimate[data-eligible]:not([hidden]){margin-block-start:12px}
+  .ps-rat-options{margin:0;padding:0;border:0;min-width:0;display:grid;gap:14px}
+  .ps-rat-option{position:relative;min-width:0}
+  .ps-rat-option>input{position:absolute;opacity:0;width:1px;height:1px}
+  .ps-rat-panel{position:relative;display:block;border:1px solid #bcd4e4;border-radius:12px;background:#fff;padding:15px 12px;min-width:0}
+  .ps-rat-option>input:checked+.ps-rat-panel{border-color:#19376a;box-shadow:0 0 0 1px #19376a,0 0 0 4px #e3edf7;background:#edf5fa}
+  .ps-rat-option>input:focus-visible+.ps-rat-panel{outline:3px solid #19376a;outline-offset:4px}
+  .ps-rat-option:has(.ps-bundle-popular){margin-top:6px}
+  .ps-rat-bundle .ps-rat-panel .ps-bundle-popular{top:-18px;right:7px;width:89px;min-height:32px;height:32px;padding:3px 12px;z-index:2;transform:rotate(3deg);box-sizing:border-box;box-shadow:0 2px 0 #102443,0 3px 5px #19376A20}
+  .ps-rat-bundle .ps-bundle-popular-text{font-size:13px;transform:rotate(-3deg)}
+  .ps-rat-bundle .ps-bundle-popular svg:nth-of-type(1){left:7px;top:13px;width:8px;height:8px}
+  .ps-rat-bundle .ps-bundle-popular svg:nth-of-type(2){right:7px;top:9px;width:10px;height:10px}
+  .ps-rat-bundle .ps-bundle-popular::before{top:2px;right:23px}
+  .ps-rat-bundle .ps-bundle-popular::after{bottom:2px;right:23px}
+  .ps-rat-badge{position:absolute;top:-9px;right:11px;border-radius:5px;background:#19376a;color:#fff;font-size:10px;font-weight:800;line-height:1.2;padding:4px 8px;white-space:nowrap}
+  .ps-rat-row{display:grid;grid-template-columns:20px 48px minmax(0,1fr) auto;align-items:center;gap:9px;cursor:pointer}
+  .ps-rat-row.ps-rat-row--no-image{grid-template-columns:20px minmax(0,1fr) auto}
+  .ps-rat-radio{width:20px;height:20px;border:1.5px solid #829eb8;border-radius:50%;background:#fff;display:grid;place-items:center}
+  .ps-rat-option>input:checked+.ps-rat-panel .ps-rat-radio::after{content:'';width:11px;height:11px;background:#19376a;border-radius:50%}
+  .ps-rat-thumb{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:7px}
+  .ps-rat-label{display:grid;gap:3px;line-height:1.25}
+  .ps-rat-label strong{font-size:17px;font-weight:800;color:#19376a}
+  .ps-rat-label small{font-size:12px;color:#586b82}
+  .ps-rat-price-stack{display:grid;justify-items:end;gap:2px;white-space:nowrap}
+  .ps-rat-price{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+  .ps-rat-saving{font-size:12px;line-height:1.2;color:#586b82}
+  .ps-rat-design{display:none;margin-top:12px;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;font-size:13px;font-weight:700}
+  .ps-rat-option>input:checked+.ps-rat-panel .ps-rat-design{display:grid}
+  .ps-rat-design select{width:100%;min-width:0;min-height:44px;padding:9px 12px;border:1px solid #bcd4e4;border-radius:7px;background:#fff;color:#19376a;font:inherit}
+  .ps-rat-error{margin:12px 0 0;color:#a81838;font-size:13px}
+  .ps-rat-error[hidden]{display:none}
+  @media(max-width:360px){
+    .ps-rat-row{grid-template-columns:16px 36px minmax(0,1fr) auto;gap:6px}
+    .ps-rat-thumb{width:36px;height:36px}
+    .ps-rat-radio{width:16px;height:16px}
+    .ps-rat-price,.ps-rat-label strong{font-size:15px}
+  }
+</style>
+
+<script>
+  if (!customElements.get('presela-rat-bundle')) {
+    customElements.define('presela-rat-bundle', class extends HTMLElement {
+      connectedCallback() {
+        const form = this.closest('form');
+        if (!form || this.listeners) return;
+
+        this.listeners = new AbortController();
+        const { signal } = this.listeners;
+        const variants = JSON.parse(this.querySelector('[data-rat-variants]').textContent);
+        const section = this.closest('.shopify-section');
+        const variantInput = form.querySelector('input[name="id"]');
+        const mainPrice = section?.querySelector(
+          'product-price.presela-main-product-price[data-product-id="' + this.dataset.productId + '"] [ref="priceContainer"]'
+        );
+        const sticky = section?.querySelector('sticky-add-to-cart');
+        const stickyPrice = sticky?.querySelector('.sticky-add-to-cart__price');
+        const stickyTitle = sticky?.querySelector('.sticky-add-to-cart__variant');
+        const stickyButton = sticky?.querySelector('.sticky-add-to-cart__button');
+        let renderedPanel;
+
+        const syncSelection = (announce = false) => {
+          const selected = this.querySelector('input[type="radio"]:checked');
+          const panel = selected.closest('.ps-rat-option');
+          const colors = Array.from(panel.querySelectorAll('[data-rat-color]'), select => select.value);
+          const bundle = 'Buy ' + selected.value;
+          const additionalColors = colors.slice(1).sort().join(' + ') || 'None';
+          const variant = variants.find(({ options }) =>
+            options[0] === bundle && options[1] === colors[0] && options[2] === additionalColors
+          );
+          const available = Boolean(variant?.available);
+          const variantId = available ? String(variant.id) : '';
+          const label = bundle + ' / ' + colors.join(', ');
+
+          variantInput.value = variantId;
+          this.querySelector('[data-rat-error]').hidden = available;
+          const button = form.querySelector('add-to-cart-component button[type="submit"]');
+          if (button) button.disabled = !available;
+          if (sticky) {
+            sticky.dataset.variantAvailable = String(available);
+            sticky.dataset.currentVariantId = variantId;
+            if (stickyTitle) stickyTitle.textContent = label;
+            if (stickyButton) stickyButton.disabled = !available;
+          }
+
+          if (panel !== renderedPanel) {
+            const price = panel.querySelector('[data-rat-price]').content.querySelector('[ref="priceContainer"]');
+            if (mainPrice && price) mainPrice.replaceChildren(...price.cloneNode(true).childNodes);
+            if (stickyPrice) {
+              stickyPrice.replaceChildren(panel.querySelector('[data-rat-sticky-price]').content.cloneNode(true));
+            }
+            renderedPanel = panel;
+          }
+
+          if (announce) this.querySelector('[data-rat-status]').textContent = available ? label : '';
+          return available;
+        };
+
+        this.addEventListener('change', () => syncSelection(true), { signal });
+        form.addEventListener('submit', event => {
+          if (!syncSelection()) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        }, { capture: true, signal });
+
+        syncSelection();
+        requestAnimationFrame(() => {
+          if (!signal.aborted) syncSelection();
+        });
+      }
+
+      disconnectedCallback() {
+        this.listeners?.abort();
+        this.listeners = undefined;
+      }
+    });
+  }
+</script>

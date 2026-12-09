@@ -1,0 +1,36 @@
+<section class="ps-specs" style="--ps-specs-ink: {{ block.settings.text_color }};" {{ block.shopify_attributes }}>
+  {% if block.settings.heading != blank %}<h2>{{ block.settings.heading | escape }}</h2>{% endif %}
+  <dl>
+    {% for i in (1..8) %}
+      {% assign l = 'label_' | append: i %}{% assign v = 'value_' | append: i %}
+      {% if block.settings[l] != blank %}<div><dt>{{ block.settings[l] | escape }}</dt><dd>{{ block.settings[v] | escape }}</dd></div>{% endif %}
+    {% endfor %}
+  </dl>
+</section>
+{% stylesheet %}
+.ps-specs{color:var(--ps-specs-ink,#19376a);margin:18px 0;border:1px solid #dce5ee;border-radius:14px;padding:18px 16px}
+.ps-specs h2{font-size:clamp(20px,2.6vw,24px);font-weight:800;line-height:1.2;text-align:center;margin:0 0 10px}
+.ps-specs dl{margin:0}
+.ps-specs dl div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid #e7edf2;font-size:14px}
+.ps-specs dl div:last-child{border-bottom:0}
+.ps-specs dt{font-weight:700}
+.ps-specs dd{margin:0;color:#394b66;text-align:right}
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Tech specs",
+  "settings": [
+    {"type":"text","id":"heading","label":"Heading","default":"Tech specs"},
+    {"type":"text","id":"label_1","label":"Row 1 label"},{"type":"text","id":"value_1","label":"Row 1 value"},
+    {"type":"text","id":"label_2","label":"Row 2 label"},{"type":"text","id":"value_2","label":"Row 2 value"},
+    {"type":"text","id":"label_3","label":"Row 3 label"},{"type":"text","id":"value_3","label":"Row 3 value"},
+    {"type":"text","id":"label_4","label":"Row 4 label"},{"type":"text","id":"value_4","label":"Row 4 value"},
+    {"type":"text","id":"label_5","label":"Row 5 label"},{"type":"text","id":"value_5","label":"Row 5 value"},
+    {"type":"text","id":"label_6","label":"Row 6 label"},{"type":"text","id":"value_6","label":"Row 6 value"},
+    {"type":"text","id":"label_7","label":"Row 7 label"},{"type":"text","id":"value_7","label":"Row 7 value"},
+    {"type":"text","id":"label_8","label":"Row 8 label"},{"type":"text","id":"value_8","label":"Row 8 value"},
+    {"type":"color","id":"text_color","label":"Text color","default":"#19376A"}
+  ],
+  "presets":[{"name":"Tech specs"}]
+}
+{% endschema %}

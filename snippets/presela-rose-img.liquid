@@ -1,0 +1,10 @@
+{%- liquid
+  assign ph_name = ph | default: 'lifestyle-1'
+  assign img_sizes = sizes | default: '(min-width: 750px) 33vw, 50vw'
+-%}
+{%- if image != blank -%}
+  {%- assign img_alt = alt | default: image.alt | escape -%}
+  {{ image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '300, 500, 800, 1100, 1400', sizes: img_sizes, alt: img_alt }}
+{%- else -%}
+  {{ ph_name | placeholder_svg_tag: 'ps-rose__ph' }}
+{%- endif -%}

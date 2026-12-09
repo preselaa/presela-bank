@@ -60,8 +60,11 @@
         </template>
 
         <div
-          class="cart-drawer__inner{% if cart.empty? %} cart-drawer--empty{% endif %}"
+          class="cart-drawer__inner{% if cart.empty? %} cart-drawer--empty{% endif %}{% for ps_i in cart.items %}{% if ps_i.product.handle == 'rose-gift-box' or ps_i.product.handle == 'pearl-necklace' %} ps-cart-rose{% break %}{% endif %}{% endfor %}"
           data-hydration-key="cart-drawer-inner"
+          data-cart-count="{{ cart.item_count }}"
+          data-cart-total="{{ cart.total_price }}"
+          data-cart-keys="{{ cart.items | map: 'key' | join: ' ' | escape }}"
         >
           {%- if cart.empty? -%}
             <div class="theme-drawer__header">
@@ -110,12 +113,21 @@
                 class="cart-drawer__content"
                 aria-label="{{ 'accessibility.cart' | t }}"
               >
+                <presela-cart-review class="ps-cart-ribbon">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  <span>Your cart is reserved for <b data-review-time>05:00</b></span>
+                </presela-cart-review>
                 <scroll-hint class="cart-drawer__items">
                   {% render 'cart-products', context: 'drawer' %}
+                  {% if settings.presela_cart_stock_notice and settings.presela_cart_stock_count > 0 %}
+                    <div class="ps-cart-stock-notice">
+                      <span class="ps-cart-stock-dot" aria-hidden="true"></span>
+                      <strong>Hurry, there {% if settings.presela_cart_stock_count == 1 %}is{% else %}are{% endif %} only {{ settings.presela_cart_stock_count }} left!</strong>
+                    </div>
+                  {% endif %}
                 </scroll-hint>
 
                 <div class="cart-drawer__summary">
-                  {% render 'presela-shipping-protection' %}
                   {% render 'cart-summary', section_id: 'cart-drawer-section' %}
                 </div>
               </scroll-hint>
@@ -137,6 +149,12 @@
 {%- endif -%}
 
 {% stylesheet %}
+  .ps-cart-stock-notice { display:flex; align-items:center; gap:9px; padding:20px 4px 12px; color:var(--color-foreground); font-size:14px; line-height:1.4; }
+  .ps-cart-stock-notice strong { font-weight:700; }
+  .ps-cart-stock-dot { position:relative; display:inline-block; width:8px; height:8px; background:#d84b47; border-radius:50%; flex:none; }
+  .ps-cart-stock-dot::after { content:""; position:absolute; inset:-4px; border:2px solid #d84b47; border-radius:50%; animation:ps-cart-stock-pulse 1.8s ease-out infinite; }
+  @keyframes ps-cart-stock-pulse { 0% { transform:scale(.5); opacity:.7; } 75%,100% { transform:scale(1.5); opacity:0; } }
+  @media (prefers-reduced-motion:reduce) { .ps-cart-stock-dot::after { animation:none; opacity:0; } }
   cart-drawer-component {
     --cart-drawer-padding: var(--theme-drawer-padding);
     --font-paragraph--line-height: 1;

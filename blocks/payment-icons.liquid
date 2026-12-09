@@ -1,16 +1,54 @@
+{% comment %}
+Color payment artwork from https://github.com/activemerchant/payment_icons
+Revision f9901207f6b74ab5c590dce49047b044b9c0d9e6
+
+Copyright 2015 Shopify Inc
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+{% endcomment %}
 {% assign block_settings = block.settings %}
 
-{%- assign block_settings = block.settings -%}
+{%- liquid
+  assign payment_types = shop.enabled_payment_types
+  assign configured_types = block_settings.presela_payment_types
+  if configured_types == blank and block_settings.presela_use_checkout_types
+    assign configured_types = settings.presela_checkout_payment_types
+  endif
+  if configured_types != blank
+    assign payment_types = configured_types | downcase | replace: ' ', '' | split: ',' | uniq
+  endif
+  assign color_brands = 'apple_pay|Apple Pay,google_pay|Google Pay,master|Mastercard,visa|Visa,american_express|American Express,discover|Discover,paypal|PayPal,jcb|JCB,diners_club|Diners Club,unionpay|UnionPay,klarna|Klarna,affirm|Affirm,afterpay|Afterpay,cashapppay|Cash App Pay,venmo|Venmo,amazon|Amazon Pay,samsung_pay|Samsung Pay,alipay|Alipay,ideal|iDEAL,bancontact|Bancontact' | split: ','
+  assign supported_types = 'visa,master,american_express,discover,diners_club,jcb,maestro,apple_pay,google_pay,paypal' | split: ','
+-%}
 
+{% if payment_types.size > 0 %}
 <div
   class="
-    payment-icons
+    payment-icons{% if block_settings.presela_payment_tiles %} presela-payment-icons{% endif %}{% if block_settings.presela_font_awesome or block_settings.presela_color_brands %} presela-payment-icons--brands{% endif %}
     spacing-style
   "
   style="
     {% render 'spacing-padding', settings: block_settings %}
     --icon-gap: {{ block_settings.gap }}px;
     --alignment: {{ block_settings.horizontal_alignment }};
+    --presela-payment-icon-width: {{ block_settings.presela_payment_width }}px;
   "
   {{ block.shopify_attributes }}
 >
@@ -19,13 +57,68 @@
     class="payment-icons__list"
     role="list"
   >
-    {%- for type in shop.enabled_payment_types -%}
-      <li class="payment-icons__item">
-        {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
-      </li>
+    {%- for type in payment_types -%}
+      {%- if block_settings.presela_color_brands -%}
+        {%- for brand in color_brands -%}
+          {%- assign parts = brand | split: '|' -%}
+          {%- if parts.first == type -%}
+            {%- assign icon = 'presela-pay-' | append: type | append: '.svg' -%}
+            <li class="payment-icons__item">
+              <img src="{{ icon | asset_url }}" alt="{{ parts.last | escape }}" width="38" height="24" loading="lazy">
+            </li>
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- elsif block_settings.presela_font_awesome -%}
+        {%- liquid
+          assign icon = nil
+          assign label = nil
+          case type
+            when 'apple_pay'
+              assign icon = 'presela-fa-apple-pay.svg'
+              assign label = 'Apple Pay'
+            when 'google_pay'
+              assign icon = 'presela-fa-google-pay.svg'
+              assign label = 'Google Pay'
+            when 'master'
+              assign icon = 'presela-fa-cc-mastercard.svg'
+              assign label = 'Mastercard'
+            when 'visa'
+              assign icon = 'presela-fa-cc-visa.svg'
+              assign label = 'Visa'
+            when 'american_express'
+              assign icon = 'presela-fa-cc-amex.svg'
+              assign label = 'American Express'
+            when 'discover'
+              assign icon = 'presela-fa-cc-discover.svg'
+              assign label = 'Discover'
+            when 'paypal'
+              assign icon = 'presela-fa-cc-paypal.svg'
+              assign label = 'PayPal'
+            when 'jcb'
+              assign icon = 'presela-fa-cc-jcb.svg'
+              assign label = 'JCB'
+            when 'diners_club'
+              assign icon = 'presela-fa-cc-diners-club.svg'
+              assign label = 'Diners Club'
+          endcase
+        -%}
+        {%- if icon -%}
+          <li class="payment-icons__item">
+            <img src="{{ icon | asset_url }}" alt="{{ label | escape }}" width="34" height="28" loading="lazy">
+          </li>
+        {%- endif -%}
+      {%- elsif configured_types == blank or supported_types contains type -%}
+        <li class="payment-icons__item">
+          {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
+        </li>
+      {%- endif -%}
     {%- endfor -%}
   </ul>
 </div>
+{% elsif request.design_mode and block_settings.presela_use_checkout_types %}
+  <p {{ block.shopify_attributes }}>Set the accepted payment methods in this block or in Checkout payment icons.</p>
+{% endif %}
 
 {% stylesheet %}
   .payment-icons {
@@ -46,6 +139,13 @@
     display: flex;
     align-items: center;
   }
+  .presela-payment-icons--brands .payment-icons__item img {
+    display: block;
+    width: var(--presela-payment-icon-width, 34px);
+    height: auto;
+    aspect-ratio: 38 / 24;
+    object-fit: contain;
+  }
 {% endstylesheet %}
 
 {% schema %}
@@ -53,6 +153,46 @@
   "name": "t:names.payment_icons",
   "tag": null,
   "settings": [
+    {"type": "checkbox", "id": "presela_color_brands", "label": "Use full-color payment logos", "default": false},
+    {
+      "type": "checkbox",
+      "id": "presela_font_awesome",
+      "label": "Use Font Awesome brand icons",
+      "default": false,
+      "visible_if": "{{ block.settings.presela_color_brands == false }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "presela_use_checkout_types",
+      "label": "Use Presela checkout’s payment list",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "presela_payment_types",
+      "label": "Override accepted payment icons",
+      "info": "Enter comma-separated method codes. Keep the list in sync with your checkout."
+    },
+    {"type": "paragraph", "content": "Cards: visa, master, american_express, discover, jcb, diners_club, unionpay."},
+    {"type": "paragraph", "content": "Wallets: apple_pay, google_pay, paypal, cashapppay, venmo, amazon, samsung_pay, alipay."},
+    {"type": "paragraph", "content": "Pay later and bank payments: klarna, affirm, afterpay, ideal, bancontact."},
+    {
+      "type": "checkbox",
+      "id": "presela_payment_tiles",
+      "label": "Frame the icons",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "presela_payment_width",
+      "label": "Icon width",
+      "min": 24,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 34,
+      "visible_if": "{{ block.settings.presela_payment_tiles or block.settings.presela_font_awesome or block.settings.presela_color_brands }}"
+    },
     {
       "type": "select",
       "id": "horizontal_alignment",

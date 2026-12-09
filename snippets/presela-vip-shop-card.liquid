@@ -1,0 +1,60 @@
+{% liquid
+  assign vip_variant = item.selected_or_first_available_variant
+  assign vip_form_id = 'VipCart-' | append: item.id
+  assign is_vip_exclusive = false
+  if item.tags contains 'vip-exclusive'
+    assign is_vip_exclusive = true
+  endif
+  assign show_compare = false
+  assign savings_percent = 0
+  if item.price_varies == false and item.compare_at_price_varies == false and item.price > 0 and item.compare_at_price > item.price
+    assign show_compare = true
+    assign savings_percent = item.compare_at_price | minus: item.price | times: 100.0 | divided_by: item.compare_at_price | round
+  endif
+%}
+<article class="ps-vshop-card{% if is_vip_exclusive %} ps-vshop-card--vip{% endif %}">
+  <a class="ps-vshop-img" href="{{ item.url }}" aria-label="{{ item.title | escape }}">
+    {% if is_vip_exclusive %}<span class="ps-vshop-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 5 4 4-7 4 7 5-4-3 12H6L3 7Z"/></svg>VIP ONLY</span>{% endif %}
+    {% if request.design_mode %}<span class="ps-vshop-discount">50% OFF</span>{% elsif show_compare %}<span class="ps-vshop-discount">{{ savings_percent }}% OFF</span>{% endif %}
+    {% if item.featured_image != blank %}
+      {{ item.featured_image | image_url: width: 720 | image_tag: loading: 'lazy', widths: '240,360,540,720', sizes: '(min-width: 750px) 25vw, 50vw' }}
+    {% else %}{{ 'product-1' | placeholder_svg_tag }}{% endif %}
+  </a>
+  <div class="ps-vshop-copy">
+    <p class="ps-vshop-tier">{% if is_vip_exclusive %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 5 4 4-7 4 7 5-4-3 12H6L3 7Z"/></svg>Member exclusive{% else %}VIP selection{% endif %}</p>
+    <h3>{{ item.title | escape }}</h3>
+    <p class="ps-vshop-price">{% if item.price_varies %}<small>From</small> {% endif %}{{ item.price | money }}{% if show_compare %} <s><span class="visually-hidden">Regular price </span>{{ item.compare_at_price | money }}</s>{% endif %}</p>
+    <p class="ps-vshop-price-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h13v12H2zM15 9h4l3 4v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Free VIP shipping</p>
+    <div class="ps-vshop-actions">
+    {% if item.available == false %}
+      <button type="button" class="ps-vshop-link" disabled>Sold out</button>
+    {% elsif item.requires_selling_plan or item.selling_plan_groups.size > 0 %}
+      <a class="ps-vshop-link" href="{{ item.url }}">View product →</a>
+    {% elsif item.has_only_default_variant %}
+      {% form 'product', item, id: vip_form_id, data-vip-shop-cart: 'true' %}
+        <input type="hidden" name="id" value="{{ vip_variant.id }}">
+        <input type="hidden" name="quantity" value="{{ vip_variant.quantity_rule.min | default: 1 }}">
+        <button type="submit" class="ps-vshop-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="5" y="7" width="14" height="14" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2M12 11v6m-3-3h6"/></svg>Add to cart</button>
+        <p class="ps-vshop-status" role="status" aria-live="polite" data-vip-shop-status></p>
+      {% endform %}
+    {% else %}
+      <button type="button" class="ps-vshop-link" onclick="this.nextElementSibling.showModal()">Choose options</button>
+      <dialog class="ps-vshop-options" aria-labelledby="VipTitle-{{ item.id }}">
+        <button type="button" class="ps-vshop-options-close" aria-label="Close options" onclick="this.closest('dialog').close()">×</button>
+        <h3 id="VipTitle-{{ item.id }}">{{ item.title | escape }}</h3>
+        {% form 'product', item, id: vip_form_id, data-vip-shop-cart: 'true' %}
+          <label for="VipVariant-{{ item.id }}">{{ item.options | join: ' / ' | escape }}</label>
+          <select id="VipVariant-{{ item.id }}" name="id" required>
+            {% for variant in item.variants %}
+              <option value="{{ variant.id }}"{% unless variant.available %} disabled{% endunless %}{% if variant.id == vip_variant.id %} selected{% endif %}>{{ variant.title | escape }} — {{ variant.price | money }}{% unless variant.available %} (Sold out){% endunless %}</option>
+            {% endfor %}
+          </select>
+          <input type="hidden" name="quantity" value="1">
+          <button type="submit" class="ps-vshop-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="5" y="7" width="14" height="14" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2M12 11v6m-3-3h6"/></svg>Add to cart</button>
+        <p class="ps-vshop-status" role="status" aria-live="polite" data-vip-shop-status></p>
+        {% endform %}
+      </dialog>
+    {% endif %}
+    </div>
+  </div>
+</article>

@@ -1,0 +1,158 @@
+{% liquid
+  assign p = closest.product
+  assign hero = block.settings.hero_image | default: p.media[0].preview_image
+%}
+<section class="ps-pond" style="--pd-ink: {{ block.settings.ink }}; --pd-deep: {{ block.settings.deep }}; --pd-glow: {{ block.settings.glow }}; --pd-koi: {{ block.settings.koi }};" {{ block.shopify_attributes }}>
+
+  <div class="ps-pond-hero{% unless block.settings.show_circle %} ps-pond-hero--open{% endunless %}{% if block.settings.bg_image != blank or block.settings.bg_asset != blank %} ps-pond-hero--photo{% endif %}">
+    {% if block.settings.bg_image != blank %}
+      {{ block.settings.bg_image | image_url: width: 1400 | image_tag: class: 'ps-pond-bg', loading: 'lazy', widths: '600,900,1400', sizes: '(min-width: 990px) 600px, 100vw', alt: '' }}
+    {% elsif block.settings.bg_asset != blank %}
+      <img class="ps-pond-bg" src="{{ block.settings.bg_asset | asset_url }}" alt="" loading="lazy" width="1024" height="1536">
+    {% endif %}
+    {% if block.settings.bg_image != blank or block.settings.bg_asset != blank %}
+      <div class="ps-pond-shade" aria-hidden="true"></div>
+    {% endif %}
+    {% if block.settings.eyebrow != blank %}<p class="ps-pond-eyebrow"><span aria-hidden="true">~</span> {{ block.settings.eyebrow | escape }} <span aria-hidden="true">~</span></p>{% endif %}
+    {% if block.settings.heading != blank %}
+      <h2>{{ block.settings.heading | escape }}{% if block.settings.heading_accent != blank %} <em>{{ block.settings.heading_accent | escape }}</em>{% endif %}</h2>
+    {% endif %}
+    {% if hero != blank and block.settings.show_circle %}
+      <div class="ps-pond-porthole">
+        <span class="ps-pond-ring" aria-hidden="true"></span>
+        {{ hero | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400,600,900', sizes: '(min-width: 990px) 420px, 80vw', alt: block.settings.heading }}
+      </div>
+    {% endif %}
+    {% if block.settings.subheading != blank %}<p class="ps-pond-sub">{{ block.settings.subheading | escape }}</p>{% endif %}
+  </div>
+
+  {% if block.settings.ticker != blank %}
+    {% assign ticks = block.settings.ticker | split: ',' %}
+    <div class="ps-pond-ticker" role="list" aria-label="Highlights">
+      <div class="ps-pond-ticker-track">
+        {% for pass in (1..2) %}
+          {% for t in ticks %}<span class="ps-pond-tick" {% if pass == 2 %}aria-hidden="true"{% else %}role="listitem"{% endif %}>{{ t | strip | escape }}</span>{% endfor %}
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="ps-pond-day">
+    {% if block.settings.day_heading != blank %}<h3 class="ps-pond-day-title">{{ block.settings.day_heading | escape }}</h3>{% endif %}
+    <ol class="ps-pond-timeline">
+      {% for i in (1..4) %}
+        {% liquid
+          assign t = 'title_' | append: i
+          assign x = 'text_' | append: i
+          assign tm = 'time_' | append: i
+          assign im = 'image_' | append: i
+          assign img = block.settings[im]
+        %}
+        {% if block.settings[t] != blank %}
+          <li class="ps-pond-moment">
+            <span class="ps-pond-koi" aria-hidden="true"><svg viewBox="0 0 40 20" width="30" height="15"><path d="M2 10c6-7 16-8 24-3l6-5v16l-6-5c-8 5-18 4-24-3Z" fill="currentColor"/><circle cx="9" cy="9" r="1.4" fill="#fff"/></svg></span>
+            {% if block.settings[tm] != blank %}<p class="ps-pond-time">{{ block.settings[tm] | escape }}</p>{% endif %}
+            <div class="ps-pond-moment-card">
+              <div class="ps-pond-moment-copy">
+                <h4>{{ block.settings[t] | escape }}</h4>
+                {% if block.settings[x] != blank %}<p>{{ block.settings[x] | escape }}</p>{% endif %}
+              </div>
+              {% if img != blank %}<div class="ps-pond-moment-media">{{ img | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200,300,400', sizes: '120px', alt: block.settings[t] }}</div>{% endif %}
+            </div>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ol>
+  </div>
+
+  {% if block.settings.cta_label != blank %}
+    <div class="ps-pond-close">
+      {% if block.settings.close_line != blank %}<p class="ps-pond-close-line">{{ block.settings.close_line | escape }}</p>{% endif %}
+      <a class="ps-pond-cta" href="#presela-purchase-options" onclick="var t=document.getElementById('presela-purchase-options');if(t){event.preventDefault();t.scrollIntoView({behavior:'smooth',block:'center'});}">{{ block.settings.cta_label | escape }} <span aria-hidden="true">→</span></a>
+      {% if block.settings.cta_note != blank %}<p class="ps-pond-cta-note">{{ block.settings.cta_note | escape }}</p>{% endif %}
+    </div>
+  {% endif %}
+</section>
+{% stylesheet %}
+.ps-pond{--pd-serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;margin:26px 0;color:var(--pd-ink,#19376a)}
+.ps-pond em{font-family:var(--pd-serif);font-style:italic;font-weight:500;letter-spacing:-.01em}
+
+.ps-pond-hero{position:relative;isolation:isolate;overflow:hidden;border-radius:28px 28px 120px 28px;padding:30px 20px 28px;text-align:center;color:#eaf6ff;background:linear-gradient(170deg,var(--pd-deep,#0b2147) 0%,#123c78 62%,#1b5aa6 100%)}
+.ps-pond-hero--photo{background:var(--pd-deep,#0b2147)}
+.ps-pond-hero--open{min-height:560px;display:flex;flex-direction:column;justify-content:space-between}
+.ps-pond-hero--open .ps-pond-sub{margin-top:auto}
+.ps-pond-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.ps-pond-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,18,40,.72) 0%,rgba(6,18,40,.25) 40%,rgba(6,18,40,.35) 65%,rgba(6,18,40,.8) 100%)}
+.ps-pond-hero--photo h2,.ps-pond-hero--photo .ps-pond-sub,.ps-pond-hero--photo .ps-pond-eyebrow{text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.ps-pond-eyebrow{margin:0 0 10px;font-family:var(--pd-serif);font-style:italic;font-size:15px;color:var(--pd-glow,#7fd3ff)}
+.ps-pond-hero h2{margin:0 auto;max-width:14ch;font-size:clamp(32px,9vw,44px);line-height:.98;letter-spacing:-.04em;font-weight:800;color:#fff}
+.ps-pond-hero h2 em{display:block;color:var(--pd-glow,#7fd3ff);font-size:1.02em}
+.ps-pond-porthole{position:relative;width:min(78%,340px);margin:26px auto 22px;aspect-ratio:1}
+.ps-pond-porthole img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;border:5px solid rgba(255,255,255,.9);box-shadow:0 20px 50px rgba(0,10,40,.5)}
+.ps-pond-ring{position:absolute;inset:-14px;border-radius:50%;border:2px solid color-mix(in srgb,var(--pd-glow,#7fd3ff) 55%,transparent)}
+.ps-pond-sub{margin:0 auto;max-width:28ch;font-size:16px;line-height:1.5;color:rgba(234,246,255,.88)}
+
+.ps-pond-ticker{overflow:hidden;margin:14px -2px 0;padding:12px 0;border-block:1.5px dashed color-mix(in srgb,var(--pd-ink,#19376a) 30%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);}
+.ps-pond-ticker-track{display:flex;width:max-content;animation:ps-pond-tick 22s linear infinite}
+@keyframes ps-pond-tick{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ps-pond-ticker-track{animation:none}}
+.ps-pond-tick{display:inline-flex;align-items:center;gap:14px;padding-right:14px;font-size:14px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+.ps-pond-tick::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--pd-koi,#ff7a45)}
+
+.ps-pond-day{margin-top:30px}
+.ps-pond-day-title{margin:0 0 18px;font-family:var(--pd-serif);font-style:italic;font-weight:500;font-size:clamp(26px,7vw,32px);line-height:1.1;text-align:center;color:var(--pd-ink,#19376a)}
+.ps-pond-timeline{position:relative;list-style:none;margin:0;padding:0 0 0 34px}
+.ps-pond-timeline::before{content:"";position:absolute;left:12px;top:8px;bottom:8px;width:2px;background:repeating-linear-gradient(to bottom,color-mix(in srgb,var(--pd-glow,#38b6ff) 70%,#fff) 0 6px,transparent 6px 12px)}
+.ps-pond-moment{position:relative;padding-bottom:20px}
+.ps-pond-moment:last-child{padding-bottom:0}
+.ps-pond-koi{position:absolute;left:-36px;top:-1px;color:var(--pd-koi,#ff7a45);filter:drop-shadow(0 2px 3px rgba(255,122,69,.35))}
+.ps-pond-moment:nth-child(even) .ps-pond-koi{color:var(--pd-glow,#38b6ff);filter:drop-shadow(0 2px 3px rgba(56,182,255,.35))}
+.ps-pond-time{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--pd-ink,#19376a) 65%,#fff)}
+.ps-pond-moment-card{display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;background:linear-gradient(135deg,#f4f9ff,#eaf4fc);border:1px solid #d9e8f4}
+.ps-pond-moment:nth-child(even) .ps-pond-moment-card{background:linear-gradient(135deg,#fff7f2,#fdeee5);border-color:#f5ddcf}
+.ps-pond-moment-copy{flex:1;min-width:0}
+.ps-pond-moment-copy h4{margin:0 0 5px;font-size:19px;line-height:1.15;font-weight:800;letter-spacing:-.02em;color:var(--pd-ink,#19376a)}
+.ps-pond-moment-copy p{margin:0;font-size:14.5px;line-height:1.5;color:#3f5170}
+.ps-pond-moment-media{flex:none;width:96px;height:96px;border-radius:50% 50% 50% 14px;overflow:hidden;box-shadow:0 6px 16px rgba(25,55,106,.18)}
+.ps-pond-moment:nth-child(even) .ps-pond-moment-media{border-radius:50% 50% 14px 50%}
+.ps-pond-moment-media img{display:block;width:100%;height:100%;object-fit:cover}
+
+.ps-pond-close{margin-top:28px;text-align:center}
+.ps-pond-close-line{margin:0 0 12px;font-family:var(--pd-serif);font-style:italic;font-size:20px;line-height:1.3;color:var(--pd-ink,#19376a)}
+.ps-pond-cta{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:999px;background:var(--pd-koi,#ff7a45);color:#fff;font-size:17px;font-weight:800;text-decoration:none;box-shadow:0 10px 24px color-mix(in srgb,var(--pd-koi,#ff7a45) 40%,transparent),inset 0 -3px 0 rgba(0,0,0,.12)}
+.ps-pond-cta:hover{filter:brightness(1.06)}
+.ps-pond-cta:focus-visible{outline:3px solid var(--pd-ink,#19376a);outline-offset:3px}
+.ps-pond-cta-note{margin:10px 0 0;font-size:13px;font-weight:600;color:#4b5d78}
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Play benefits",
+  "settings": [
+    {"type":"paragraph","content":"Images are optional. An empty circle image shows the product's first photo. Moment images only show when you pick one."},
+    {"type":"text","id":"eyebrow","label":"Small heading","default":"made for curious cats"},
+    {"type":"text","id":"heading","label":"Heading","default":"A pond on your floor."},
+    {"type":"text","id":"heading_accent","label":"Heading accent (italic)","default":"Fish they can chase."},
+    {"type":"image_picker","id":"bg_image","label":"Background image","info":"Covers the whole panel. A dark shade is added so the text stays readable."},
+    {"type":"text","id":"bg_asset","label":"Background theme file","info":"Used when no background image is picked."},
+    {"type":"checkbox","id":"show_circle","label":"Show circle image","default":false},
+    {"type":"image_picker","id":"hero_image","label":"Circle image"},
+    {"type":"text","id":"subheading","label":"Text under image","default":"Swimming koi and rippling water that pull your cat off the couch and into play."},
+    {"type":"text","id":"ticker","label":"Scrolling highlights","info":"Separate with commas.","default":"No batteries, One-tap on, Whisper quiet, Night light mode, USB powered"},
+    {"type":"text","id":"day_heading","label":"Moments heading","default":"A day with the paw projector"},
+    {"type":"header","content":"Moment 1"},{"type":"text","id":"time_1","label":"Time label"},{"type":"image_picker","id":"image_1","label":"Image"},{"type":"text","id":"title_1","label":"Title"},{"type":"text","id":"text_1","label":"Text"},
+    {"type":"header","content":"Moment 2"},{"type":"text","id":"time_2","label":"Time label"},{"type":"image_picker","id":"image_2","label":"Image"},{"type":"text","id":"title_2","label":"Title"},{"type":"text","id":"text_2","label":"Text"},
+    {"type":"header","content":"Moment 3"},{"type":"text","id":"time_3","label":"Time label"},{"type":"image_picker","id":"image_3","label":"Image"},{"type":"text","id":"title_3","label":"Title"},{"type":"text","id":"text_3","label":"Text"},
+    {"type":"header","content":"Moment 4"},{"type":"text","id":"time_4","label":"Time label"},{"type":"image_picker","id":"image_4","label":"Image"},{"type":"text","id":"title_4","label":"Title"},{"type":"text","id":"text_4","label":"Text"},
+    {"type":"header","content":"Button"},
+    {"type":"text","id":"close_line","label":"Line above button","default":"Give them something to chase tonight."},
+    {"type":"text","id":"cta_label","label":"Button label","default":"Get yours today"},
+    {"type":"text","id":"cta_note","label":"Note under button","default":"Ships within 24 hours · 30-day money-back guarantee"},
+    {"type":"header","content":"Colors"},
+    {"type":"color","id":"ink","label":"Text color","default":"#19376A"},
+    {"type":"color","id":"deep","label":"Pond background","default":"#0B2147"},
+    {"type":"color","id":"glow","label":"Water glow","default":"#7FD3FF"},
+    {"type":"color","id":"koi","label":"Koi accent (button)","default":"#FF7A45"}
+  ],
+  "presets":[{"name":"Play benefits"}]
+}
+{% endschema %}

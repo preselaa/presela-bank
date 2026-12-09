@@ -1,0 +1,53 @@
+{% liquid
+  assign count = ''
+  case closest.product.handle
+    when 'mitzy-reindeer'
+      assign count = block.settings.mitzy
+    when 'cobblehop-bunny'
+      assign count = block.settings.cobblehop
+    when 'lazulia-jelly-dragon'
+      assign count = block.settings.dragon
+    when 'lazulia-jelly-bunny'
+      assign count = block.settings.lazulia_bunny
+    when 'hoppleston-bunny'
+      assign count = block.settings.hoppleston
+    when 'highland-cow-plush'
+      assign count = block.settings.highland
+  endcase
+  assign count = count | strip
+%}
+<div class="ps-plush-hourly" style="display:flex;width:100%;justify-content:center;align-items:center;gap:7px;color:#19376a;text-align:center;font-size:13px;line-height:1.4" {{ block.shopify_attributes }}>
+  {% if count != blank %}
+    {% assign count_number = count | plus: 0 %}
+    {% if count_number > 0 %}
+      <span class="ps-plush-hourly-dot" aria-hidden="true"></span>
+      <strong style="font-weight:700">{{ count_number }} {% if count_number == 1 %}person{% else %}people{% endif %} bought this in the last hour</strong>
+    {% endif %}
+  {% else %}
+    <span>{{ block.settings.dispatch_text | escape }}</span>
+  {% endif %}
+</div>
+{% stylesheet %}
+  .ps-plush-hourly { display:flex; justify-content:center; align-items:center; gap:7px; color:#19376a; text-align:center; font-size:13px; line-height:1.4; }
+  .ps-plush-hourly strong { font-weight:700; }
+  .ps-plush-hourly-dot { position:relative; display:inline-block; width:8px; height:8px; background:#d84b47; border-radius:50%; flex:none; }
+  .ps-plush-hourly-dot::after { content:""; position:absolute; inset:-4px; border:2px solid #d84b47; border-radius:50%; animation:ps-hourly-pulse 1.8s ease-out infinite; }
+  @keyframes ps-hourly-pulse { 0% { transform:scale(.5); opacity:.7; } 75%,100% { transform:scale(1.5); opacity:0; } }
+  @media (prefers-reduced-motion:reduce) { .ps-plush-hourly-dot::after { animation:none; opacity:0; } }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Hourly purchases",
+  "settings": [
+    {"type":"paragraph","content":"Enter the actual number of buyers in the preceding hour for each product. Leave blank to show the shipping message instead. Update manually or clear when no longer current."},
+    {"type":"text","id":"mitzy","label":"Mitzy Reindeer"},
+    {"type":"text","id":"cobblehop","label":"Cobblehop Bunny"},
+    {"type":"text","id":"dragon","label":"Lazulia Jelly Dragon"},
+    {"type":"text","id":"lazulia_bunny","label":"Lazulia Jelly Bunny"},
+    {"type":"text","id":"hoppleston","label":"Hoppleston Bunny"},
+    {"type":"text","id":"highland","label":"Highland Cow Plush"},
+    {"type":"text","id":"dispatch_text","label":"Fallback shipping message","default":"Ships within one business day"}
+  ],
+  "presets":[{"name":"Hourly purchases"}]
+}
+{% endschema %}

@@ -1,0 +1,3 @@
+{% assign rating_product = closest.product | default: product %}
+<div {{ block.shopify_attributes }}>{% render 'presela-rating', product: rating_product, previous_rating: block.settings.previous_rating, previous_count: block.settings.previous_count %}</div>
+{% schema %}{"name":"Product review stars","settings":[{"type":"text","id":"previous_rating","label":"Rating","default":"4.8"},{"type":"number","id":"previous_count","label":"Review count","default":964}],"presets":[{"name":"Product review stars"}]}{% endschema %}

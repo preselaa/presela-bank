@@ -1,0 +1,775 @@
+{
+  "sections": {
+    "main": {
+      "type": "product-information",
+      "blocks": {
+        "media-gallery": {
+          "type": "_product-media-gallery",
+          "static": true,
+          "settings": {
+            "media_presentation": "carousel",
+            "media_columns": "two",
+            "image_gap": 8,
+            "large_first_image": false,
+            "icons_style": "arrow",
+            "slideshow_controls_style": "thumbnails",
+            "slideshow_mobile_controls_style": "thumbnails",
+            "thumbnail_position": "bottom",
+            "thumbnail_width": 72,
+            "thumbnail_radius": 2,
+            "presela_thumbnail_arrows": false,
+            "presela_media_background": "#ECF5FA",
+            "aspect_ratio": "adapt",
+            "constrain_to_viewport": true,
+            "media_fit": "contain",
+            "media_radius": 2,
+            "extend_media": false,
+            "zoom": true,
+            "video_loop": false,
+            "hide_variants": false,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "product-details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "details_position": "flex-start",
+            "gap": 17,
+            "sticky_details_desktop": true,
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 24,
+            "padding-block-end": 24,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "group_icgrde": {
+              "type": "group",
+              "name": "t:names.header",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 9,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "text_xpVMaM": {
+                  "type": "text",
+                  "name": "t:names.title",
+                  "settings": {
+                    "text": "<h1>{{ closest.product.title }}</h1>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "h2",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "presela_leopard_intro": {
+                  "type": "presela-leopard-intro",
+                  "settings": {},
+                  "blocks": {}
+                },
+                "price_tVjtKg": {
+                  "type": "price",
+                  "settings": {
+                    "show_sale_price_first": true,
+                    "show_installments": false,
+                    "show_tax_info": false,
+                    "type_preset": "h5",
+                    "width": "100%",
+                    "alignment": "left",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "padding-block-start": 4,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "presela_pearl_intro": {
+                  "type": "text",
+                  "name": "Intro text",
+                  "settings": {
+                    "text": "<p>She pulls the tab, pops open the tin and cracks the oyster… and there it is. A real pearl that’s hers alone. Every kit hides a genuine cultured pearl inside its own sealed oyster, ready to click into a pendant she’ll wear every day.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "paragraph",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 6,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_xpVMaM",
+                "presela_leopard_intro",
+                "price_tVjtKg",
+                "presela_pearl_intro"
+              ]
+            },
+            "variant_picker_R3rGDr": {
+              "type": "variant-picker",
+              "settings": {
+                "variant_style": "buttons",
+                "show_swatches": false,
+                "alignment": "left",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "buy_buttons_eYQEYi": {
+              "type": "buy-buttons",
+              "settings": {
+                "presela_faq_target": true,
+                "presela_full_width": true,
+                "presela_delivery_estimate": true,
+                "presela_delivery_label": "Order now for estimated delivery by:",
+                "presela_delivery_days": 4,
+                "presela_bundle_choices": true,
+                "presela_subscription_choices": true,
+                "presela_label_1": "Buy 1",
+                "presela_qty_1": 1,
+                "presela_label_2": "Buy 2",
+                "presela_qty_2": 2,
+                "presela_label_3": "Buy 3",
+                "presela_qty_3": 3,
+                "stacking": false,
+                "show_pickup_availability": false,
+                "gift_card_form": true,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "quantity": {
+                  "type": "quantity",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                },
+                "add-to-cart": {
+                  "type": "add-to-cart",
+                  "static": true,
+                  "settings": {
+                    "style_class": "button-custom",
+                    "custom_button_background": "#9E1B32",
+                    "custom_button_text": "#FFFFFF",
+                    "custom_button_border": "#9E1B32"
+                  },
+                  "blocks": {}
+                },
+                "accelerated-checkout": {
+                  "type": "accelerated-checkout",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                }
+              },
+              "block_order": []
+            },
+            "presela_payment": {
+              "type": "payment-icons",
+              "name": "Accepted payment icons",
+              "settings": {
+                "presela_color_brands": true,
+                "presela_font_awesome": false,
+                "presela_use_checkout_types": false,
+                "presela_payment_types": "apple_pay,google_pay,master,visa,american_express,discover,diners_club",
+                "presela_payment_tiles": false,
+                "presela_payment_width": 42,
+                "horizontal_alignment": "center",
+                "gap": 10
+              }
+            },
+            "presela_stock_notice": {
+              "type": "product-inventory",
+              "name": "Stock notice above options",
+              "settings": {
+                "presela_stock_notice": true,
+                "presela_notice_low": "LOW STOCK - SELLING FAST",
+                "presela_notice_available": "LOW STOCK - SELLING FAST",
+                "presela_notice_rule": "#EFD9DD",
+                "inventory_threshold": 10,
+                "text_color": "#9E1B32"
+              }
+            },
+            "presela_product_dropdowns": {
+              "type": "presela-product-dropdowns",
+              "settings": {
+                "show_topic_icons": true,
+                "use_refund_link": false,
+                "title_1": "Description",
+                "use_product_description": false,
+                "answer_1": "<p>A real pearl, sealed inside an oyster, waiting for her to discover it. She opens the tin, cracks the oyster and sets her pearl into the pendant necklace.</p><ul><li>Real cultured pearl, every one unique</li><li>Pendant necklace included</li><li>Stainless steel, hypoallergenic</li><li>Nickel-free and lead-free</li></ul>",
+                "title_2": "Our Guarantee",
+                "answer_2": "<p>We offer a 30-day money-back guarantee.</p>",
+                "title_3": "Shipping & Delivery",
+                "answer_3": "<p>Every order is packed and shipped within <strong>24 hours</strong>, and standard delivery takes <strong>5 to 8 days</strong>. As soon as it's on its way, we email you a tracking link so you can follow it right to your door.</p><p>It arrives in its keepsake gift box, ready to give. During busy holiday weeks, allow a few extra days to be safe.</p>",
+                "text_color": "#5C0D1B",
+                "divider_color": "#EFD9DD",
+                "title_4": "Are the oyster and pearl real?",
+                "answer_4": "<p>Yes! Every kit comes with a real oyster, and sealed inside is a genuine cultured pearl. No two pearls share the exact same size or shade, so the one she finds is truly one of a kind.</p>",
+                "title_5": "Does it hurt the oyster?",
+                "answer_5": "<p>No. Oysters don't have a central nervous system, so they can't feel pain. Each pearl forms naturally, and the oyster is carefully preserved just for this moment.</p>",
+                "title_6": "Does it smell?",
+                "answer_6": "<p>Not at all. The oyster is preserved in a special solution and sealed in its tin, so it stays fresh with zero ocean smell. She can open it at the dinner table, on the couch or anywhere else.</p>",
+                "row_order": "4,5,6,3"
+              }
+            },
+            "presela_dispatch_status": {
+              "type": "product-inventory",
+              "name": "Stock and dispatch",
+              "settings": {
+                "presela_fulfillment": true,
+                "presela_stock_text": "In stock",
+                "presela_dispatch_text": "Ships within 24 hours",
+                "text_color": "#5C0D1B"
+              }
+            },
+            "presela_shop_notice": {
+              "type": "custom-liquid",
+              "name": "Shopping notice",
+              "settings": {
+                "custom_liquid": "{% if product.handle == 'leopard-jelly-cat' %}\n<aside aria-labelledby=\"presela-low-stock-heading\" style=\"display:grid;grid-template-columns:22px minmax(0,1fr);gap:11px;align-items:start;padding:12px 14px;border:2px dashed #fff;border-radius:9px;background:#fceaea;color:#171717;font-size:.875rem;line-height:1.4\">\n  <span aria-hidden=\"true\" style=\"display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border:2px solid #fff;border-radius:50%;background:#c62347;color:#fff;font-size:.875rem;font-weight:800;line-height:1\">i</span>\n  <div>\n    <strong id=\"presela-low-stock-heading\" style=\"display:block;margin-bottom:3px;font-size:.95rem\">WARNING: Low Stock Notice</strong>\n    <p style=\"margin:0\">This product sold out 12 times last year. We encourage you to take advantage of the limited time sale and buy now. PS: Only available here, don’t buy fakes on Amazon/eBay</p>\n  </div>\n</aside>\n{% else %}\n<aside aria-label=\"Shopping notice\" style=\"display:grid;grid-template-columns:17px minmax(0,1fr);gap:9px;align-items:start;padding:11px 13px;border:1px dashed #ce9693;border-radius:9px;background:#fff0ef;color:#713b36;font-size:.825rem;line-height:1.45\">\n  <span aria-hidden=\"true\" style=\"display:grid;place-items:center;width:17px;height:17px;margin-top:2px;border-radius:50%;background:#ab4038;color:#fff;font-size:.72rem;font-weight:800;line-height:1\">!</span>\n  <div><strong style=\"display:block;margin-bottom:2px;color:#8b3029;font-size:.875rem\">Watch Out For Cheap Replicas</strong>Our brand guarantees the highest quality, and our products are loved by thousands.</div>\n</aside>\n{% endif %}"
+              }
+            },
+            "presela_review_summary": {
+              "type": "custom-liquid",
+              "name": "Customer review stars",
+              "settings": {
+                "custom_liquid": "<div class=\"presela-plush-trustpilot\" style=\"margin:0 0 -9px;width:100%;max-width:100%;position:relative;top:3px\"><img src=\"{{ '694f5e8f83f9_trustpilot-50000-customers_4.png' | file_url }}\" alt=\"Trustpilot — 50k+ Satisfied Customers\" width=\"1388\" height=\"113\" loading=\"eager\" style=\"display:block;width:100%;max-width:285px;height:auto;object-fit:contain;object-position:left center\"></div>"
+              }
+            },
+            "presela_flash_sale": {
+              "type": "custom-liquid",
+              "name": "Flash sale banner",
+              "settings": {
+                "custom_liquid": "<style>div:has(> .presela-plush-flash){align-self:stretch;width:100%}</style><div class=\"presela-plush-flash\" style=\"width:100%;text-align:center\"><span style=\"display:inline-block;max-width:100%;box-sizing:border-box;border:2px solid #1a1a1a;padding:7px 12px;color:#1a1a1a;font-size:clamp(12px,3.6vw,15px);line-height:1.3;font-weight:800;letter-spacing:.025em\">FLASH SALE | SALE ENDS TODAY</span></div>"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "presela_flash_sale",
+            "presela_review_summary",
+            "group_icgrde",
+            "presela_stock_notice",
+            "variant_picker_R3rGDr",
+            "buy_buttons_eYQEYi",
+            "presela_dispatch_status",
+            "presela_payment",
+            "presela_shop_notice",
+            "presela_product_dropdowns"
+          ]
+        },
+        "disclosures": {
+          "type": "disclosures",
+          "settings": {
+            "padding-block-start": 0,
+            "padding-block-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "disclosures"
+      ],
+      "settings": {
+        "content_width": "content-center-aligned",
+        "desktop_media_position": "left",
+        "equal_columns": true,
+        "limit_details_width": false,
+        "gap": 44,
+        "enable_sticky_add_to_cart": true,
+        "padding-block-start": 32,
+        "padding-block-end": 48
+      }
+    },
+    "pearl_reveal": {
+      "type": "presela-pearl-reveal",
+      "settings": {
+        "eyebrow": "A gift with a secret inside",
+        "heading": "Hidden in that oyster is",
+        "text": "<p>You give her the box. She opens the tin, cracks the oyster and discovers a real pearl, then sets it into the pendant she'll wear every day.</p>",
+        "note": "No fishy smell. The oyster is preserved, so it can be opened anywhere.",
+        "heading_italic": "her pearl",
+        "image": "shopify://shop_images/fl-pearl-poster.jpg",
+        "video": "shopify://files/videos/83d3b39339334398b68f2440a38fd033.mp4"
+      },
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "label": "She opens the gift box",
+            "image": "shopify://shop_images/fl-pearl-step-1.jpg"
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "label": "Pulls open the tin",
+            "image": "shopify://shop_images/fl-pearl-step-2.jpg"
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "label": "Cracks open the oyster",
+            "image": "shopify://shop_images/fl-pearl-step-3.jpg"
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "label": "Sets her pearl in the pendant",
+            "image": "shopify://shop_images/fl-pearl-step-4.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    "pearl_real": {
+      "type": "presela-pearl-real",
+      "settings": {
+        "eyebrow": "Is the pearl real?",
+        "heading": "Yes. And every one is different.",
+        "text": "<p>Every oyster holds a genuine cultured pearl. Size and colour vary a little from one to the next, so the pearl she finds is hers alone.</p>",
+        "guarantee": "<p><strong>30-day money-back guarantee.</strong> If she doesn't love it, we'll give you a full refund.</p>",
+        "soft": true
+      },
+      "blocks": {
+        "c1": {
+          "type": "shade",
+          "settings": {
+            "name": "Classic white",
+            "color": "#F7F5F0",
+            "image": "shopify://shop_images/fl-pearl-shade-white.jpg"
+          }
+        },
+        "c2": {
+          "type": "shade",
+          "settings": {
+            "name": "Cream",
+            "color": "#EFE3CC",
+            "image": "shopify://shop_images/fl-pearl-shade-cream.jpg"
+          }
+        },
+        "c3": {
+          "type": "shade",
+          "settings": {
+            "name": "Champagne",
+            "color": "#E6CFB0",
+            "image": "shopify://shop_images/fl-pearl-shade-champagne.jpg"
+          }
+        },
+        "c4": {
+          "type": "shade",
+          "settings": {
+            "name": "Blush pink",
+            "color": "#F1D3D3",
+            "image": "shopify://shop_images/fl-pearl-shade-blush.jpg"
+          }
+        },
+        "c5": {
+          "type": "shade",
+          "settings": {
+            "name": "Soft lavender",
+            "color": "#DCD3E8",
+            "image": "shopify://shop_images/fl-pearl-shade-lavender.jpg"
+          }
+        },
+        "c6": {
+          "type": "shade",
+          "settings": {
+            "name": "Silver",
+            "color": "#DCDDE0",
+            "image": "shopify://shop_images/fl-pearl-shade-silver.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ]
+    },
+    "pearl_inside": {
+      "type": "presela-pearl-inside",
+      "settings": {
+        "eyebrow": "Arrives ready to give",
+        "heading": "Nothing to wrap, nothing to build",
+        "text": "<p>Everything comes packed inside a keepsake gift box, so it's ready to hand over the moment it arrives.</p>",
+        "note": "",
+        "image_right": false,
+        "soft": false,
+        "image": "shopify://shop_images/Untitleddesign_82.jpg"
+      },
+      "blocks": {
+        "i1": {
+          "type": "item",
+          "settings": {
+            "title": "Keepsake box",
+            "text": "The gift box she opens first, made to keep.",
+            "x": 22,
+            "y": 30
+          }
+        },
+        "i2": {
+          "type": "item",
+          "settings": {
+            "title": "Oyster tin",
+            "text": "Holds the sealed oyster with her pearl inside.",
+            "x": 50,
+            "y": 62
+          }
+        },
+        "i3": {
+          "type": "item",
+          "settings": {
+            "title": "Pendant necklace",
+            "text": "Where her pearl goes once she finds it.",
+            "x": 78,
+            "y": 38
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3"
+      ]
+    },
+    "pearl_wear": {
+      "type": "presela-pearl-wear",
+      "settings": {
+        "eyebrow": "Made for everyday",
+        "heading": "Hers to wear, every day",
+        "text": "<p>Built to keep its shine, from her morning coffee to a night out.</p>",
+        "quote": "",
+        "quote_by": "",
+        "metal_note": "Gold or silver? Choose the colour of the jewellery she already wears.",
+        "image": "shopify://shop_images/pearl-necklace-worn.jpg",
+        "gold_image": "shopify://shop_images/goldcage.jpg",
+        "silver_image": "shopify://shop_images/silvercage.jpg"
+      },
+      "blocks": {
+        "w1": {
+          "type": "feature",
+          "settings": {
+            "icon": "shield",
+            "label": "Stainless steel"
+          }
+        },
+        "w2": {
+          "type": "feature",
+          "settings": {
+            "icon": "leaf",
+            "label": "Hypoallergenic"
+          }
+        },
+        "w3": {
+          "type": "feature",
+          "settings": {
+            "icon": "check",
+            "label": "Lead and nickel free"
+          }
+        },
+        "w4": {
+          "type": "feature",
+          "settings": {
+            "icon": "sparkle",
+            "label": "Scratch resistant"
+          }
+        }
+      },
+      "block_order": [
+        "w1",
+        "w2",
+        "w3",
+        "w4"
+      ]
+    },
+    "pearl_reviews": {
+      "type": "presela-pearl-reviews",
+      "settings": {
+        "eyebrow": "The moment she opened it",
+        "heading": "Her reaction says it all",
+        "text": "<p>Real reactions from people who gave it to someone they love.</p>",
+        "soft": false
+      },
+      "blocks": {
+        "r1": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "Add a real customer review here.",
+            "name": "Customer name",
+            "source": "Verified buyer"
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "Add a real customer review here.",
+            "name": "Customer name",
+            "source": "Verified buyer"
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "Add a real customer review here.",
+            "name": "Customer name",
+            "source": "Verified buyer"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "disabled": true
+    },
+    "pearl_delivery": {
+      "type": "presela-pearl-delivery",
+      "settings": {
+        "eyebrow": "Will it arrive in time?",
+        "heading": "From your cart to her hands",
+        "soft": true
+      },
+      "blocks": {
+        "d1": {
+          "type": "step",
+          "settings": {
+            "title": "Today",
+            "text": "You place your order."
+          }
+        },
+        "d2": {
+          "type": "step",
+          "settings": {
+            "title": "Within 24 hours",
+            "text": "We pack your gift and send it out. A tracking link lands in your inbox."
+          }
+        },
+        "d3": {
+          "type": "step",
+          "settings": {
+            "title": "5 to 8 days later",
+            "text": "It reaches your door, ready to give. Leave a few extra days during busy holiday weeks."
+          }
+        },
+        "t1": {
+          "type": "card",
+          "settings": {
+            "icon": "truck",
+            "title": "Tracked delivery",
+            "text": "Follow your gift every step of the way."
+          }
+        },
+        "t2": {
+          "type": "card",
+          "settings": {
+            "icon": "shield",
+            "title": "30-day money-back",
+            "text": "Not in love with it? Get a full refund."
+          }
+        },
+        "t3": {
+          "type": "card",
+          "settings": {
+            "icon": "gift",
+            "title": "Arrives gift-ready",
+            "text": "Packed in its keepsake box."
+          }
+        },
+        "t4": {
+          "type": "card",
+          "settings": {
+            "icon": "star",
+            "title": "50,000+ happy customers",
+            "text": "Gifts sent to people all over the world."
+          }
+        }
+      },
+      "block_order": [
+        "d1",
+        "d2",
+        "d3",
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ]
+    },
+    "pearl_faq": {
+      "type": "presela-pearl-faq",
+      "settings": {
+        "eyebrow": "Questions",
+        "heading": "Good to know",
+        "soft": false
+      },
+      "blocks": {
+        "f1": {
+          "type": "question",
+          "settings": {
+            "question": "Are the oyster and pearl real?",
+            "answer": "<p>Yes. Each kit has a real oyster with a genuine cultured pearl sealed inside.</p>"
+          }
+        },
+        "f2": {
+          "type": "question",
+          "settings": {
+            "question": "Does it smell?",
+            "answer": "<p>No. The oyster is preserved and sealed in its tin, so there's no fishy smell when she opens it.</p>"
+          }
+        },
+        "f3": {
+          "type": "question",
+          "settings": {
+            "question": "Will every pearl look the same?",
+            "answer": "<p>No two are identical. Each pearl varies slightly in size and shade, which makes hers one of a kind.</p>"
+          }
+        },
+        "f4": {
+          "type": "question",
+          "settings": {
+            "question": "What's included?",
+            "answer": "<p>The keepsake gift box, the oyster tin with the sealed oyster and pearl, and a pendant necklace to set the pearl in.</p>"
+          }
+        },
+        "f5": {
+          "type": "question",
+          "settings": {
+            "question": "Shipping information",
+            "answer": "<p>All orders ship within 24 hours. Delivery takes 5 to 8 days, and you'll get a tracking link by email.</p>"
+          }
+        },
+        "f6": {
+          "type": "question",
+          "settings": {
+            "question": "How can I contact you?",
+            "answer": "<p>Email us at support@presela.com and our team will get back to you as soon as possible.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6"
+      ]
+    },
+    "pearl_cta": {
+      "type": "presela-pearl-cta",
+      "settings": {
+        "eyebrow": "Ready when you are",
+        "heading": "Let her discover her pearl",
+        "perks": "30-day money-back guarantee | Arrives gift-ready | Ships within 24 hours",
+        "button_label": "Add to cart"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "pearl_reveal",
+    "pearl_real",
+    "pearl_inside",
+    "pearl_wear",
+    "pearl_reviews",
+    "pearl_delivery",
+    "pearl_faq",
+    "pearl_cta"
+  ]
+}

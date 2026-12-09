@@ -391,7 +391,7 @@
       if (!headerComponent) return;
 
       const isTouchDevice = 'ontouchstart' in window && navigator.maxTouchPoints > 0;
-      headerComponent.dataset.menuStyle = isTouchDevice ? 'drawer' : 'menu';
+      headerComponent.dataset.menuStyle = 'drawer';
     })();
   </script>
   <div class="header__underlay header__underlay-closed"></div>

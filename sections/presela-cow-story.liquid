@@ -1,0 +1,61 @@
+{% if product.handle == 'weighted-cow-plush' %}
+  <section class="ps-cow-story" aria-labelledby="CowStory-{{ section.id }}">
+    <div class="ps-cow-story__inner">
+      <div class="ps-cow-story__intro">
+        <h2 id="CowStory-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+        <div class="ps-cow-story__copy">{{ section.settings.intro }}</div>
+      </div>
+      {% assign story_image = section.settings.story_image | default: product.featured_image %}
+      {% if section.settings.story_video != blank %}
+        <div class="ps-cow-story__photo ps-cow-story__video" data-cow-motion data-sheets="https://cdn.shopify.com/s/files/1/0862/3122/0452/files/presela-cow-hd-01.jpg?v=1796029690|https://cdn.shopify.com/s/files/1/0862/3122/0452/files/presela-cow-hd-02.jpg?v=1796029699|https://cdn.shopify.com/s/files/1/0862/3122/0452/files/presela-cow-hd-03.jpg?v=1796029703|https://cdn.shopify.com/s/files/1/0862/3122/0452/files/presela-cow-hd-04.jpg?v=1796029708|https://cdn.shopify.com/s/files/1/0862/3122/0452/files/presela-cow-hd-05.jpg?v=1796029712|https://cdn.shopify.com/s/files/1/0862/3122/0452/files/presela-cow-hd-06.jpg?v=1796029715|https://cdn.shopify.com/s/files/1/0862/3122/0452/files/presela-cow-hd-07.jpg?v=1796029719|https://cdn.shopify.com/s/files/1/0862/3122/0452/files/presela-cow-hd-08.jpg?v=1796029723">
+          <canvas width="512" height="910" role="img" aria-label="Cozy Cow Plush moving product demonstration. Tap or press space to pause or resume." tabindex="0"></canvas>
+        </div>
+        <script src="{{ 'presela-cow-video.js' | asset_url }}" defer></script>
+      {% elsif story_image != blank %}
+        <div class="ps-cow-story__photo{% if section.settings.story_image == blank %} ps-cow-story__photo--crop{% endif %}">
+          {{ story_image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '360, 540, 750, 1000, 1200', sizes: '(min-width: 750px) 540px, 90vw', alt: 'Cream-colored cow plush with a brown nose and hooves' }}
+        </div>
+      {% endif %}
+      <h2 class="ps-cow-story__subheading">{{ section.settings.benefits_heading | escape }}</h2>
+      <div class="ps-cow-story__benefits">
+        {% for block in section.blocks %}
+          <article class="ps-cow-story__benefit" {{ block.shopify_attributes }}>
+            <div class="ps-cow-story__icon" aria-hidden="true">
+              {% case block.settings.icon %}
+                {% when 'heart' %}<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40 8 24C-2 13 13 2 24 14 35 2 50 13 40 24Z"/></svg>
+                {% when 'moon' %}<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M34 35A18 18 0 0 1 18 8a18 18 0 1 0 22 26 18 18 0 0 1-6 1Z"/><path d="M33 7v10M28 12h10M41 19v6M38 22h6"/></svg>
+                {% when 'gift' %}<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 23h32v19H8zM5 15h38v8H5zM24 15v27M24 15c-17 0-15-14-7-10 4 2 7 10 7 10Zm0 0c17 0 15-14 7-10-4 2-7 10-7 10Z"/></svg>
+              {% endcase %}
+            </div>
+            <h3>{{ block.settings.heading | escape }}</h3>
+            <div class="ps-cow-story__copy">{{ block.settings.text }}</div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+{% stylesheet %}
+.ps-cow-story{background:#f8f5ec;color:#19376a;padding:48px 20px 40px;text-align:center}
+.ps-cow-story__inner{max-width:960px;margin:0 auto}
+.ps-cow-story__intro{max-width:610px;margin:0 auto 26px}
+.ps-cow-story h2{font-size:clamp(23px,4vw,34px);font-weight:750;line-height:1.12;letter-spacing:-.025em;text-transform:uppercase;margin:0 0 16px;color:inherit}
+.ps-cow-story__copy{font-size:15px;line-height:1.65;color:#34465b}
+.ps-cow-story__copy p{margin:0 0 10px}.ps-cow-story__copy p:last-child{margin-bottom:0}
+.ps-cow-story__photo{max-width:540px;margin:0 auto 36px;border-radius:8px;overflow:hidden}
+.ps-cow-story__photo img{display:block;width:100%;height:auto}
+.ps-cow-story__photo--crop{aspect-ratio:1.08}.ps-cow-story__photo--crop img{width:100%;height:100%;object-fit:cover;object-position:center bottom}
+.ps-cow-story__subheading{max-width:530px;margin:0 auto 30px!important}
+.ps-cow-story__benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.ps-cow-story__benefit{max-width:370px;margin:auto;align-self:start}
+.ps-cow-story__icon{display:grid;place-items:center;width:86px;height:86px;background:#19376a;color:#fff;border-radius:50%;margin:0 auto 17px}
+.ps-cow-story__icon svg{width:44px;height:44px}
+.ps-cow-story h3{font-size:19px;font-weight:750;line-height:1.25;text-transform:uppercase;margin:0 0 10px;color:inherit}
+.ps-cow-story__support{margin:35px auto 0;max-width:540px;border:1px solid #e3dac9;padding:22px 18px;border-radius:8px;background:#fff}
+.ps-cow-story__support h3{font-size:16px;text-transform:none}.ps-cow-story__support p{font-size:14px;line-height:1.5;margin:0 0 12px}.ps-cow-story__support a{font-size:14px;color:#19376a;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:749px){.ps-cow-story{padding:34px 18px}.ps-cow-story__benefits{grid-template-columns:1fr;gap:32px}.ps-cow-story__benefit{width:100%}.ps-cow-story__photo{max-width:380px}.ps-cow-story h2{font-size:25px}.ps-cow-story__icon{width:76px;height:76px}.ps-cow-story__icon svg{width:39px;height:39px}}
+.ps-cow-story__video{position:relative;width:min(100%,383px);aspect-ratio:512/910;background-image:url("https://cdn.shopify.com/s/files/1/0862/3122/0452/files/presela-cow-hd-01.jpg?v=1796029690");background-size:400% 400%;background-position:0 0;background-repeat:no-repeat}.ps-cow-story__video canvas{display:block;width:100%;height:100%}.ps-cow-story__video canvas:focus-visible{outline:2px solid #19376a;outline-offset:-3px}
+{% endstylesheet %}
+{% schema %}
+{"name":"Weighted cow story","tag":"section","settings":[{"type":"text","id":"heading","label":"Heading","default":"Make every evening a little cozier"},{"type":"richtext","id":"intro","label":"Introduction","default":"<p>Meet the sweetest little addition to your favorite cozy corner. With its shaggy Highland cow look and adorable expression, this plush is made for moments when you want to slow down.</p><p>Keep it nearby while you read, watch a movie or unwind after a long day.</p>"},{"type":"image_picker","id":"story_image","label":"Product lifestyle image"},{"type":"video","id":"story_video","label":"Product lifestyle video"},{"type":"text","id":"benefits_heading","label":"Benefits heading","default":"A little cow. A whole lot of charm."}],"blocks":[{"type":"benefit","name":"Benefit","settings":[{"type":"select","id":"icon","label":"Icon","options":[{"value":"heart","label":"Heart"},{"value":"moon","label":"Moon"},{"value":"gift","label":"Gift"}],"default":"heart"},{"type":"text","id":"heading","label":"Heading"},{"type":"richtext","id":"text","label":"Text"}]}],"max_blocks":3,"presets":[{"name":"Weighted cow story"}]}
+{% endschema %}

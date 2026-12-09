@@ -1,25 +1,16 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "hero_jVaWmY": {
-      "type": "presela-hero",
+    "presela_home": {
+      "type": "presela-home",
       "settings": {
-        "eyebrow": "",
-        "heading": "Wear it your way.",
-        "copy": "",
-        "primary_label": "Shop the collection",
-        "image": "shopify://shop_images/presela-editorial-streetwear-hero.png"
+        "heading": "Gifts they'll actually love.",
+        "description": "<p>Fun, thoughtful finds for pet lovers, plush fans, tech lovers and people of faith. Ships fast, backed by our 30-day guarantee.</p>",
+        "button_label": "Shop gifts",
+        "button_link": "shopify://collections/gifts",
+        "hero_image": "shopify://shop_images/IMG_5877.jpg"
       }
     },
-    "product_list_fa6P9H": {
+    "gifts_list": {
       "type": "product-list",
       "blocks": {
         "static-header": {
@@ -58,7 +49,7 @@
               "type": "_product-list-text",
               "name": "t:names.collection_title",
               "settings": {
-                "text": "<h3>Featured Collection</h3>",
+                "text": "<h2>Gifts they'll love</h2>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -83,7 +74,7 @@
               "type": "_product-list-button",
               "name": "t:names.product_list_button",
               "settings": {
-                "label": "View all",
+                "label": "Shop all gifts",
                 "open_in_new_tab": false,
                 "style_class": "button-unstyled",
                 "width": "fit-content",
@@ -187,7 +178,7 @@
       },
       "name": "t:names.featured_collection",
       "settings": {
-        "collection": "all",
+        "collection": "gifts",
         "layout_type": "grid",
         "carousel_on_mobile": false,
         "max_products": 8,
@@ -205,56 +196,10 @@
         "padding-block-end": 48,
         "show_presela_concepts": false
       }
-    },
-    "presela_faq": {
-      "type": "presela-faq",
-      "settings": {},
-      "blocks": {
-        "question0": {
-          "type": "question",
-          "settings": {
-            "question": "When will my order ship?",
-            "answer": "<p>Orders ship out within 72 hours of payment confirmation. See our <a href=\"/pages/shipping-policy\">Shipping Policy</a> for delivery estimates.</p>"
-          }
-        },
-        "question1": {
-          "type": "question",
-          "settings": {
-            "question": "How do I track my order?",
-            "answer": "<p>Open the <a href=\"/pages/track-order\">Track Order page</a> and sign in with the email you used at checkout. Select your order to see its status and any carrier tracking details.</p>"
-          }
-        },
-        "question2": {
-          "type": "question",
-          "settings": {
-            "question": "What is your return policy?",
-            "answer": "<p>Eligible physical products are covered by our 30-day money-back guarantee. See the <a href=\"/pages/refund-policy\">Refund Policy</a> for eligibility and how to request a return.</p>"
-          }
-        },
-        "question3": {
-          "type": "question",
-          "settings": {
-            "question": "How do I manage or cancel VIP membership?",
-            "answer": "<p>Go to the <a href=\"/pages/cancel-membership\">Cancel Membership page</a> to manage or cancel your Presela VIP membership.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "question0",
-        "question1",
-        "question2",
-        "question3"
-      ]
-    },
-    "presela_vip_feature": {
-      "type": "presela-vip-feature",
-      "settings": {}
     }
   },
   "order": [
-    "hero_jVaWmY",
-    "product_list_fa6P9H",
-    "presela_vip_feature",
-    "presela_faq"
+    "presela_home",
+    "gifts_list"
   ]
 }

@@ -1,0 +1,15 @@
+{%- comment -%}
+  Pearl page image slot. Shows the chosen image, or a labelled placeholder
+  so the merchant can see where an image belongs.
+  Params: image (image_picker value), label (string), ratio (css aspect-ratio, e.g. '4/5'), sizes, class
+{%- endcomment -%}
+<div class="ps-pearl__media {{ class }}" style="--ratio: {{ ratio | default: '1/1' }}">
+  {%- if image != blank -%}
+    {{ image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: sizes, widths: '360, 540, 720, 900, 1080, 1400', alt: image.alt | default: label }}
+  {%- else -%}
+    <div class="ps-pearl__ph" role="img" aria-label="Image placeholder: {{ label | escape }}">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>
+      <span>{{ label | escape }}</span>
+    </div>
+  {%- endif -%}
+</div>

@@ -10,6 +10,22 @@
   @example
   {% render 'cart-products', force_empty: true %}
 {% enddoc %}
+{%- assign ps_orange_cart = false -%}
+{%- for ps_ci in cart.items -%}{%- if ps_ci.product.handle == 'interactive-squirrel-dog-toy' -%}{%- assign ps_orange_cart = true -%}{%- endif -%}{%- endfor -%}
+{%- if ps_orange_cart -%}
+<style>
+#cart-drawer .ps-cart-ribbon{background:linear-gradient(110deg,#ff6a13,#ff8a1c)!important}
+#cart-drawer .cart-items__price,#cart-drawer .cart-items__price *,#cart-drawer .ps-protection-title b,#cart-drawer .ps-protection-details,#cart-drawer .ps-protection-icon{color:#151515!important}
+#cart-drawer .cart__checkout-button{background:#ff6a13!important;border-color:#ff6a13!important;color:#fff!important}
+#cart-drawer .cart__checkout-button:hover{background:#e8590c!important}
+#cart-drawer .ps-protection{background:#fff4ec!important;border-color:#ffd9bf!important;color:#151515!important}
+#cart-drawer .ps-protection-switch input:checked+span{background:#ff6a13!important}
+#cart-drawer .theme-drawer__close,#cart-drawer [class*="close"]{border-color:#ff6a13!important;color:#151515!important}
+#cart-drawer .ps-single-qty__pill{background:#fff4ec!important;border-color:#ffd9bf!important;color:#151515!important}
+#cart-drawer .cart-items__title,#cart-drawer .cart-items__title a{color:#151515!important}
+</style>
+{%- endif -%}
+
 
 {% render 'cart-typography-styles' %}
 {% render 'price-styles' %}
@@ -145,21 +161,96 @@
           </thead>
 
           <tbody role="rowgroup">
-            {% for item in cart.items %}
+            {% assign ps_merchandise_count = 0 %}{% for ps_item in cart.items %}{% unless ps_item.product.handle == 'shipping-protection' %}{% assign ps_merchandise_count = ps_merchandise_count | plus: ps_item.quantity %}{% endunless %}{% endfor %}
+            {%- liquid
+              assign display_items = cart.items
+              if context == 'drawer'
+                assign handles = cart.items | map: 'product' | map: 'handle'
+                if handles contains 'smudge-monkey' and handles contains 'fabulous-banana'
+                  assign display_items = cart.items | slice: 0, 0
+                  assign banana_lines = cart.items | slice: 0, 0
+                  for cart_line in cart.items
+                    assign line_slice = cart.items | slice: forloop.index0, 1
+                    if cart_line.product.handle == 'fabulous-banana' and cart_line.parent_relationship.parent == null
+                      assign banana_lines = banana_lines | concat: line_slice
+                    else
+                      assign display_items = display_items | concat: line_slice
+                    endif
+                  endfor
+                  assign display_items = display_items | concat: banana_lines
+                endif
+              endif
+            -%}
+            {% for item in display_items %}
+              {% assign actual_line_index = nil %}
+              {% for cart_line_lookup in cart.items %}
+                {% if cart_line_lookup.key == item.key %}
+                  {% assign actual_line_index = forloop.index %}
+                  {% break %}
+                {% endif %}
+              {% endfor %}
+              {% if context == 'drawer' %}
+                {% if item.product.handle == 'rat-shipping-fee' or item.product.handle == 'rat-handling-fee' %}{% continue %}{% endif %}
+              {% endif %}
+              {% assign presela_vip_line = false %}
+              {% if item.product.handle == 'presela-vip-cart-test' or item.product.handle == 'presela-vip-membership' %}
+                {% assign presela_vip_line = true %}
+              {% endif %}
+              {%- liquid
+                assign cup_bundle = false
+                assign compact_cup_bundle = false
+                if item.product.handle == 'holiday-collectible-cups-buy-2' or item.product.handle == 'holiday-collectible-cups-buy-3'
+                  assign cup_bundle = true
+                  if context == 'drawer' and item.item_components.size > 0
+                    assign compact_cup_bundle = true
+                    assign cup_bundle_size = item.product.handle | slice: -1
+                  endif
+                endif
+                assign hide_bundle_unit_price = false
+                if compact_cup_bundle and item.quantity == 1 and item.original_price == item.final_price
+                  unless item.variant.compare_at_price > item.original_price
+                    assign hide_bundle_unit_price = true
+                  endunless
+                endif
+                assign cart_thumbnail = item.image
+                if cart_thumbnail == blank and cup_bundle
+                  for component in item.item_components
+                    if component.product.handle == 'holiday-bearista-collection'
+                      assign cart_thumbnail = component.image | default: component.variant.featured_image | default: component.product.featured_image
+                      if cart_thumbnail != blank
+                        break
+                      endif
+                    endif
+                  endfor
+                endif
+                assign line_reference = item.original_line_price
+                assign show_compare_savings = false
+                if context == 'drawer'
+                  capture line_reference
+                    render 'presela-cart-line-reference', item: item, cart: cart
+                  endcapture
+                  assign line_reference = line_reference | plus: 0
+                  if line_reference > item.original_line_price
+                    assign show_compare_savings = true
+                  endif
+                endif
+                assign line_savings = line_reference | minus: item.final_line_price
+              -%}
               <tr
                 id="CartItem-{{ item.key }}"
                 role="row"
-                class="cart-items__table-row{% if item.product.handle == 'presela-vip-membership' %} ps-cart-vip-row{% endif %}{% if item.parent_relationship.parent != null %} cart-items__nested-line{% endif %}{% if context == 'drawer' %}{% unless item.unit_price_measurement %} cart-items__table-row--full-width-variants{% endunless %}{% endif %}"
+                class="cart-items__table-row{% if item.product.template_suffix == 'sun-kissed-sweatshirt' %} ps-cart-line--single{% endif %}{% if show_compare_savings %} ps-cart-line--reference{% endif %}{% if item.parent_relationship.parent != null %} cart-items__nested-line{% endif %}{% if context == 'drawer' %}{% unless item.unit_price_measurement %} cart-items__table-row--full-width-variants{% endunless %}{% endif %}"
                 ref="cartItemRows[]"
+                data-line-index="{{ actual_line_index }}"
                 data-parent-key="{{ item.parent_relationship.parent.key }}"
-                data-key="{{ item.key }}"
+                data-key="{{ item.key }}"{% if item.product.handle == 'shipping-protection' %} data-presela-protection-line{% if context == 'drawer' and ps_merchandise_count > 0 %} data-presela-hide-protection{% endif %}{% endif %}
               >
                 <td
                   class="cart-items__media"
                   role="cell"
                   headers="productImage"
                 >
-                  {% if item.image -%}
+                  {% if cart_thumbnail -%}
                     {% liquid
                       assign ratio = 1
                       assign border_opacity = settings.cart_thumbnail_border_opacity | divided_by: 100.0
@@ -171,16 +262,16 @@
                       if block_settings.image_ratio == 'portrait'
                         assign ratio = 0.8
                       elsif block_settings.image_ratio == 'adapt'
-                        assign ratio = item.image.aspect_ratio
+                        assign ratio = cart_thumbnail.aspect_ratio
                       endif
                     %}
                     <a
-                      href="{{ item.url }}"
+                      {% unless item.product.handle == 'shipping-protection' or presela_vip_line %}href="{{ item.url }}"{% endunless %}
                       class="cart-items__media-container"
                       style="--ratio:{{ ratio }};"
                     >
                       {%- liquid
-                        echo item.image | image_url: width: 250 | image_tag: class: 'cart-items__media-image border-style', style: border_override
+                        echo cart_thumbnail | image_url: width: 250 | image_tag: class: 'cart-items__media-image border-style', style: border_override
                       -%}
                     </a>
                   {%- endif %}
@@ -199,13 +290,17 @@
                     -%}
                     <div class="cart-items__title-row">
                       <a
-                        href="{{ item.url }}"
+                        {% unless item.product.handle == 'shipping-protection' or presela_vip_line %}href="{{ item.url }}"{% endunless %}
                         class="cart-items__title"
                         {% if item.parent_relationship.parent != null %}
                           aria-label="{{ 'accessibility.nested_product' | t: product_title: item.product.title, parent_title: item.parent_relationship.parent.title | escape }}"
                         {% endif %}
                       >
-                        {{- item.product.title -}}
+                        {%- if compact_cup_bundle -%}
+                          {{- item.product.title | split: ' — ' | first -}}
+                        {%- else -%}
+                          {{- item.product.title -}}
+                        {%- endif -%}
                       </a>
                       {%- render 'cart-disclosure-tooltip',
                         product: item.product,
@@ -213,16 +308,34 @@
                         mode: 'trigger'
                       -%}
                     </div>
-                    {% if item.product.handle == 'presela-vip-membership' %}
-                      <p class="ps-cart-vip-terms">Every 28 days · Renews until canceled</p>
-                    {% endif %}
                     {% if item.product.vendor and block_settings.vendor %}
                       <p>
                         <bdi>{{ item.product.vendor }}</bdi>
                       </p>
                     {% endif %}
 
-                    {%- if item.item_components.size != 0 -%}
+                    {%- if compact_cup_bundle -%}
+                      <div class="ps-cart-cup-bundle">
+                        <span class="ps-cart-cup-count">{{ cup_bundle_size }}-cup bundle</span>
+                        <ul class="ps-cart-cup-designs list-unstyled" role="list" aria-label="Cup designs">
+                          {%- assign has_bear_keychain = false -%}
+                          {%- for component in item.item_components -%}
+                            {%- if component.product.handle == 'free-christmas-bear-keychain' -%}
+                              {%- assign has_bear_keychain = true -%}
+                              {%- continue -%}
+                            {%- endif -%}
+                            <li>
+                              {{- component.variant.title | default: component.title | escape -}}
+                              {%- if component.quantity > 1 %} × {{ component.quantity }}{% endif -%}
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                        <div class="ps-cart-cup-benefits">
+                          <span class="ps-cart-cup-gift">Free shipping</span>
+                          {%- if has_bear_keychain -%}<span class="ps-cart-cup-gift">Free bear keychain</span>{%- endif -%}
+                        </div>
+                      </div>
+                    {%- elsif item.item_components.size != 0 -%}
                       <ul class="cart-items__bundle list-unstyled">
                         {%- for component in item.item_components -%}
                           <li>
@@ -241,16 +354,40 @@
                       or item.properties.size != 0
                       or item.selling_plan_allocation != null
                     -%}
-                      {%- if item.product.has_only_default_variant == false and item.item_components.size == 0 -%}
+                      {%- if item.product.handle == 'rat-plush' and item.item_components.size == 0 -%}
+                        {%- liquid
+                          assign rat_count = item.variant.option1 | remove: 'Buy ' | plus: 0
+                          assign rat_colors = item.variant.option2 | append: ' + ' | append: item.variant.option3 | split: ' + '
+                          assign rat_unique_colors = rat_colors | uniq
+                        -%}
+                        <div class="ps-cart-cup-bundle">
+                          <span class="ps-cart-cup-count">{{ rat_count }}-rat bundle</span>
+                          <ul class="ps-cart-cup-designs list-unstyled" role="list" aria-label="Rat colors">
+                            {%- for color in rat_unique_colors -%}
+                              {%- if color == 'None' or color == blank -%}{%- continue -%}{%- endif -%}
+                              {%- assign color_count = 0 -%}
+                              {%- for selected_color in rat_colors -%}
+                                {%- if selected_color == color -%}{%- assign color_count = color_count | plus: 1 -%}{%- endif -%}
+                              {%- endfor -%}
+                              <li>{{ color | escape }} × {{ color_count }}</li>
+                            {%- endfor -%}
+                          </ul>
+                        </div>
+                      {%- elsif item.product.has_only_default_variant == false and item.item_components.size == 0 -%}
                         <dl class="cart-items__variants">
+                          {%- assign shown_option = false -%}
                           {%- for option in item.options_with_values -%}
+                            {%- if item.product.handle == 'smudge-monkey' and option.value == 'None' -%}
+                              {%- continue -%}
+                            {%- endif -%}
                             <div class="cart-items__variant">
                               <dt class="visually-hidden">{{ option.name }}:</dt>
                               <dd>
-                                {{- option.value -}}
-                                {%- if forloop.last != true %},&nbsp;{% endif -%}
+                                {%- if shown_option %},&nbsp;{% endif -%}
+                                {{- option.value | escape -}}
                               </dd>
                             </div>
+                            {%- assign shown_option = true -%}
                           {%- endfor -%}
                         </dl>
                       {%- endif -%}
@@ -259,7 +396,7 @@
                         assign has_visible_properties = false
                         for property in item.properties
                           assign property_first_char = property.first | slice: 0
-                          if property.last != blank and property_first_char != '_' and property.first != 'Billing terms'
+                          if property.last != blank and property_first_char != '_'
                             assign has_visible_properties = true
                             break
                           endif
@@ -269,7 +406,7 @@
                         <dl class="cart-items__properties">
                           {%- for property in item.properties -%}
                             {%- assign property_first_char = property.first | slice: 0 -%}
-                            {%- if property.last != blank and property_first_char != '_' and property.first != 'Billing terms' -%}
+                            {%- if property.last != blank and property_first_char != '_' -%}
                               <div class="cart-items__property">
                                 <dt>{{ property.first }}:</dt>
                                 <dd>
@@ -296,7 +433,13 @@
                         >
                           {%- for discount in item.line_level_discount_allocations -%}
                             <li>
-                              <bdi>{{ discount.discount_application.title | escape }}</bdi>
+                              <bdi>
+                                {%- if show_compare_savings and discount.discount_application.title == 'Leopard Jelly Cat — Buy 2 for $34.95' -%}
+                                  Buy 2 bundle
+                                {%- else -%}
+                                  {{ discount.discount_application.title | escape }}
+                                {%- endif -%}
+                              </bdi>
                             </li>
                           {%- endfor -%}
                         </ul>
@@ -304,7 +447,8 @@
                     {%- endif -%}
                   </div>
 
-                  <div class="cart-items__unit-price-wrapper{% if item.product.handle == 'presela-vip-membership' %} ps-cart-vip-unit-price{% endif %}">
+                  {% unless show_compare_savings or hide_bundle_unit_price %}
+                  <div class="cart-items__unit-price-wrapper">
                     <div>
                       {% if item.original_price != item.final_price %}
                         <span class="visually-hidden">{{ 'content.price_sale' | t }}</span>
@@ -339,6 +483,7 @@
                       {% endif %}
                     </div>
                   </div>
+                  {% endunless %}
                 </td>
                 <td
                   class="cart-items__quantity"
@@ -349,27 +494,49 @@
                   {% assign can_update_quantity = item.instructions.can_update_quantity
                     | default: true, allow_false: true
                   %}
-                  <div class="cart-items__quantity-controls">
-                    {% render 'volume-pricing-info',
-                      variant: item.variant,
-                      unique_id: item.index,
-                      quantity: item.quantity
-                    %}
+                  <div class="cart-items__quantity-controls{% if item.product.handle == 'cat-paw-projection-light' or item.product.handle == 'cyber-truck-bluetooth-speaker' or item.product.handle == 'interactive-squirrel-dog-toy' or item.product.handle == 'christian-color-changing-mug' %} ps-single-qty{% endif %}">
+                    {% if presela_vip_line %}
+                      <span class="cart-primary-typography">Quantity: {{ item.quantity }}</span>
+                    {% elsif item.product.handle == 'cat-paw-projection-light' or item.product.handle == 'cyber-truck-bluetooth-speaker' or item.product.handle == 'interactive-squirrel-dog-toy' or item.product.handle == 'christian-color-changing-mug' %}
+                      <span class="ps-single-qty__pill">Qty 1</span>
+                      {% if item.quantity > 1 %}
+                        <script>
+                          (function(){if(window.__psPawFix)return;window.__psPawFix=1;
+                          fetch('/cart/change.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:{{ item.key | json }},quantity:1})}).then(function(){location.reload()});})();
+                        </script>
+                      {% endif %}
+                    {% elsif item.product.handle == 'rose-gift-box' or item.product.handle == 'pearl-necklace' %}
+                      <span class="cart-primary-typography">Quantity: 1</span>
+                      {% if item.quantity > 1 %}
+                        <script>
+                          (function(){if(window.__psRoseFix)return;window.__psRoseFix=1;
+                          fetch('/cart/change.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:{{ item.key | json }},quantity:1})}).then(function(){location.reload()});})();
+                        </script>
+                      {% endif %}
+                    {% else %}
+                      {% render 'volume-pricing-info',
+                        variant: item.variant,
+                        unique_id: actual_line_index,
+                        quantity: item.quantity
+                      %}
 
-                    {% render 'quantity-selector',
-                      product: item.product,
-                      variant: item.variant,
-                      in_cart_quantity: item.quantity,
-                      line_index: item.index,
-                      class: 'cart-primary-typography',
-                      can_update_quantity: can_update_quantity
-                    %}
+                      {% assign quantity_line_index = actual_line_index | minus: 1 %}
+                      {% render 'quantity-selector',
+                        product: item.product,
+                        variant: item.variant,
+                        in_cart_quantity: item.quantity,
+                        line_index: quantity_line_index,
+                        class: 'cart-primary-typography',
+                        can_update_quantity: can_update_quantity
+                      %}
+                    {% endif %}
 
                     <button
                       class="button cart-items__remove"
                       type="button"
                       aria-label="{{ 'accessibility.remove_item' | t: title: item.title | escape }}"
-                      on:click="/onLineItemRemove/{{ item.index | plus: 1 }}"
+                      on:click="/onLineItemRemove/{{ actual_line_index }}"
+                      data-line-key="{{ item.key | escape }}"
                       {% assign can_remove = item.instructions.can_remove | default: true, allow_false: true %}
                       {% if can_remove == false %}
                         hidden
@@ -383,7 +550,7 @@
                 <td
                   class="cart-items__error hidden"
                   role="cell"
-                  ref="cartItemErrorContainer-{{ item.index | plus: 1 }}"
+                  ref="cartItemErrorContainer-{{ actual_line_index }}"
                   headers="quantity"
                 >
                   <div
@@ -395,7 +562,7 @@
                     </span>
                     <small
                       class="cart-item__error-text cart-primary-typography"
-                      ref="cartItemError-{{ item.index | plus: 1 }}"
+                      ref="cartItemError-{{ actual_line_index }}"
                     ></small>
                   </div>
                 </td>
@@ -413,9 +580,15 @@
                   role="cell"
                   headers="productTotal"
                 >
+                  {% if line_savings > 0 %}
+                    <s class="ps-line-original"><bdi>{{ line_reference | money }}</bdi></s>
+                  {% endif %}
                   <text-component value="{{ price | strip_html }}"
                     ><bdi>{{ price }}</bdi></text-component
                   >
+                  {% if line_savings > 0 and compact_cup_bundle == false %}
+                    <small class="ps-line-saving">You save <bdi>{{ line_savings | money }}</bdi></small>
+                  {% endif %}
                   {%- if item.unit_price_measurement -%}
                     <div class="cart-items__price-unit cart-secondary-typography">
                       {% render 'unit-price', price: unit_price, measurement: item.unit_price_measurement %}
@@ -629,6 +802,47 @@
     margin-block-start: var(--margin-3xs);
   }
 
+  .ps-cart-cup-bundle {
+    display: grid;
+    justify-items: start;
+    gap: 4px;
+    margin-block-start: 4px;
+    line-height: 1.35;
+  }
+
+  .ps-cart-cup-bundle .ps-cart-cup-count {
+    font-size: 0.75rem;
+    font-weight: 650;
+  }
+
+  .ps-cart-cup-designs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 5px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ps-cart-cup-bundle .ps-cart-cup-designs li {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #edf3f8;
+    color: #314967;
+    font-size: 0.75rem;
+  }
+
+  .ps-cart-cup-benefits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 8px;
+  }
+
+  .ps-cart-cup-bundle .ps-cart-cup-gift {
+    color: #315b47;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
   .cart-items__details * {
     font-size: var(--font-size--sm);
   }
@@ -668,6 +882,12 @@
     margin: 0;
   }
 
+
+  .ps-single-qty{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
+  .ps-single-qty__pill{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:999px;background:#eef4fa;border:1px solid #d6e3ef;color:#19376a;font-size:14px;font-weight:700}
+  .ps-single-qty .cart-items__remove{margin-left:auto;display:inline-grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid #e3e8ef;background:#fff;color:#8a94a6;transition:color .15s,border-color .15s,background .15s}
+  .ps-single-qty .cart-items__remove:hover{color:#c4283f;border-color:#f3c6cd;background:#fdf1f2}
+  .ps-single-qty .cart-items__remove svg{width:18px;height:18px}
   .cart-items__quantity {
     grid-area: quantity;
     margin-block-start: var(--margin-xs);
@@ -719,6 +939,45 @@
     display: block;
     font-size: var(--font-size--sm);
     line-height: var(--line-height);
+  }
+
+  #cart-drawer .ps-cart-line--reference {
+    grid-template-columns: clamp(2.5rem, 15cqi, 4.75rem) minmax(0, 1fr) max-content;
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+      'media details price'
+      'media variants price'
+      'media quantity quantity'
+      'media error error';
+    column-gap: clamp(.5rem, 2.5cqi, .9rem);
+  }
+
+  #cart-drawer .ps-cart-line--reference .cart-items__price {
+    display: grid;
+    justify-items: end;
+    gap: .2rem;
+    min-width: 0;
+  }
+
+  #cart-drawer .ps-cart-line--reference .cart-items__price bdi {
+    white-space: nowrap;
+  }
+
+  #cart-drawer .ps-cart-line--reference .ps-line-saving {
+    padding: .2rem .4rem;
+    border-radius: .35rem;
+    background: #eef7f0;
+    color: #235b43;
+    font-size: .75rem;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  #cart-drawer .ps-cart-line--reference .cart-items__variants-wrapper {
+    margin-block-start: .25rem;
+    font-size: .8125rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
   }
 
   .cart-items__price-unit {

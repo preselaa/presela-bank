@@ -1,44 +1,27 @@
+{% doc %}
+  Renders an optional paid shipping protection add-on using the store's existing product.
+{% enddoc %}
 {% liquid
-  assign protection = settings.presela_protection_product | default: all_products['shipping-protection']
-  assign protection_variant = protection.selected_or_first_available_variant
-  assign protection_added = false
-  assign protection_key = ''
-  assign physical_items = false
+  assign ps_protection = all_products['shipping-protection']
+  assign ps_variant = ps_protection.selected_or_first_available_variant
+  assign ps_has_protection = false
+  assign ps_has_merchandise = false
   for item in cart.items
-    if item.product.id == protection.id
-      assign protection_added = true
-      assign protection_key = item.key
-    elsif item.requires_shipping and item.product.handle != 'presela-vip-membership'
-      assign physical_items = true
+    if item.product.handle == 'shipping-protection'
+      assign ps_has_protection = true
+    elsif item.product.handle != 'presela-vip-cart-test' and item.product.handle != 'presela-vip-membership'
+      assign ps_has_merchandise = true
     endif
   endfor
 %}
-<div data-hydration-key="presela-shipping-protection">
-  {% if protection_variant.available and physical_items or protection_added %}
-    <div class="ps-protection ps-protection-toggle">
-      <div class="ps-protection-row">
-        <span class="ps-protection-icon">
-          {% if protection.featured_image != blank %}
-            {{ protection.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', widths: '60,120', alt: '' }}
-          {% elsif settings.presela_protection_icon != blank %}
-            {{ settings.presela_protection_icon | image_url: width: 120 | image_tag: loading: 'lazy', widths: '60,120', alt: '' }}
-          {% else %}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-3Z"/><path d="m8 12 2.5 2.5L16 9"/></svg>
-          {% endif %}
-        </span>
-        <div class="ps-protection-copy">
-          <strong>Shipping Protection</strong>
-          <p>{{ settings.presela_protection_description | escape }}</p>
-        </div>
-        <span class="ps-protection-price">{{ protection_variant.price | money }}</span>
-        <form action="{% if protection_added %}{{ routes.cart_change_url }}{% else %}{{ routes.cart_add_url }}{% endif %}" method="post" data-ps-protection-form data-action="{% if protection_added %}remove{% else %}add{% endif %}">
-          <input type="hidden" name="id" value="{% if protection_added %}{{ protection_key | escape }}{% else %}{{ protection_variant.id }}{% endif %}">
-          <input type="hidden" name="quantity" value="{% if protection_added %}0{% else %}1{% endif %}">
-          <button class="ps-protection-switch" type="submit" role="switch" aria-label="Shipping protection, {{ protection_variant.price | money | escape }}" aria-checked="{{ protection_added }}"><span aria-hidden="true"></span></button>
-        </form>
-      </div>
-      
-      <p data-ps-protection-error role="alert"></p>
+{% if ps_variant != blank and ps_variant.available and ps_has_merchandise or ps_has_protection %}
+  <presela-shipping-protection class="ps-protection" data-variant="{{ ps_variant.id }}" data-product="{{ ps_protection.id }}" data-in-cart="{{ ps_has_protection }}"{% if ps_has_protection and ps_has_merchandise == false %} data-protection-only{% endif %}>
+    <div class="ps-protection-main">
+      <span class="ps-protection-icon">{% if ps_protection.featured_image != blank %}{{ ps_protection.featured_image | image_url: width: 144 | image_tag: loading: 'lazy', alt: 'Shipping protection' }}{% else %}<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4 6v5c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>{% endif %}</span>
+      <div class="ps-protection-copy"><div class="ps-protection-title"><strong>Shipping Protection</strong><b>{{ ps_variant.price | money }}</b></div><span>Protect your order from loss, damage, or theft in transit.</span></div>
+      <label class="ps-protection-switch"><input type="checkbox" data-protection-toggle aria-label="Add optional shipping protection for {{ ps_variant.price | money | strip_html | escape }}" {% if ps_has_protection or ps_has_merchandise %}checked{% endif %}><span aria-hidden="true"></span></label>
     </div>
-  {% endif %}
-</div>
+    {% if ps_protection.description != blank %}<details class="ps-protection-details"><summary>Protection details</summary>{{ ps_protection.description }}</details>{% endif %}
+    <p data-protection-error class="ps-protection-error" role="alert" hidden></p>
+  </presela-shipping-protection>
+{% endif %}

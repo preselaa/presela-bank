@@ -148,6 +148,30 @@
           assign should_use_pills = true
 
           for value in filter.values
+            comment
+              <locksmith:df62> Code added automatically by the Locksmith app. Do not modify or remove.
+            endcomment
+            assign var = "true"
+            assign locksmith_60f8_tag_locked = false
+            if value.param_name == 'filter.p.tag'
+              assign locksmith_60f8_tag = value.label | prepend: ',' | append: ','
+              assign locksmith_60f8_locked_tags = ',vip-exclusive,'
+              if locksmith_60f8_locked_tags contains locksmith_60f8_tag
+                assign locksmith_60f8_tag_locked = true
+              endif
+            endif
+            if locksmith_60f8_tag_locked
+              capture var
+                render 'locksmith-variables', scope: 'subject', subject: value, subject_parent: filter, variable: 'transparent'
+              endcapture
+            endif
+            if var == "true"
+            else
+              continue
+            endif
+            comment
+              </locksmith:df62> End Locksmith code block.
+            endcomment
             if value.label.size > 3
               assign should_use_pills = false
               break
@@ -200,15 +224,21 @@
             {% endif %}
             name="{{ filter.label }}"
           >
+            {%- comment %}<locksmith:383a>{% endcomment -%}
+              {%- assign locksmith_e16a_forloop__size = 0 %}{%- for value in filter.values -%}{% assign var = "true" %}{% assign locksmith_8b62_tag_locked = false %}{% if value.param_name == 'filter.p.tag' %}{% assign locksmith_8b62_tag = value.label | prepend: ',' | append: ',' %}{% assign locksmith_8b62_locked_tags = ',vip-exclusive,' %}{% if locksmith_8b62_locked_tags contains locksmith_8b62_tag %}{% assign locksmith_8b62_tag_locked = true %}{% endif %}{% endif %}{% if locksmith_8b62_tag_locked %}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: value, subject_parent: filter, variable: 'transparent' %}{% endcapture %}{% endif %}{% if var == 'true' %}{% assign locksmith_e16a_forloop__size = locksmith_e16a_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_e16a_forloop__index = nil -%}
+            {%- comment %}</locksmith:383a>{% endcomment -%}
             {%- for value in filter.values -%}
+              {%- comment %}<locksmith:ac35>{% endcomment -%}
+                {%- assign var = "true" %}{% assign locksmith_d896_tag_locked = false %}{% if value.param_name == 'filter.p.tag' %}{% assign locksmith_d896_tag = value.label | prepend: ',' | append: ',' %}{% assign locksmith_d896_locked_tags = ',vip-exclusive,' %}{% if locksmith_d896_locked_tags contains locksmith_d896_tag %}{% assign locksmith_d896_tag_locked = true %}{% endif %}{% endif %}{% if locksmith_d896_tag_locked %}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: value, subject_parent: filter, variable: 'transparent' %}{% endcapture %}{% endif %}{% if var == "true" %}{% if locksmith_e16a_forloop__index == nil %}{% assign locksmith_e16a_forloop__index = 1 %}{% assign locksmith_e16a_forloop__index0 = 0 %}{% else %}{% assign locksmith_e16a_forloop__index = locksmith_e16a_forloop__index | plus: 1 %}{% assign locksmith_e16a_forloop__index0 = locksmith_e16a_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_e16a_forloop__index == 1 %}{% assign locksmith_e16a_forloop__first = true %}{% else %}{% assign locksmith_e16a_forloop__first = false %}{% endif %}{% if locksmith_e16a_forloop__index == locksmith_e16a_forloop__size %}{% assign locksmith_e16a_forloop__last = true %}{% else %}{% assign locksmith_e16a_forloop__last = false %}{% endif %}{% assign locksmith_e16a_forloop__rindex = locksmith_e16a_forloop__size | minus: locksmith_e16a_forloop__index | minus: 1 %}{% assign locksmith_e16a_forloop__rindex0 = locksmith_e16a_forloop__size | minus: locksmith_e16a_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
+              {%- comment %}</locksmith:ac35>{% endcomment -%}
               {% liquid
-                assign input_id = 'Filter-' | append: filter.param_name | escape | append: '-' | append: forloop.index | replace: '.', '-' | append: '-' | append: filter_style | append: '-' | append: in_drawer
+                assign input_id = 'Filter-' | append: filter.param_name | escape | append: '-' | append: locksmith_e16a_forloop__index | replace: '.', '-' | append: '-' | append: filter_style | append: '-' | append: in_drawer
                 assign is_disabled = false
                 if value.count == 0 and value.active == false
                   assign is_disabled = true
                 endif
                 assign hidden_class = null
-                if forloop.index > inital_visible_values and render_show_more
+                if locksmith_e16a_forloop__index > inital_visible_values and render_show_more
                   assign hidden_class = 'hidden'
                   if filter_style == 'horizontal'
                     assign hidden_class = 'mobile:hidden'

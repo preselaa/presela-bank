@@ -1,11 +1,6 @@
 {% render 'theme-drawer-styles' %}
 {% liquid
   assign block_settings = block.settings
-  assign buy_buttons_key = block.id | split: '__' | last
-  assign use_presela_purchase_area = false
-  if request.page_type == 'product' and buy_buttons_key == 'buy_buttons_eYQEYi'
-    assign use_presela_purchase_area = true
-  endif
   assign product = closest.product
   if request.visual_preview_mode and product == blank
     assign product = collections.all.products.first
@@ -42,17 +37,22 @@
 
 <span
   class="buy-buttons-block buy-buttons-block--{{ block.id }}"
+  {% if block_settings.presela_faq_target and request.page_type == 'product' %}
+    id="presela-purchase-options"
+    tabindex="-1"
+  {% endif %}
   {% if block_settings.text_color != blank %}
     style="--color: {{ block_settings.text_color }}; --color-rgb: {{ block_settings.text_color.rgb  }}"
   {% endif %}
   {{ block.shopify_attributes }}
 >
-  {%- if product != blank -%}
+  {%- if product != blank and product.handle != 'shipping-protection' -%}
     {%- assign product_form_id = 'BuyButtons-ProductForm-' | append: section.id -%}
     <product-form-component
       data-section-id="{{ section.id }}"
       data-product-id="{{ product.id }}"
       data-product-url="{{ product.url }}"
+      {% if template.suffix == "plush" or template.suffix == "highland-cow" %}data-plush-direct-checkout="{{ product.handle }}"{% endif %}
       on:submit="/handleSubmit"
       data-quantity-default="{% if product.selected_or_first_available_variant.quantity_rule.min %}{{ product.selected_or_first_available_variant.quantity_rule.min }}{% else %}1{% endif %}"
       data-quantity-error-max="{{ 'products.product.quantity_error_max' | t }}"
@@ -71,12 +71,18 @@
           ref="variantId"
           value="{{ product.selected_or_first_available_variant.id }}"
         >
+        {% if template.name == 'product' and product.gift_card? == false %}
+          {% if block.settings.presela_bundle_choices or block.settings.presela_subscription_choices %}
+            {% render 'presela-purchase', product: product, block: block, section: section %}
+            {% if template.suffix == "plush" or template.suffix == "highland-cow" %}<p data-plush-checkout-error role="alert" hidden></p>{% endif %}
+          {% endif %}
+        {% endif %}
         {%- if block_settings.gift_card_form and product.gift_card? -%}
           {%- render 'gift-card-recipient-form', product: product, form: form, section: section, block: block -%}
           <span class="buy-buttons-block__bar">
         {%- endif -%}
         <div
-          class="product-form-buttons spacing-style{% if block_settings.stacking %} product-form-buttons--stacked{% endif %}"
+          class="product-form-buttons spacing-style{% if block_settings.stacking %} product-form-buttons--stacked{% endif %}{% if block_settings.presela_full_width %} product-form-buttons--presela-full{% endif %}"
           style="{% render 'spacing-style', settings: block_settings %}"
           ref="productFormButtons"
         >
@@ -113,29 +119,6 @@
               >
             </div>
           {%- endif -%}
-
-          {% if use_presela_purchase_area and block_settings.show_quantity_presets and quantity_rule_soldout != true %}
-            {% assign preset_min = variant.quantity_rule.min | default: 1 %}
-            {% assign preset_step = variant.quantity_rule.increment | default: 1 %}
-            <fieldset class="ps-quantity-presets" data-presela-quantity>
-              <legend>{{ 'presela.product.choose_quantity' | t }}</legend>
-              <div class="ps-quantity-options">
-                {% for quantity in (1..3) %}
-                  {% assign offset = quantity | minus: preset_min | modulo: preset_step %}
-                  <button
-                    type="button"
-                    data-preset-quantity="{{ quantity }}"
-                    on:click="/selectQuantityPreset"
-                    aria-pressed="{% if quantity == preset_min %}true{% else %}false{% endif %}"
-                    {% if quantity < preset_min or offset != 0 or variant.quantity_rule.max != blank and quantity > variant.quantity_rule.max %}disabled{% endif %}
-                  >
-                    <strong>{{ 'presela.product.buy_quantity' | t: count: quantity }}</strong>
-                    <span>{{ 'presela.product.units' | t: count: quantity }}</span>
-                  </button>
-                {% endfor %}
-              </div>
-            </fieldset>
-          {% endif %}
 
           {% content_for 'block', type: 'quantity', id: 'quantity' %}
 
@@ -251,6 +234,28 @@
               </div>
             </volume-pricing>
           {%- endif -%}
+          {% if block_settings.presela_delivery_estimate and block_settings.presela_delivery_label != blank %}
+            <presela-delivery-estimate
+              class="presela-delivery-estimate"
+              {% if product.handle == 'leopard-jelly-cat' %}
+                data-days="5"
+                data-requires-eligible
+              {% else %}
+                data-days="{{ block_settings.presela_delivery_days }}"
+              {% endif %}
+              data-skip-node-update
+              {% if can_add_to_cart and variant.requires_shipping %}
+                {% unless inventory_managed and inventory_quantity <= 0 %}data-eligible{% endunless %}
+              {% endif %}
+              hidden
+            >
+              <span class="presela-delivery-estimate__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>
+              </span>
+              <span>{{ block_settings.presela_delivery_label | escape }} <time></time></span>
+            </presela-delivery-estimate>
+          {% endif %}
+
           {% content_for 'block',
             type: 'add-to-cart',
             id: 'add-to-cart',
@@ -258,13 +263,13 @@
             add_to_cart_text: add_to_cart_text
           %}
 
-          {% unless use_presela_purchase_area %}
-            {% content_for 'block',
-              type: 'accelerated-checkout',
-              id: 'accelerated-checkout',
-              can_add_to_cart: can_add_to_cart,
-              form_obj: form
-            %}
+          {% unless product.handle == 'smudge-monkey' %}
+          {% content_for 'block',
+            type: 'accelerated-checkout',
+            id: 'accelerated-checkout',
+            can_add_to_cart: can_add_to_cart,
+            form_obj: form
+          %}
           {% endunless %}
         </div>
         {%- if block_settings.gift_card_form and product.gift_card? -%}
@@ -476,16 +481,160 @@
 
 {% render 'buy-buttons-styles' %}
 
+{% javascript %}
+  if (!customElements.get('presela-delivery-estimate')) {
+    class PreselaDeliveryEstimate extends HTMLElement {
+      connectedCallback() {
+        this.renderDate();
+      }
+
+      disconnectedCallback() {
+        window.clearTimeout(this.timer);
+      }
+
+      renderDate() {
+        if (this.hasAttribute('data-requires-eligible') && !this.hasAttribute('data-eligible')) {
+          this.hidden = true;
+          return;
+        }
+        const dateElement = this.querySelector('time');
+        if (!dateElement) return;
+
+        const today = new Date();
+        const deliveryDate = new Date(today);
+        deliveryDate.setDate(today.getDate() + Number(this.dataset.days));
+
+        const month = String(deliveryDate.getMonth() + 1).padStart(2, '0');
+        const day = String(deliveryDate.getDate()).padStart(2, '0');
+        dateElement.dateTime = `${deliveryDate.getFullYear()}-${month}-${day}`;
+        const locale = document.documentElement.lang || 'en';
+        if (locale.toLowerCase().startsWith('en')) {
+          const dayNumber = deliveryDate.getDate();
+          const suffix = dayNumber >= 11 && dayNumber <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[dayNumber % 10] || 'th');
+          const monthName = new Intl.DateTimeFormat(locale, { month: 'long' }).format(deliveryDate);
+          dateElement.textContent = `${monthName} ${dayNumber}${suffix}`;
+        } else {
+          dateElement.textContent = new Intl.DateTimeFormat(locale, { month: 'long', day: 'numeric' }).format(deliveryDate);
+        }
+        this.hidden = false;
+
+        const midnight = new Date(today);
+        midnight.setHours(24, 0, 0, 0);
+        this.timer = window.setTimeout(() => this.renderDate(), midnight - today);
+      }
+    }
+
+    customElements.define('presela-delivery-estimate', PreselaDeliveryEstimate);
+  }
+{% endjavascript %}
+
 {% schema %}
 {
   "name": "t:names.product_buy_buttons",
   "tag": null,
   "settings": [
+    {"type": "checkbox", "id": "presela_faq_target", "label": "Link FAQ button to these purchase options", "default": false},
+    {"type": "checkbox", "id": "presela_full_width", "label": "Full-width Add to cart", "default": false},
+    {"type": "checkbox", "id": "presela_delivery_estimate", "label": "Show delivery estimate above Add to cart", "default": false},
+    {"type": "text", "id": "presela_delivery_label", "label": "Delivery estimate text", "default": "Order now for estimated delivery by", "visible_if": "{{ block.settings.presela_delivery_estimate }}"},
+    {"type": "range", "id": "presela_delivery_days", "label": "Estimated calendar days", "min": 1, "max": 30, "step": 1, "default": 4, "visible_if": "{{ block.settings.presela_delivery_estimate }}"},
+    {
+      "type": "header",
+      "content": "Presela purchase options"
+    },
     {
       "type": "checkbox",
-      "id": "show_quantity_presets",
-      "label": "Show Buy 1, Buy 2, and Buy 3 quantity cards",
+      "id": "presela_bundle_choices",
+      "label": "Show quantity bundle cards",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "presela_subscription_choices",
+      "label": "Show native subscription selector",
+      "default": true,
+      "info": "Disable if your subscription app renders its own selector."
+    },
+    {
+      "type": "text",
+      "id": "presela_bundle_heading",
+      "label": "Quantity choices heading",
+      "default": "Choose your quantity"
+    },
+    {
+      "type": "text",
+      "id": "presela_unit_label",
+      "label": "Singular quantity label",
+      "default": "unit"
+    },
+    {
+      "type": "text",
+      "id": "presela_units_label",
+      "label": "Plural quantity label",
+      "default": "units"
+    },
+    {
+      "type": "text",
+      "id": "presela_plan_heading",
+      "label": "Purchase options heading",
+      "default": "Purchase options"
+    },
+    {
+      "type": "text",
+      "id": "presela_one_time_label",
+      "label": "One-time purchase label",
+      "default": "One-time purchase"
+    },
+    {
+      "type": "textarea",
+      "id": "presela_plan_note",
+      "label": "Subscription note",
+      "default": "Select a recurring plan only if you want repeat deliveries. Manage or cancel through your subscription portal."
+    },
+    {
+      "type": "text",
+      "id": "presela_label_1",
+      "label": "Bundle 1 label",
+      "default": "Buy 1"
+    },
+    {
+      "type": "range",
+      "id": "presela_qty_1",
+      "label": "Bundle 1 quantity",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "text",
+      "id": "presela_label_2",
+      "label": "Bundle 2 label",
+      "default": "Buy 2"
+    },
+    {
+      "type": "range",
+      "id": "presela_qty_2",
+      "label": "Bundle 2 quantity",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "text",
+      "id": "presela_label_3",
+      "label": "Bundle 3 label",
+      "default": "Buy 3"
+    },
+    {
+      "type": "range",
+      "id": "presela_qty_3",
+      "label": "Bundle 3 quantity",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 3
     },
     {
       "type": "checkbox",

@@ -1,0 +1,220 @@
+{% if template.suffix == 'sun-kissed-sweatshirt' %}
+{% render 'presela-sunkissed-bundle', product: product %}
+{% elsif product.handle == 'oval-pendant-necklace' %}
+{% render 'presela-necklace-bundle', product: product, section: section %}
+{% elsif product.handle == 'holiday-bearista-collection' %}
+{% render 'presela-cup-bundle', product: product %}
+{% elsif product.handle == 'rat-plush' and template.suffix == 'rat-plush' %}
+{% render 'presela-rat-bundle', product: product, section: section %}
+{% elsif product.handle == 'smudge-monkey' %}
+{% render 'presela-monkey-bundle', product: product %}
+{% elsif template.suffix == 'shell-jacket' and product.handle == 'presela-shell-jacket' %}
+{% render 'presela-jacket-bundle', product: product %}
+{% elsif template.suffix == 'archive-long-sleeve' and product.handle == '1996-archive-long-sleeve-collection' %}
+{% render 'presela-archive-bundle', product: product %}
+{% else %}
+{% liquid
+  assign ps_variant = product.selected_or_first_available_variant
+  assign ps_plan_count = ps_variant.selling_plan_allocations.size
+  assign ps_min = ps_variant.quantity_rule.min | default: 1
+  assign ps_bear_handles = 'holiday-26-bearista-joy,holiday-26-bearista-aspen,holiday-26-bearista-goldie,holiday-26-bearista-bunny,holiday-26-bearista-reiny' | split: ','
+  assign ps_bear_offer = false
+  assign ps_leopard_offer = false
+  assign ps_bundle_count = 3
+  assign ps_subscription_choices = block.settings.presela_subscription_choices
+  if template.suffix == 'plush' or template.suffix == 'highland-cow'
+    assign ps_subscription_choices = false
+    if product.handle == 'lazulia-jelly-dragon' or product.handle == 'highland-cow-plush'
+      assign ps_bundle_count = 1
+    endif
+  endif
+  if template.suffix == 'rose-gift-box' or template.suffix == 'pearl-necklace' or template.suffix == 'cat-paw-projection' or template.suffix == 'cyber-truck-speaker' or template.suffix == 'squirrel-dog-toy' or template.suffix == 'christian-mug'
+    assign ps_bundle_count = 1
+    assign ps_subscription_choices = false
+  endif
+  if ps_bear_handles contains product.handle
+    assign ps_bear_offer = true
+    assign ps_bundle_count = 2
+    assign ps_subscription_choices = false
+  elsif product.handle == 'leopard-jelly-cat'
+    assign ps_leopard_offer = true
+    assign ps_bundle_count = 2
+    assign ps_subscription_choices = false
+  endif
+%}
+<presela-purchase class="ps-purchase">
+  {% if ps_subscription_choices %}
+    <fieldset data-ps-plan-fieldset {% if ps_plan_count == 0 %}hidden{% endif %}>
+      <legend>{{ block.settings.presela_plan_heading | escape }}</legend>
+      <label for="PreselaPlan-{{ section.id }}-{{ block.id }}" class="visually-hidden">Choose a purchase option</label>
+      <select class="ps-plan" id="PreselaPlan-{{ section.id }}-{{ block.id }}" name="selling_plan" data-ps-plan {% if ps_plan_count == 0 %}disabled{% endif %}>
+        {% unless product.requires_selling_plan %}<option value="">{{ block.settings.presela_one_time_label | escape }} — {{ ps_variant.price | money | strip_html }}</option>{% endunless %}
+        {% for allocation in ps_variant.selling_plan_allocations %}
+          <option value="{{ allocation.selling_plan.id }}">{{ allocation.selling_plan.name | escape }} — {{ allocation.price | money | strip_html }}</option>
+        {% endfor %}
+      </select>
+      {% if block.settings.presela_plan_note != blank %}<p class="ps-plan-note" data-ps-plan-note>{{ block.settings.presela_plan_note | escape | newline_to_br }}</p>{% endif %}
+    </fieldset>
+  {% endif %}
+  {% if block.settings.presela_bundle_choices %}
+    <fieldset data-ps-bundles>
+      <legend class="visually-hidden">Purchase quantity</legend>
+      <div class="ps-bundle-grid ps-bundle-grid--stacked">
+        {%- liquid
+          assign ps_pearl_color = false
+          if template.suffix == 'pearl-necklace' or template.suffix == 'rose-gift-box' or template.suffix == 'cyber-truck-speaker'
+            for ps_opt in product.options_with_values
+              if ps_opt.values.size > 1
+                assign ps_pearl_color = ps_opt
+                break
+              endif
+            endfor
+          endif
+        -%}
+        {% if ps_pearl_color %}<div class="ps-pearl-offer">{% endif %}
+        {% for i in (1..ps_bundle_count) %}
+          {% liquid
+            assign qty_key = 'presela_qty_' | append: i
+            assign title_key = 'presela_label_' | append: i
+            assign ps_qty = block.settings[qty_key] | default: i
+            if template.suffix == 'plush' and product.handle != 'lazulia-jelly-dragon' and product.handle != 'highland-cow-plush'
+              assign ps_pack_title = 'Buy ' | append: i
+              assign ps_variant = product.variants | where: 'title', ps_pack_title | first
+            endif
+          %}
+          {% assign ps_last_plan = 0 %}
+          {% if ps_subscription_choices %}
+            {% assign ps_last_plan = ps_plan_count %}
+          {% endif %}
+          {% assign ps_save_tags = '' %}
+          {% assign ps_save_lines = '' %}
+          {% assign ps_price_groups = '' %}
+          {% assign ps_price_preview = '' %}
+          {% unless product.quantity_price_breaks_configured? %}
+            {% for ps_index in (0..ps_last_plan) %}
+              {% liquid
+                assign ps_plan_id = ''
+                assign ps_unit_price = ps_variant.price
+                assign ps_unit_compare = ps_variant.compare_at_price | default: 0
+                assign ps_show = false
+                if ps_index == 0
+                  if product.requires_selling_plan
+                    continue
+                  endif
+                  assign ps_show = true
+                else
+                  assign ps_allocation_index = ps_index | minus: 1
+                  assign ps_allocation = ps_variant.selling_plan_allocations[ps_allocation_index]
+                  assign ps_plan_id = ps_allocation.selling_plan.id
+                  assign ps_unit_price = ps_allocation.price
+                  assign ps_plan_compare = ps_allocation.compare_at_price | default: 0
+                  if ps_plan_compare > ps_unit_compare
+                    assign ps_unit_compare = ps_plan_compare
+                  endif
+                  if product.requires_selling_plan and ps_index == 1
+                    assign ps_show = true
+                  endif
+                endif
+                assign ps_total = ps_unit_price | times: ps_qty
+                assign ps_compare = ps_unit_compare | times: ps_qty
+                if template.suffix == 'plush' or template.suffix == 'highland-cow'
+                  assign ps_total = ps_unit_price
+                  assign ps_compare = ps_unit_compare
+                endif
+                if ps_bear_offer and i == 2 and ps_index == 0
+                  assign ps_compare = ps_total
+                  assign ps_total = ps_total | minus: 1499
+                elsif ps_leopard_offer and i == 2 and ps_qty == 2 and cart.currency.iso_code == 'USD'
+                  assign ps_compare = 11600
+                  assign ps_total = ps_total | minus: 495
+                endif
+                if template.suffix == 'sun-kissed-sweatshirt' and ps_index == 0 and cart.currency.iso_code == 'USD' and ps_unit_price == 3495
+                  if i == 1
+                    assign ps_compare = 6995
+                  elsif i == 2
+                    assign ps_total = 6495
+                    assign ps_compare = 12995
+                  elsif i == 3
+                    assign ps_total = 8995
+                    assign ps_compare = 17995
+                  endif
+                endif
+                assign ps_save = ps_compare | minus: ps_total
+                assign ps_percent = 0
+                if ps_save > 0
+                  assign ps_percent = ps_save | times: 100.0 | divided_by: ps_compare | round
+                endif
+              %}
+              {% if ps_leopard_offer and ps_index == 0 %}
+                {% capture ps_price_preview %}
+                  {% render 'price', product_resource: product, show_sale_price_first: true, presela_main_price: true, bundle_price: ps_total, bundle_compare_price: ps_compare %}
+                {% endcapture %}
+              {% endif %}
+              {% capture ps_save_tags %}{{ ps_save_tags }}{% if ps_save > 0 and i > 1 %}<span class="ps-bundle-save" data-ps-price-plan="{{ ps_plan_id }}"{% unless ps_show %} hidden{% endunless %}>SAVE {{ ps_save | money | strip_html }}</span>{% endif %}{% endcapture %}
+              {% capture ps_save_lines %}{{ ps_save_lines }}<small data-ps-price-plan="{{ ps_plan_id }}"{% unless ps_show %} hidden{% endunless %}>{% if ps_save > 0 %}You save {{ ps_percent }}%{% else %}Standard price{% endif %}</small>{% endcapture %}
+              {% capture ps_price_groups %}{{ ps_price_groups }}<span class="ps-bundle-price-group" data-ps-price-plan="{{ ps_plan_id }}"{% unless ps_show %} hidden{% endunless %}><span class="ps-bundle-price">{{ ps_total | money | strip_html }}</span>{% if ps_save > 0 %}<s class="ps-bundle-compare">{{ ps_compare | money | strip_html }}</s>{% endif %}</span>{% endcapture %}
+            {% endfor %}
+          {% endunless %}
+          <button type="button" class="ps-bundle-card" data-ps-qty="{{ ps_qty }}"{% if template.suffix == "plush" or template.suffix == "highland-cow" %} data-plush-variant="{{ ps_variant.id }}"{% endif %}{% if i == 2 %} data-ps-default{% endif %} aria-pressed="{% if ps_min == ps_qty %}true{% else %}false{% endif %}">
+            <span class="ps-bundle-radio" aria-hidden="true"></span>
+            <span class="ps-bundle-copy">
+              <span class="ps-bundle-title-row"><strong>{{ block.settings[title_key] | escape }}</strong>{% if template.suffix == "plush" or template.suffix == "highland-cow" or template.suffix == "sun-kissed-sweatshirt" or template.suffix == "pearl-necklace" or template.suffix == "cat-paw-projection" or template.suffix == "cyber-truck-speaker" or template.suffix == "squirrel-dog-toy" or template.suffix == "christian-mug" %}<span class="ps-plush-low-stock">Low Stock</span>{% endif %}{{ ps_save_tags }}</span>
+              {% if template.suffix == 'rose-gift-box' %}
+                <span class="ps-rose-sub">Rose box + heart necklace</span><span class="ps-rose-stock">Limited stock</span>
+              {% elsif template.suffix == 'pearl-necklace' %}
+                <span class="ps-rose-sub">Oyster kit + pearl pendant necklace</span>
+              {% else %}
+                {{ ps_save_lines }}
+              {% endif %}
+            </span>
+            {% if ps_price_groups != blank %}
+              <span class="ps-bundle-prices" aria-label="Bundle price">{{ ps_price_groups }}</span>
+            {% endif %}
+            {% if i == 2 %}
+              <span class="ps-bundle-popular">
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0c.9 4.9 3.1 7.1 8 8-4.9.9-7.1 3.1-8 8C7.1 11.1 4.9 8.9 0 8 4.9 7.1 7.1 4.9 8 0Z"/></svg>
+                <span class="ps-bundle-popular-text"><span>Most</span><span>Popular</span></span>
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0c.9 4.9 3.1 7.1 8 8-4.9.9-7.1 3.1-8 8C7.1 11.1 4.9 8.9 0 8 4.9 7.1 7.1 4.9 8 0Z"/></svg>
+              </span>
+            {% endif %}
+            {% if ps_price_preview != blank %}
+              <template data-ps-price-preview>{{ ps_price_preview }}</template>
+            {% endif %}
+          </button>
+        {% endfor %}
+        {% if ps_pearl_color %}
+          <div class="ps-pearl-colors" role="group" aria-label="{% if template.suffix == 'rose-gift-box' %}Box {% elsif template.suffix == 'pearl-necklace' %}Chain {% endif %}{{ ps_pearl_color.name | downcase | escape }}">
+            <span class="ps-pearl-colors__label">{% if template.suffix == 'cyber-truck-speaker' %}{{ ps_pearl_color.name | escape }}{% else %}{% if template.suffix == 'rose-gift-box' %}Box{% else %}Chain{% endif %} {{ ps_pearl_color.name | downcase | escape }}{% endif %}: <strong data-ps-pearl-selected>{{ ps_pearl_color.selected_value | escape }}</strong></span>
+            <span class="ps-pearl-colors__row">
+              {%- for ps_val in ps_pearl_color.values -%}
+                <button type="button" class="ps-pearl-color ps-pearl-color--{{ ps_val | handleize }}" data-ps-pearl-color="{{ ps_val | escape }}" data-option-name="{{ ps_pearl_color.name | escape }}" aria-pressed="{% if ps_val.selected %}true{% else %}false{% endif %}">
+                  <span class="ps-pearl-color__dot" aria-hidden="true"></span>{{ ps_val | escape }}
+                </button>
+              {%- endfor -%}
+            </span>
+          </div>
+          </div>
+          <script>
+            (function(){
+              if (window.__psPearlColors) return; window.__psPearlColors = true;
+              document.addEventListener('click', function(e){
+                var b = e.target.closest('[data-ps-pearl-color]'); if (!b) return;
+                var value = b.getAttribute('data-ps-pearl-color'), name = b.getAttribute('data-option-name');
+                var inputs = document.querySelectorAll('variant-picker input[type="radio"]');
+                for (var k = 0; k < inputs.length; k++) {
+                  var inp = inputs[k];
+                  if (inp.dataset.optionName === name && inp.value === value) { if (!inp.checked) inp.click(); break; }
+                }
+                var wrap = b.closest('.ps-pearl-colors');
+                wrap.querySelectorAll('[data-ps-pearl-color]').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+                var sel = wrap.querySelector('[data-ps-pearl-selected]'); if (sel) sel.textContent = value;
+              });
+            })();
+          </script>
+        {% endif %}
+      </div>
+    </fieldset>
+  {% endif %}
+</presela-purchase>
+
+{% endif %}

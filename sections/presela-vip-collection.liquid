@@ -1,0 +1,61 @@
+{{ 'presela-vip-shop.css' | asset_url | stylesheet_tag }}
+<script type="module" src="{{ 'presela-vip-shop-cart.js' | asset_url }}"></script>
+{% liquid
+  assign active_member = false
+  if customer and customer.tags contains 'presela_vip_active'
+    assign active_member = true
+  endif
+  assign club_url = section.settings.club_url | default: '/pages/vip-club'
+  assign return_path = collection.url | url_encode
+%}
+{% if active_member or request.design_mode %}
+<section class="ps-vshop">
+  
+  <header class="ps-vshop-hero">
+    <div><p class="ps-vshop-kicker">PRESELA VIP CLUB</p><h1>{{ section.settings.heading | escape }}</h1><p>{{ section.settings.intro | escape }}</p></div>
+  </header>
+  <div class="ps-vshop-benefits">
+    <div class="ps-vshop-benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5"/><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/></svg><div><strong>{{ section.settings.savings_heading | escape }}</strong><p>{{ section.settings.savings_note | escape }}</p></div></div>
+    <div class="ps-vshop-benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h13v12H2zM15 9h4l3 4v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><div><strong>{{ section.settings.shipping_heading | escape }}</strong><p>{{ section.settings.shipping_note | escape }}</p></div></div>
+    <div class="ps-vshop-benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><strong>{{ section.settings.exclusive_heading | escape }}</strong><p>{{ section.settings.exclusive_note | escape }}</p></div></div>
+  </div>
+  {% paginate collection.products by 48 %}
+    {% assign exclusive_count = 0 %}
+    {% assign regular_count = 0 %}
+    {% for item in collection.products %}{%- comment %}<locksmith:7ea0>{% endcomment -%}{%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: item, subject_parent: collection, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}{%- comment %}</locksmith:7ea0>{% endcomment -%}{% if item.handle == 'shipping-protection' or item.handle == 'presela-vip-membership' or item.handle == 'presela-vip-cart-test' %}{% continue %}{% endif %}
+      {% if item.tags contains 'vip-exclusive' %}{% assign exclusive_count = exclusive_count | plus: 1 %}{% else %}{% assign regular_count = regular_count | plus: 1 %}{% endif %}
+    {% endfor %}
+    {% if exclusive_count > 0 %}
+      <section class="ps-vshop-group">
+        <header class="ps-vshop-group-head"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 5 4 4-7 4 7 5-4-3 12H6L3 7Z"/></svg>{{ section.settings.exclusive_title | escape }}</h2><p>{{ section.settings.exclusive_intro | escape }}</p></header>
+        <div class="ps-vshop-grid ps-vshop-grid--exclusive">
+          {% for item in collection.products %}{%- comment %}<locksmith:7ea0>{% endcomment -%}{%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: item, subject_parent: collection, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}{%- comment %}</locksmith:7ea0>{% endcomment -%}{% if item.handle == 'shipping-protection' or item.handle == 'presela-vip-membership' or item.handle == 'presela-vip-cart-test' %}{% continue %}{% endif %}{% if item.tags contains 'vip-exclusive' %}{% render 'presela-vip-shop-card', item: item %}{% endif %}{% endfor %}
+        </div>
+      </section>
+    {% endif %}
+    {% if regular_count > 0 %}
+      <section class="ps-vshop-group">
+        <header class="ps-vshop-group-head"><h2>{{ section.settings.regular_title | escape }}</h2><p>{{ section.settings.regular_intro | escape }}</p></header>
+        <div class="ps-vshop-grid">
+          {% for item in collection.products %}{%- comment %}<locksmith:7ea0>{% endcomment -%}{%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: item, subject_parent: collection, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}{%- comment %}</locksmith:7ea0>{% endcomment -%}{% if item.handle == 'shipping-protection' or item.handle == 'presela-vip-membership' or item.handle == 'presela-vip-cart-test' %}{% continue %}{% endif %}{% unless item.tags contains 'vip-exclusive' %}{% render 'presela-vip-shop-card', item: item %}{% endunless %}{% endfor %}
+        </div>
+      </section>
+    {% endif %}
+    {% if collection.products_count == 0 %}<p>No products are available yet.</p>{% endif %}
+    {% if paginate.pages > 1 %}<nav aria-label="Collection pages">{{ paginate | default_pagination }}</nav>{% endif %}
+  {% endpaginate %}
+</section>
+{% else %}
+<section class="ps-vshop-gate">
+  <h1>{% if customer %}VIP access required.{% else %}Welcome back.{% endif %}</h1>
+  {% if customer %}
+    <p>Your account does not currently have active VIP access.</p><a class="ps-vshop-link" href="{{ club_url | escape }}">Membership details</a>
+  {% else %}
+    <p>Sign in with your membership email to access your exclusive VIP shop.</p><a class="ps-vshop-link" href="/customer_authentication/login?return_to={{ return_path }}">Sign in</a>
+  {% endif %}
+  <p><a href="/pages/contact">Contact customer support</a></p>
+</section>
+{% endif %}
+{% schema %}
+{"name":"Presela VIP collection","settings":[{"type":"text","id":"heading","label":"Heading","default":"Welcome to the VIP Shop."},{"type":"text","id":"intro","label":"Introduction","default":"Explore exclusive products and discover the Presela collection, all in one place."},{"type":"url","id":"club_url","label":"Membership page"},{"type":"text","id":"savings_heading","label":"Savings heading","default":"VIP collection pricing"},{"type":"text","id":"savings_note","label":"Savings description","default":"Shop at the prices displayed on each product."},{"type":"text","id":"shipping_heading","label":"Shipping heading","default":"Free VIP shipping"},{"type":"text","id":"shipping_note","label":"Shipping description","default":"Active VIP members receive free shipping at checkout."},{"type":"text","id":"exclusive_heading","label":"Exclusive benefit heading","default":"Members-only products"},{"type":"text","id":"exclusive_note","label":"Exclusive benefit description","default":"Explore products reserved for active VIP members."},{"type":"text","id":"exclusive_title","label":"Exclusives heading","default":"VIP Exclusives"},{"type":"text","id":"exclusive_intro","label":"Exclusives introduction","default":"Reserved for members of the Presela VIP Club."},{"type":"text","id":"regular_title","label":"Regular products heading","default":"Member savings collection"},{"type":"text","id":"regular_intro","label":"Regular products introduction","default":"Enjoy free VIP shipping on eligible orders."}],"presets":[{"name":"Presela VIP collection"}]}
+{% endschema %}

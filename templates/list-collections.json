@@ -53,7 +53,7 @@
               "type": "text",
               "name": "t:names.text",
               "settings": {
-                "text": "<h1>Explore our collections</h1>",
+                "text": "<h1>Shop by collection</h1>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -150,7 +150,7 @@
         "carousel_on_mobile": false,
         "columns": 3,
         "mobile_columns": "2",
-        "columns_gap": 20,
+        "columns_gap": 12,
         "bento_gap": 8,
         "rows_gap": 24,
         "max_collections": 4,
@@ -159,7 +159,7 @@
         "section_width": "page-width",
         "gap": 12,
         "padding-block-start": 48,
-        "padding-block-end": 64
+        "padding-block-end": 48
       }
     }
   },

@@ -1,0 +1,233 @@
+{% comment %}
+  Video showcase section for product landing pages.
+  Heading with optional accent color on second line.
+  Multiple vertical 9:16 videos, muted autoplay loop, viewport-aware, swipeable on mobile.
+{% endcomment %}
+
+{% if section.blocks.size > 0 %}
+<section data-autoplay="{{ section.settings.autoplay_seconds }}" class="presela-video-showcase{% if template.suffix == 'sun-kissed-sweatshirt' %} sun-kissed-video-showcase{% endif %}" style="--heading-accent: {{ section.settings.accent_color | default: '#c0392b' }};">
+  {% if section.settings.heading_line_1 != blank or section.settings.heading_line_2 != blank %}
+    <div class="presela-video-showcase__heading">
+      {% if section.settings.heading_line_1 != blank %}
+        <h2 class="presela-video-showcase__line1">{{ section.settings.heading_line_1 }}</h2>
+      {% endif %}
+      {% if section.settings.heading_line_2 != blank %}
+        <h2 class="presela-video-showcase__line2">{{ section.settings.heading_line_2 }}</h2>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <div class="presela-video-showcase__videos" role="region" aria-label="Product videos">
+    {% for block in section.blocks %}
+      {% if block.settings.video != blank %}
+        <div class="presela-video-showcase__item" {{ block.shopify_attributes }}>
+          {{ block.settings.video | video_tag: image_size: '800x', autoplay: false, loop: true, muted: true, controls: false, playsinline: true, preload: 'none', class: 'presela-video-showcase__video' }}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+<script>
+  (function() {
+    document.querySelectorAll('.presela-video-showcase').forEach(function(section) {
+      var track = section.querySelector('.presela-video-showcase__videos');
+      if (!track) return;
+      var videos = section.querySelectorAll('video');
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) { entry.target.play().catch(function() {}); } else { entry.target.pause(); }
+        });
+      }, { threshold: 0.5 });
+      videos.forEach(function(v) { io.observe(v); });
+
+      /* Auto-advance: endless loop. The set of videos is copied once before and once after,
+         and the track jumps back by one set (invisibly) whenever it drifts into a copy. */
+      var secs = parseFloat(section.getAttribute('data-autoplay') || '0');
+      var originals = Array.prototype.slice.call(track.querySelectorAll('.presela-video-showcase__item'));
+      var n = originals.length;
+      if (!secs || n < 2) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      function makeClone(it) {
+        var c = it.cloneNode(true);
+        c.setAttribute('aria-hidden', 'true');
+        c.removeAttribute('data-shopify-editor-block');
+        c.querySelectorAll('video').forEach(function(v) { v.removeAttribute('autoplay'); v.autoplay = false; v.preload = 'none'; v.muted = true; io.observe(v); });
+        return c;
+      }
+      var first = originals[0];
+      originals.forEach(function(it) { track.insertBefore(makeClone(it), first); });
+      originals.forEach(function(it) { track.appendChild(makeClone(it)); });
+      var items = track.querySelectorAll('.presela-video-showcase__item');
+      var inView = false, pausedUntil = 0;
+      function setWidth() { return items[n].offsetLeft - items[0].offsetLeft; }
+      function centerOf(i) { var it = items[i]; return it.offsetLeft + it.offsetWidth / 2 - track.clientWidth / 2; }
+      function current() {
+        var mid = track.scrollLeft + track.clientWidth / 2, best = 0, bestD = Infinity;
+        items.forEach(function(it, i) {
+          var d = Math.abs(it.offsetLeft + it.offsetWidth / 2 - mid);
+          if (d < bestD) { bestD = d; best = i; }
+        });
+        return best;
+      }
+      function wrap() {
+        var i = current();
+        if (i >= 2 * n) track.scrollLeft -= setWidth();
+        else if (i < n) track.scrollLeft += setWidth();
+      }
+      var settle;
+      track.addEventListener('scroll', function() { clearTimeout(settle); settle = setTimeout(wrap, 150); }, { passive: true });
+      function tick() {
+        if (!inView || Date.now() < pausedUntil || document.hidden) return;
+        track.scrollTo({ left: centerOf(current() + 1), behavior: 'smooth' });
+      }
+      function pause() { pausedUntil = Date.now() + 4000; }
+      ['touchstart', 'pointerdown', 'wheel'].forEach(function(ev) { track.addEventListener(ev, pause, { passive: true }); });
+      new IntersectionObserver(function(e) { inView = e[0].isIntersecting; }, { threshold: 0.3 }).observe(track);
+      /* Start on the first real video, centered, with copies peeking on both sides. */
+      track.scrollLeft = centerOf(n);
+      setInterval(tick, secs * 1000);
+    });
+  })();
+</script>
+{% endif %}
+
+{% stylesheet %}
+  .presela-video-showcase {
+    padding: 24px 16px;
+    background: #fff;
+  }
+  .presela-video-showcase__heading {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .presela-video-showcase__line1 {
+    font-size: clamp(28px, 6vw, 36px);
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.1;
+    color: #000;
+  }
+  .presela-video-showcase__line2 {
+    font-size: clamp(28px, 6vw, 36px);
+    font-weight: 700;
+    margin: 4px 0 0;
+    line-height: 1.1;
+    color: var(--heading-accent);
+    text-transform: uppercase;
+  }
+  .presela-video-showcase__videos {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .presela-video-showcase__videos::-webkit-scrollbar {
+    display: none;
+  }
+  .presela-video-showcase__item {
+    flex: 0 0 auto;
+    width: min(280px, 70vw);
+    scroll-snap-align: center;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .presela-video-showcase__video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    display: block;
+    background: #f5f5f5;
+    pointer-events: none;
+  }
+  @media (min-width: 750px) {
+    .presela-video-showcase__videos {
+      justify-content: center;
+      overflow-x: visible;
+    }
+    .presela-video-showcase__item {
+      width: 220px;
+    }
+  }
+  .sun-kissed-video-showcase{padding-left:0;padding-right:0}
+  .sun-kissed-video-showcase .presela-video-showcase__videos{gap:10px;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 8px}
+  .sun-kissed-video-showcase .presela-video-showcase__item{width:min(46vw,260px);max-width:none;scroll-snap-align:center}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Video Showcase",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading line 1",
+      "default": "The Most Flattering Set"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading line 2 (accent)",
+      "default": "EVERYWHERE"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color for line 2",
+      "default": "#c0392b"
+    },
+    {
+      "type": "range",
+      "id": "autoplay_seconds",
+      "label": "Auto-scroll every (seconds, 0 = off)",
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "unit": "s",
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video Showcase"
+    }
+  ]
+}
+{% endschema %}

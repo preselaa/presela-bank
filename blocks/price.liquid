@@ -4,6 +4,10 @@
   assign block_settings = block.settings
   assign product_resource = closest.product
   assign selected_variant = product_resource.selected_or_first_available_variant
+  assign presela_main_price = false
+  if request.page_type == 'product'
+    assign presela_main_price = true
+  endif
 -%}
 
 {% liquid
@@ -37,7 +41,7 @@
 %}
 
 <product-price
-  class="text-block {{ text_block_classes }} text-{{ block_settings.alignment }} {{ block_settings.type_preset | default: 'paragraph' }} spacing-style"
+  class="text-block {{ text_block_classes }} text-{{ block_settings.alignment }} {{ block_settings.type_preset | default: 'paragraph' }} spacing-style{% if presela_main_price %} presela-main-product-price{% endif %}"
   data-block-id="{{ block.id }}"
   data-product-id="{{ product_resource.id }}"
   style="
@@ -54,8 +58,25 @@
   {% render 'price',
     show_unit_price: true,
     product_resource: product_resource,
-    show_sale_price_first: block_settings.show_sale_price_first
+    show_sale_price_first: block_settings.show_sale_price_first,
+    presela_main_price: presela_main_price
   %}
+
+  {% if presela_main_price and customer and customer.tags contains 'presela_vip_active' and selected_variant != blank %}
+    {% assign vip_eligible = false %}
+    {% for vip_collection in product_resource.collections %}
+      {%- comment %}<locksmith:b855>{% endcomment -%}
+        {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: vip_collection, subject_parent: product_resource, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+      {%- comment %}</locksmith:b855>{% endcomment -%}
+      {% if vip_collection.handle == 'vip-shop' %}{% assign vip_eligible = true %}{% break %}{% endif %}
+    {% endfor %}
+    {% if vip_eligible %}
+      <div style="margin:8px 0;padding:10px 12px;border-radius:7px;background:#EAF4F8;color:#19376A;font-size:13px;line-height:1.5;">
+        <strong>VIP price: {{ selected_variant.price | money }}</strong><br>
+        Free VIP shipping at checkout.
+      </div>
+    {% endif %}
+  {% endif %}
 
   {% if block_settings.show_tax_info %}
     <div class="tax-note">

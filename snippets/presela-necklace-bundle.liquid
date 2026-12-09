@@ -1,0 +1,46 @@
+{% assign selected = product.selected_or_first_available_variant %}
+<presela-necklace-bundle class="ps-necklace-bundle" data-necklace-product="{{ product.id }}">
+  <fieldset class="ps-necklace-offers">
+    <legend class="visually-hidden">Choose quantity and pendant colors</legend>
+    {% for qty in (1..3) %}
+      <div class="ps-necklace-offer" data-necklace-offer="{{ qty }}">
+        <button type="button" class="ps-necklace-offer-head" data-necklace-qty="{{ qty }}" aria-pressed="{% if qty == 2 %}true{% else %}false{% endif %}">
+          <span class="ps-bundle-radio" aria-hidden="true"></span>
+          <span class="ps-bundle-copy"><strong>Buy {{ qty }}</strong><small>{% if qty == 1 %}1 Pendant Necklace{% else %}{{ qty }} Pendant Necklaces{% endif %}</small></span>
+          <span class="ps-necklace-price-wrap"><span class="ps-necklace-sale">50% OFF SALE</span><span class="ps-necklace-price-line"><s class="ps-necklace-compare">{% case qty %}{% when 1 %}$19.95{% when 2 %}$34.95{% when 3 %}$44.95{% endcase %}</s><strong class="ps-necklace-price">{% case qty %}{% when 1 %}$9.95{% when 2 %}$17.95{% when 3 %}$22.95{% endcase %}</strong></span></span>
+        </button>
+        <div class="ps-necklace-picks"{% unless qty == 2 %} hidden{% endunless %}>
+          {% for slot in (1..qty) %}
+            <div class="ps-necklace-pick">
+              <span class="ps-necklace-pick-label">Pendant {{ slot }}</span>
+              <button type="button" class="ps-necklace-color-trigger" data-necklace-picker-trigger data-slot="{{ slot }}"><span data-necklace-pick-value>{{ selected.title | escape }}</span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <input type="hidden" data-necklace-pick="{{ slot }}" value="{{ selected.id }}">
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </fieldset>
+  <p class="ps-necklace-error" data-necklace-error role="status" hidden>Please choose an available color.</p>
+  <dialog class="ps-necklace-dialog" data-necklace-dialog aria-labelledby="ps-necklace-dialog-title-{{ section.id }}">
+    <div class="ps-necklace-dialog-card">
+      <div class="ps-necklace-dialog-head"><h2 id="ps-necklace-dialog-title-{{ section.id }}">Choose a color</h2><button type="button" data-necklace-close aria-label="Close color picker">×</button></div>
+      <div class="ps-necklace-grid">
+        {% for v in product.variants %}
+          <button type="button" class="ps-necklace-choice" data-necklace-choice="{{ v.id }}" data-necklace-title="{{ v.title | escape }}" aria-pressed="false"{% unless v.available %} disabled{% endunless %}>
+            <span class="ps-necklace-tile ps-necklace-tile--{{ forloop.index }}" aria-hidden="true"></span>
+            <strong>{{ v.title | escape }}</strong>{% unless v.available %}<small>Sold out</small>{% endunless %}
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+  </dialog>
+  <script type="application/json" data-necklace-variants>[{% for v in product.variants %}{"id":{{ v.id | json }},"title":{{ v.title | json }},"available":{{ v.available | json }},"price":{{ v.price | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+</presela-necklace-bundle>
+<style>
+body:has(presela-necklace-bundle:defined) variant-picker[data-product-handle="oval-pendant-necklace"][data-template-product-match="true"]{display:none!important}.ps-necklace-bundle{display:block;width:100%;color:#19376a}.ps-necklace-offers{border:0;padding:0;margin:0;display:grid;gap:13px}.ps-necklace-offer{position:relative;border:1px solid #bcd4e4;border-radius:10px;background:#fff}.ps-necklace-offer:has(.ps-necklace-offer-head[aria-pressed=true]){border:2px solid #19376a;background:#edf5fa;box-shadow:0 0 0 4px #e3edf7}.ps-necklace-offer-head{position:relative;width:100%;border:0;background:transparent;color:#19376a;display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:11px;padding:15px 12px;text-align:left;cursor:pointer}.ps-necklace-offer-head .ps-bundle-copy{display:grid;gap:3px}.ps-necklace-offer-head .ps-bundle-copy strong{font-size:18px}.ps-necklace-offer-head .ps-bundle-copy small{font-size:13px;color:#536a83}.ps-necklace-price-wrap{display:grid;justify-items:end;gap:2px}.ps-necklace-sale{font-size:9px;font-weight:800;letter-spacing:.04em}.ps-necklace-price-line{display:flex;align-items:baseline;gap:6px}.ps-necklace-compare{font-size:12px;color:#6b7c91;font-weight:600}.ps-necklace-price{font-size:18px}.ps-necklace-picks{display:grid;gap:9px;padding:0 12px 13px}.ps-necklace-picks[hidden]{display:none!important}.ps-necklace-offer-head[aria-pressed=true] .ps-bundle-radio{background:#19376a;border-color:#19376a;box-shadow:inset 0 0 0 5px #fff}.ps-necklace-offer-head[aria-pressed=false] .ps-bundle-radio{background:#fff}.ps-necklace-pick{display:grid;grid-template-columns:82px minmax(0,1fr);align-items:center;gap:10px}.ps-necklace-pick-label{font-size:13px;font-weight:800}.ps-necklace-color-trigger{min-height:46px;width:100%;padding:0 12px;border:1px solid #bcd4e4;border-radius:7px;background:#fff;color:#19376a;display:flex;align-items:center;justify-content:space-between;gap:8px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-align:left}.ps-necklace-dialog{border:0;padding:0;background:transparent;max-width:min(560px,calc(100vw - 28px));width:100%;color:#19376a}.ps-necklace-dialog::backdrop{background:rgba(15,31,55,.36)}.ps-necklace-dialog-card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 18px 55px rgba(10,31,65,.24)}.ps-necklace-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.ps-necklace-dialog-head h2{margin:0;font-size:22px;font-weight:800}.ps-necklace-dialog-head button{width:46px;height:46px;border:2px solid #19376a;border-radius:50%;background:#fff;color:#19376a;font-size:29px;line-height:1;cursor:pointer}.ps-necklace-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.ps-necklace-choice{min-width:0;padding:7px 6px 9px;border:1px solid #d5e2eb;border-radius:9px;background:#fff;color:#19376a;display:grid;gap:5px;justify-items:center;cursor:pointer}.ps-necklace-choice[aria-pressed=true]{border:2px solid #19376a;background:#edf5fa}.ps-necklace-choice strong{font-size:10.5px;line-height:1.15;text-align:center}.ps-necklace-choice small{font-size:10px;color:#68788a}.ps-necklace-tile{display:block;width:100%;aspect-ratio:1;background-repeat:no-repeat;background-size:cover;background-position:center;border-radius:6px}.ps-necklace-tile--1{background-image:url('{{ '357DDDFE-70C1-44D5-9D53-1825354547CD.png' | file_img_url: '600x600' }}')}.ps-necklace-tile--2{background-image:url('{{ '395CA006-3BFC-46F6-AC1A-53D1247917C0.png' | file_img_url: '600x600' }}')}.ps-necklace-tile--3{background-image:url('{{ '44170C7A-A463-4F16-9806-4FAA4E64FAE0.png' | file_img_url: '600x600' }}')}.ps-necklace-tile--4{background-image:url('{{ '494187FE-FC06-4892-B3AF-1AAAFF3ACDAF.png' | file_img_url: '600x600' }}')}.ps-necklace-tile--5{background-image:url('{{ '827608BE-775F-43A0-BDAD-F62870E002DC.png' | file_img_url: '600x600' }}')}.ps-necklace-tile--6{background-image:url('{{ '80F64BFF-A5B4-4048-89C7-45B1E2E63BC5.png' | file_img_url: '600x600' }}')}.ps-necklace-tile--7{background-image:url('{{ 'IMG_5344.jpg' | file_img_url: '600x600' }}')}.ps-necklace-tile--8{background-image:url('{{ 'IMG_5345.jpg' | file_img_url: '600x600' }}')}.ps-necklace-tile--9{background-image:url('{{ 'IMG_5338.jpg' | file_img_url: '600x600' }}')}.ps-necklace-tile--10{background-image:url('{{ 'IMG_5337.jpg' | file_img_url: '600x600' }}')}.ps-necklace-tile--11{background-image:url('{{ 'IMG_5341.jpg' | file_img_url: '600x600' }}')}.ps-necklace-error{font-size:13px;color:#a11;margin:8px 0 0}@media(max-width:420px){.ps-necklace-grid{gap:7px}.ps-necklace-dialog-card{padding:13px}.ps-necklace-choice{padding:6px 4px 8px}.ps-necklace-choice strong{font-size:9.5px}.ps-necklace-pick{grid-template-columns:76px minmax(0,1fr)}}
+</style>
+<style>
+.presela-theme product-form-component:has(presela-necklace-bundle) .product-form-buttons .quantity-selector-wrapper{display:none!important}
+.presela-theme product-form-component:has(presela-necklace-bundle) presela-delivery-estimate.presela-delivery-estimate[data-eligible]:not([hidden]){margin-block-start:14px}
+</style>

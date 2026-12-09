@@ -1,0 +1,77 @@
+<section class="ps-reviews{% if block.settings.layout == 'stacked' %} ps-reviews--stacked{% endif %}" aria-label="Customer reviews" style="--ps-rv-ink: {{ block.settings.text_color }}; --ps-rv-star: {{ block.settings.star_color }}; --ps-rv-bg: {{ block.settings.background }};" {{ block.shopify_attributes }}>
+  {% if block.settings.summary_text != blank %}
+    <p class="ps-reviews-summary">
+      <span class="ps-reviews-summary-stars" aria-hidden="true">{% for i in (1..5) %}<span>★</span>{% endfor %}</span>
+      <span>{{ block.settings.summary_text | escape }}</span>
+    </p>
+  {% endif %}
+  {% if block.settings.heading != blank or block.settings.subheading != blank %}
+    <h2>{% if block.settings.heading != blank %}<strong>{{ block.settings.heading | escape }}</strong>{% endif %}{% if block.settings.subheading != blank %}<em>{{ block.settings.subheading | escape }}</em>{% endif %}</h2>
+  {% endif %}
+  <div class="ps-reviews-carousel" role="region" aria-label="Swipe through customer reviews" tabindex="0">
+    {% content_for 'blocks' %}
+  </div>
+</section>
+{% stylesheet %}
+.ps-reviews{color:var(--ps-rv-ink,#19376a);margin:26px 0 18px;min-width:0}
+.ps-reviews h2{display:flex;flex-direction:column;gap:2px;font-size:clamp(28px,7vw,36px);line-height:1.08;letter-spacing:-.03em;text-align:center;margin:0 0 20px}
+.ps-reviews h2 strong{font-weight:800;color:var(--ps-rv-ink,#19376a)}
+.ps-reviews h2 em{font-weight:400;font-style:italic;color:#67768b}
+.ps-reviews-summary{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 10px;font-size:14px;font-weight:700}
+.ps-reviews-summary-stars{display:inline-flex;gap:2px}
+.ps-reviews-summary-stars span,.ps-review-stars span{display:grid;place-items:center;background:var(--ps-rv-star,#00a66d);color:#fff;width:22px;height:22px;font-size:15px;line-height:1}
+.ps-reviews-carousel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;align-items:stretch;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ps-reviews-carousel::-webkit-scrollbar{display:none}
+.ps-reviews-carousel:focus-visible{outline:2px solid var(--ps-rv-ink,#19376a);outline-offset:2px}
+.ps-review-card{scroll-snap-align:start;flex:0 0 88%;max-width:380px;min-width:0;box-sizing:border-box;background:#fff;border:1px solid #dce5ee;border-radius:18px;padding:20px 18px 18px;box-shadow:0 8px 24px rgba(25,55,106,.07);display:flex;flex-direction:column}
+.ps-review-stars{display:flex;gap:3px;margin:0 0 14px}
+.ps-review-stars span{width:26px;height:26px;font-size:18px}
+.ps-review-stars span.is-empty{background:#d5dbe3}
+.ps-review-card h3{font-size:18px;font-weight:800;color:var(--ps-rv-ink,#19376a);line-height:1.25;margin:0 0 8px}
+.ps-review-quote{flex:1;font-size:16px;line-height:1.55;color:#394b66;margin:0 0 16px}
+.ps-review-quote p{margin:0}
+.ps-review-author{display:flex;align-items:center;gap:12px;border-top:1px solid #e7edf2;padding-top:14px}
+.ps-review-avatar{width:46px;height:46px;border-radius:50%;background:#eaf3f9;color:var(--ps-rv-ink,#19376a);display:grid;place-items:center;font-size:19px;font-weight:800;flex-shrink:0;object-fit:cover}
+.ps-review-author-info{min-width:0;display:grid;gap:3px;text-align:left}
+.ps-review-name{display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-size:16px;font-weight:800;line-height:1.2}
+.ps-review-verified{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#00875a;white-space:nowrap}
+.ps-review-verified svg{display:block;width:16px;height:16px;min-width:16px;flex:none;color:#00a66d}
+.ps-review-date{font-size:13px;color:#66778e}
+.ps-review-meta{display:grid;gap:3px;justify-items:start}
+@media(min-width:750px){.ps-review-card{flex-basis:calc((100% - 24px)/2.2)}}
+@media(min-width:1200px){.ps-review-card{flex-basis:calc((100% - 24px)/3)}}
+.ps-reviews--stacked{width:100vw;margin:24px 0 0 calc(50% - 50vw);padding:40px 16px 36px;box-sizing:border-box;background:var(--ps-rv-bg,#faf6ee)}
+.ps-reviews--stacked h2{font-size:clamp(26px,7vw,34px)}
+.ps-reviews--stacked .ps-reviews-carousel{flex-direction:column;align-items:center;overflow:visible;scroll-snap-type:none;gap:16px;padding:0;max-width:640px;margin:0 auto}
+.ps-reviews--stacked .ps-review-card{flex:none;width:100%;max-width:none;text-align:left;padding:16px 16px 14px;border-radius:14px;border-color:#ece5d6;box-shadow:0 3px 10px rgba(60,45,20,.05)}
+.ps-reviews--stacked .ps-review-stars{margin-bottom:10px}
+.ps-reviews--stacked .ps-review-stars span{width:20px;height:20px;font-size:14px}
+.ps-reviews--stacked .ps-review-card h3{font-size:16px;margin-bottom:5px}
+.ps-reviews--stacked .ps-review-quote{font-size:14.5px;line-height:1.5;margin-bottom:12px}
+.ps-reviews--stacked .ps-review-author{gap:10px;padding-top:10px}
+.ps-reviews--stacked .ps-review-avatar{width:34px;height:34px;font-size:14px}
+.ps-reviews--stacked .ps-review-author-info{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ps-reviews--stacked .ps-review-name{font-size:14.5px}
+.ps-reviews--stacked .ps-review-name,.ps-reviews--stacked .ps-review-author-info{align-items:center}
+.ps-reviews--stacked .ps-review-name{flex-direction:row}
+.ps-reviews--stacked .ps-review-verified{font-size:11px}
+.ps-reviews--stacked .ps-review-verified svg{width:14px;height:14px;min-width:14px}
+.ps-reviews--stacked .ps-review-meta{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
+.ps-reviews--stacked .ps-review-date{font-size:12px}
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Customer reviews",
+  "blocks": [{"type":"_presela-review"}],
+  "settings": [
+    {"type":"text","id":"summary_text","label":"Summary line","default":"Based on 2,346 reviews"},
+    {"type":"text","id":"heading","label":"Heading","default":"Don't take our word."},
+    {"type":"text","id":"subheading","label":"Subheading","default":"Take theirs."},
+    {"type":"select","id":"layout","label":"Layout","options":[{"value":"carousel","label":"Swipe carousel"},{"value":"stacked","label":"Full-width stacked"}],"default":"carousel"},
+    {"type":"color","id":"background","label":"Background (full-width layout)","default":"#FAF6EE"},
+    {"type":"color","id":"text_color","label":"Text color","default":"#19376A"},
+    {"type":"color","id":"star_color","label":"Star color","default":"#00A66D"}
+  ],
+  "presets":[{"name":"Customer reviews","blocks":[{"type":"_presela-review"},{"type":"_presela-review"},{"type":"_presela-review"}]}]
+}
+{% endschema %}

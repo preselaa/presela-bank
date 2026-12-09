@@ -28,6 +28,11 @@
   assign selected_product = closest.product
   assign selected_variant_media = selected_product.selected_or_first_available_variant.featured_media
 
+  assign holiday_collection_gallery = false
+  if selected_product.handle == 'holiday-bearista-collection'
+    assign holiday_collection_gallery = true
+  endif
+
   if block_settings.hide_variants and selected_variant_media == blank
     assign selected_variant_media = selected_product.featured_media
   endif
@@ -123,7 +128,9 @@
   endif
 
   assign sorted_media = '' | split: ','
-  if selected_variant_media
+  if holiday_collection_gallery
+    assign sorted_media = selected_product.media
+  elsif selected_variant_media
     assign sorted_media = sorted_media | concat: selected_product.media | where: 'id', selected_variant_media.id
 
     for media in selected_product.media
@@ -141,6 +148,28 @@
   else
     assign sorted_media = selected_product.media
   endif
+  if selected_product.handle == 'cross-chain-18k-gold'
+    assign finish_media = '' | split: ','
+    assign selected_finish = selected_product.selected_or_first_available_variant.option1
+    assign selected_is_silver = false
+    if selected_finish == 'Premium Stainless Steel'
+      assign selected_is_silver = true
+    endif
+    for media in sorted_media
+      assign media_is_silver = false
+      if media.preview_image.src contains 'presela-cross-chain-silver-' or media.alt contains 'Silver Cross Chain'
+        assign media_is_silver = true
+      endif
+      if media_is_silver == selected_is_silver
+        assign matching_media = selected_product.media | where: 'id', media.id
+        assign finish_media = finish_media | concat: matching_media
+      endif
+    endfor
+    if finish_media.size > 0
+      assign sorted_media = finish_media
+    endif
+  endif
+
   assign has_image_drop = sorted_media | has: 'media_type', 'image'
 
   # Determine if we're in single column mode (carousel or grid with one column)
@@ -153,6 +182,16 @@
   assign needs_both_sizes = false
   if media_presentation == 'grid' and block_settings.media_columns == 'two' and block_settings.large_first_image
     assign needs_both_sizes = true
+  endif
+
+  assign desktop_thumbnail_arrows = false
+  if block_settings.presela_thumbnail_arrows and media_presentation == 'carousel' and slideshow_controls_style == 'thumbnails' and pagination_position == 'center'
+    assign desktop_thumbnail_arrows = true
+  endif
+
+  assign mobile_thumbnail_arrows = false
+  if block_settings.presela_thumbnail_arrows and block_settings.slideshow_mobile_controls_style == 'thumbnails'
+    assign mobile_thumbnail_arrows = true
   endif
 
   # Calculate sizes using utility snippet
@@ -412,8 +451,14 @@
         media-gallery--constrain-with-thumbnails
       {% endif %}
     "
-    style="{% render 'spacing-style', settings: block_settings %} --thumbnail-width: {{ block_settings.thumbnail_width }}px; --media-radius: {{ block_settings.media_radius }}px;{% if icons_style contains 'large' %} --slideshow-icon-padding: 0px;{% endif %}--image-gap: {{ block_settings.image_gap }}px;{% unless block_settings.aspect_ratio == 'adapt' %} --gallery-aspect-ratio: {{ block_settings.aspect_ratio }};{% endunless %}{% if constrained_gallery_extra_height != blank %} --constrained-gallery-extra-height: calc({{ constrained_gallery_extra_height }});{% endif %}"
+    style="{% render 'spacing-style', settings: block_settings %} --thumbnail-width: {{ block_settings.thumbnail_width }}px;{% if block_settings.presela_media_background != blank %} --presela-gallery-background: {{ block_settings.presela_media_background }};{% endif %} --media-radius: {{ block_settings.media_radius }}px;{% if icons_style contains 'large' %} --slideshow-icon-padding: 0px;{% endif %}--image-gap: {{ block_settings.image_gap }}px;{% unless block_settings.aspect_ratio == 'adapt' %} --gallery-aspect-ratio: {{ block_settings.aspect_ratio }};{% endunless %}{% if constrained_gallery_extra_height != blank %} --constrained-gallery-extra-height: calc({{ constrained_gallery_extra_height }});{% endif %}"
     data-presentation="{{ media_presentation }}"
+    {% if holiday_collection_gallery %}
+      data-presela-holiday-gallery
+      data-presela-selected-variant="{{ selected_product.selected_or_first_available_variant.id }}"
+      data-presela-selected-media-index="{% for media in sorted_media %}{% if media.id == selected_variant_media.id %}{{ forloop.index0 }}{% break %}{% endif %}{% endfor %}"
+    {% endif %}
+    {% if block_settings.presela_media_background != blank %}data-presela-gallery-background{% endif %}
     {{ block_shopify_attributes }}
   >
     {% capture slides %}
@@ -449,8 +494,11 @@
           {%- capture attributes -%}on:click="#zoom-dialog-{{ block_id }}/open/{{ forloop.index0 }}"{% if settings.transition_to_main_product and forloop.first %} data-view-transition-type="product-image-transition"{% endif %}{% endcapture -%}
         {% endif %}
 
+        {% assign holiday_slide_id = blank %}
+        {% if holiday_collection_gallery %}{% assign holiday_slide_id = media.id | append: '' %}{% endif %}
         {% render 'slideshow-slide',
           index: forloop.index0,
+          slide_id: holiday_slide_id,
           children: children,
           class: class,
           style: style,
@@ -470,6 +518,10 @@
             thumbnails: sorted_media,
             controls_on_media: controls_on_media,
             pagination_position: pagination_position,
+            show_arrows: desktop_thumbnail_arrows,
+            arrows_on_media: false,
+            icon_style: icons_style,
+            shape: 'circle',
             aspect_ratio: block_settings.aspect_ratio,
             thumbnail_radius: block_settings.thumbnail_radius
           -%}
@@ -483,6 +535,10 @@
             thumbnails: sorted_media,
             controls_on_media: mobile_controls_on_media,
             pagination_position: 'center',
+            show_arrows: mobile_thumbnail_arrows,
+            arrows_on_media: false,
+            icon_style: icons_style,
+            shape: 'circle',
             aspect_ratio: block_settings.aspect_ratio,
             thumbnail_radius: block_settings.thumbnail_radius
           -%}
@@ -490,7 +546,7 @@
       {% endcapture %}
     {% endif %}
 
-    {% if render_slideshow_arrows %}
+    {% if render_slideshow_arrows and desktop_thumbnail_arrows == false %}
       {% capture slideshow_arrows %}
         {% render 'slideshow-arrows', class: 'mobile:hidden', icon_style: icons_style %}
       {% endcapture %}
@@ -639,7 +695,7 @@
                       media: media,
                       sizes: '100vw',
                       loading: 'lazy',
-                      is_main_product_media: forloop.first,
+                      is_main_product_media: false,
                       image_ref: 'image'
                     -%}
                   </drag-zoom-wrapper>
@@ -648,7 +704,7 @@
                     media: media,
                     sizes: '100vw',
                     loading: 'lazy',
-                    is_main_product_media: forloop.first
+                    is_main_product_media: false
                   -%}
                 {% endif %}
               </li>

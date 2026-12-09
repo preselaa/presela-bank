@@ -35,7 +35,11 @@ class ProductInventory extends Component {
           return;
         }
 
-        const newInventory = html.querySelector('product-inventory');
+        const blockId = this.dataset.inventoryBlockId;
+        const selector = blockId
+          ? `product-inventory[data-inventory-block-id="${CSS.escape(blockId)}"]`
+          : 'product-inventory';
+        const newInventory = html.querySelector(selector);
         if (!newInventory) return;
 
         morph(this, newInventory, { childrenOnly: true });

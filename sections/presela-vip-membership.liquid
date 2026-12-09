@@ -1,0 +1,213 @@
+{% liquid
+  assign membership = all_products['presela-vip-membership']
+  assign membership_variant = membership.selected_or_first_available_variant
+  assign configured_plan = section.settings.selling_plan_id | strip
+  assign membership_plan = blank
+
+  if membership.available and membership.requires_selling_plan and membership_variant.available and configured_plan != blank
+    for allocation in membership_variant.selling_plan_allocations
+      assign allocation_id = allocation.selling_plan.id | append: ''
+      if allocation_id == configured_plan and allocation.price == 2999
+        assign membership_plan = allocation.selling_plan
+        break
+      endif
+    endfor
+  endif
+  assign cart_available = false
+  if membership_variant.available
+    if membership.requires_selling_plan == false or membership_plan != blank
+      assign cart_available = true
+    endif
+  endif
+  assign vip_url = '/collections/vip-shop'
+  assign support_email = section.settings.support_email
+  assign form_id = 'PreselaVipCancel-' | append: section.id
+%}
+
+{{ 'presela-vip.css' | asset_url | stylesheet_tag }}
+{% if cart_available %}
+  <script type="module" src="{{ 'presela-vip-cart.js' | asset_url }}"></script>
+{% endif %}
+
+<div class="ps-vip">
+  <header class="ps-vip__hero">
+    <div class="ps-vip__hero-inner">
+      <h1>{{ section.settings.heading | escape }}</h1>
+      <div class="ps-vip__intro">{{ section.settings.intro }}</div>
+      <div class="ps-vip__actions">
+        {% if cart_available %}
+          <presela-vip-cart
+            data-variant="{{ membership_variant.id }}"
+            data-selling-plan="{{ membership_plan.id }}"
+            data-added="{{ section.settings.cart_added | escape }}"
+            data-error="{{ section.settings.cart_error | escape }}"
+          >
+            <button class="ps-vip__button" type="button" aria-describedby="PreselaVipTerms-{{ section.id }}">
+              {{ section.settings.join_label | escape }} <span aria-hidden="true">→</span>
+            </button>
+            <span class="visually-hidden" role="status" aria-atomic="true" data-vip-status></span>
+          </presela-vip-cart>
+        {% else %}
+          <button class="ps-vip__button" type="button" disabled>{{ section.settings.join_label | escape }}</button>
+        {% endif %}
+        <a class="ps-vip__button ps-vip__button--secondary" href="{{ vip_url }}">
+          {{ section.settings.member_label | escape }} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      {% if cart_available %}
+        <p class="ps-vip__terms" id="PreselaVipTerms-{{ section.id }}">
+          {{ section.settings.price | escape }} {{ section.settings.interval | escape }}. {{ section.settings.renewal | escape }}
+        </p>
+      {% endif %}
+      <p class="ps-vip__error" role="alert" data-vip-error hidden></p>
+    </div>
+  </header>
+
+  <section class="ps-vip__pricing" aria-labelledby="PreselaVipPricing-{{ section.id }}">
+    <div class="ps-vip__pricing-inner">
+      <h2 id="PreselaVipPricing-{{ section.id }}">
+        {% if cart_available %}
+          {{ section.settings.price_heading | escape }}
+        {% else %}
+          {{ section.settings.membership_heading | escape }}
+        {% endif %}
+      </h2>
+      <p class="ps-vip__price">
+        <strong>{{ section.settings.price | escape }}</strong>
+        <span>{{ section.settings.interval | escape }}</span>
+      </p>
+      <p class="ps-vip__renewal">{{ section.settings.renewal | escape }}</p>
+    </div>
+  </section>
+
+  <div class="ps-vip__body">
+    <section class="ps-vip__shell" aria-labelledby="PreselaVipBenefits-{{ section.id }}">
+      <h2 id="PreselaVipBenefits-{{ section.id }}">{{ section.settings.benefits_heading | escape }}</h2>
+      <ul class="ps-vip__benefits ps-vip__benefits--{{ section.blocks | where: 'type', 'benefit' | size }}" role="list">
+        {% for block in section.blocks %}
+          {% if block.type != 'benefit' %}{% continue %}{% endif %}
+          <li class="ps-vip__benefit" {{ block.shopify_attributes }}>
+            <span class="ps-vip__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                {% case block.settings.icon %}
+                  {% when 'discount' %}
+                    <path d="m5 19 14-14"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/>
+                  {% when 'shipping' %}
+                    <path d="M2.5 5h12v12H2.5zM14.5 9H18l3.5 4v4h-7"/><circle cx="7" cy="17.5" r="2"/><circle cx="18" cy="17.5" r="2"/>
+                  {% when 'exclusive' %}
+                    <rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>
+                  {% when 'offers' %}
+                    <path d="M3 11V4h7l11 11-7 7L3 11z"/><circle cx="7.5" cy="8.5" r="1"/>
+                  {% when 'account' %}
+                    <rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 8h8m-8 4h8m-8 4h4"/>
+                {% endcase %}
+              </svg>
+            </span>
+            <div>
+              <h3>{{ block.settings.heading | escape }}</h3>
+              <p>{{ block.settings.description | escape }}</p>
+              {% if block.settings.link != blank and block.settings.link_label != blank %}
+                <a class="ps-vip__benefit-link" href="{{ block.settings.link }}">{{ block.settings.link_label | escape }}</a>
+              {% endif %}
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <div class="ps-vip__shell ps-vip__help">
+      <section aria-labelledby="PreselaVipFaq-{{ section.id }}">
+        <h2 id="PreselaVipFaq-{{ section.id }}">{{ section.settings.faq_heading | escape }}</h2>
+        <div class="ps-vip__faq">
+          {% for block in section.blocks %}
+            {% if block.type != 'question' %}{% continue %}{% endif %}
+            <details name="PreselaVipFaq-{{ section.id }}" {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.question | escape }}</summary>
+              <div>{{ block.settings.answer }}</div>
+            </details>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="ps-vip__support" id="vip-cancellation" aria-labelledby="PreselaVipSupport-{{ section.id }}">
+        <h2 id="PreselaVipSupport-{{ section.id }}">{{ section.settings.support_heading | escape }}</h2>
+        <div class="ps-vip__support-copy">{{ section.settings.support_copy }}</div>
+        {% form 'contact', id: form_id, class: 'ps-vip__cancel-form' %}
+          {% if form.posted_successfully? %}
+            <p class="ps-vip__success" role="status">{{ section.settings.cancellation_success | escape }}</p>
+          {% else %}
+            {% if form.errors %}<div role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+            <input type="hidden" name="contact[Subject]" value="Presela VIP cancellation request">
+            <label for="{{ form_id }}-name">Name</label>
+            <input id="{{ form_id }}-name" name="contact[name]" type="text" autocomplete="name" value="{{ form.name | escape }}" placeholder="Your full name" required>
+            <label for="{{ form_id }}-email">Membership email</label>
+            <input id="{{ form_id }}-email" name="contact[email]" type="email" autocomplete="email" value="{{ form.email | escape }}" placeholder="you@example.com" required>
+            <label for="{{ form_id }}-order">Order number (optional)</label>
+            <input id="{{ form_id }}-order" name="contact[order number]" type="text" placeholder="e.g. #1001">
+            <label for="{{ form_id }}-message">Message</label>
+            <textarea id="{{ form_id }}-message" name="contact[body]" rows="3" placeholder="I’d like to cancel my VIP membership." required>{{ form.body | escape }}</textarea>
+            <button class="ps-vip__button ps-vip__button--submit" type="submit">
+              {{ section.settings.cancel_label | escape }} <span aria-hidden="true">→</span>
+            </button>
+          {% endif %}
+        {% endform %}
+        <p class="ps-vip__support-note">You can also <a href="mailto:{{ support_email | escape }}?subject=Presela%20VIP%20cancellation%20request">email {{ support_email | escape }}</a>.</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Presela VIP membership",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Hero heading", "default": "Why Become a Member?" },
+    { "type": "richtext", "id": "intro", "label": "Hero introduction", "default": "<p>Add your Presela VIP membership and sign in to access the VIP Collection.</p>" },
+    { "type": "text", "id": "join_label", "label": "Join button", "default": "Add to Cart" },
+    { "type": "text", "id": "member_label", "label": "Existing member link", "default": "Existing Member? Click Here" },
+    { "type": "text", "id": "selling_plan_id", "label": "Shopify selling plan ID", "info": "For Shopify cart enrollment, enter the numeric ID of the confirmed 28-day VIP selling plan." },
+    { "type": "text", "id": "cart_added", "label": "Cart success message", "default": "Your Presela VIP Membership is in your cart." },
+    { "type": "text", "id": "cart_error", "label": "Cart error message", "default": "We couldn’t add your membership. Please try again or contact us." },
+    { "type": "text", "id": "price_heading", "label": "Join pricing heading", "default": "JOIN TODAY" },
+    { "type": "text", "id": "membership_heading", "label": "Pricing heading", "default": "VIP MEMBERSHIP" },
+    { "type": "text", "id": "price", "label": "Membership price", "default": "$29.99" },
+    { "type": "text", "id": "interval", "label": "Billing interval", "default": "every 28 days" },
+    { "type": "text", "id": "renewal", "label": "Renewal disclosure", "default": "Automatically renews until canceled." },
+    { "type": "text", "id": "benefits_heading", "label": "Membership links heading", "default": "Your VIP membership" },
+    { "type": "text", "id": "faq_heading", "label": "FAQ heading", "default": "Frequently asked questions" },
+    { "type": "text", "id": "support_heading", "label": "Support heading", "default": "Manage or cancel your membership" },
+    { "type": "richtext", "id": "support_copy", "label": "Support instructions", "default": "<p>Use the form below to send a membership question or request cancellation. We’ll confirm the outcome by email.</p>" },
+    { "type": "text", "id": "cancel_label", "label": "Cancellation button", "default": "Send cancellation request" },
+    { "type": "text", "id": "cancellation_success", "label": "Cancellation form confirmation", "default": "Your request was sent. Watch for a separate confirmation by email." },
+    { "type": "text", "id": "support_email", "label": "Support email", "default": "support@presela.com" }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Membership benefit",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "exclusive", "options": [
+          { "value": "discount", "label": "Discount" },
+          { "value": "shipping", "label": "Shipping" },
+          { "value": "exclusive", "label": "Exclusive products" },
+          { "value": "offers", "label": "Offers" },
+          { "value": "account", "label": "Account" }
+        ] },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Exclusive products" },
+        { "type": "textarea", "id": "description", "label": "Description" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "text", "id": "link_label", "label": "Link label" }
+      ]
+    },
+    {
+      "type": "question",
+      "name": "FAQ",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "How do I join?" },
+        { "type": "richtext", "id": "answer", "label": "Answer" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Presela VIP membership" }]
+}
+{% endschema %}

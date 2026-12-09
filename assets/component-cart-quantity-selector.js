@@ -1,3 +1,4 @@
+import { QuantitySelectorUpdateEvent } from '@theme/events';
 import { QuantitySelectorComponent } from '@theme/component-quantity-selector';
 
 /**
@@ -16,6 +17,24 @@ export class CartQuantitySelectorComponent extends QuantitySelectorComponent {
   getEffectiveMax() {
     const { max } = this.getCurrentValues();
     return max; // Cart uses absolute max, not max minus cart quantity
+  }
+
+  increaseQuantity(event) {
+    event.preventDefault();
+    this.updateQuantity(1);
+  }
+
+  decreaseQuantity(event) {
+    event.preventDefault();
+    this.updateQuantity(-1);
+  }
+
+  updateQuantity(stepMultiplier) {
+    const { min, max, step, value } = this.getCurrentValues();
+    const quantity = Math.min(max ?? Infinity, Math.max(min, value + step * stepMultiplier));
+    if (quantity === value) return;
+    const line = Number(this.refs.quantityInput.dataset.cartLine);
+    this.dispatchEvent(new QuantitySelectorUpdateEvent(quantity, line));
   }
 
   /**

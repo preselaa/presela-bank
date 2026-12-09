@@ -1,0 +1,42 @@
+{% liquid
+  assign rating = block.settings.rating | plus: 0
+  assign initial = block.settings.name | strip | slice: 0 | upcase
+%}
+<article class="ps-review-card" {{ block.shopify_attributes }}>
+  <div class="ps-review-stars" role="img" aria-label="{{ rating }} out of 5 stars">
+    {% for i in (1..5) %}<span{% if i > rating %} class="is-empty"{% endif %}>★</span>{% endfor %}
+  </div>
+  {% if block.settings.title != blank %}<h3>{{ block.settings.title | escape }}</h3>{% endif %}
+  {% if block.settings.text != blank %}<div class="ps-review-quote">{{ block.settings.text }}</div>{% endif %}
+  <div class="ps-review-author">
+    {% if block.settings.photo != blank %}
+      {{ block.settings.photo | image_url: width: 96 | image_tag: class: 'ps-review-avatar', alt: block.settings.name, loading: 'lazy', width: 44, height: 44 }}
+    {% else %}
+      <div class="ps-review-avatar" aria-hidden="true">{{ initial }}</div>
+    {% endif %}
+    <div class="ps-review-author-info">
+      <div class="ps-review-name">{{ block.settings.name | escape }}</div>
+      <div class="ps-review-meta">
+        {% if block.settings.verified %}
+          <span class="ps-review-verified"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.5 8 2.2 2.2 4.8-4.8" stroke="white" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ block.settings.verified_label | escape }}</span>
+        {% endif %}
+        {% if block.settings.date != blank %}<div class="ps-review-date">{{ block.settings.date | escape }}</div>{% endif %}
+      </div>
+    </div>
+  </div>
+</article>
+{% schema %}
+{
+  "name": "Review",
+  "settings": [
+    {"type":"range","id":"rating","label":"Stars","min":1,"max":5,"step":1,"default":5},
+    {"type":"text","id":"title","label":"Review title","default":"Love it!"},
+    {"type":"richtext","id":"text","label":"Review text","default":"<p>Great quality and fast shipping.</p>"},
+    {"type":"text","id":"name","label":"Customer name","default":"Customer"},
+    {"type":"image_picker","id":"photo","label":"Customer photo (optional)"},
+    {"type":"checkbox","id":"verified","label":"Show verified badge","default":true},
+    {"type":"text","id":"verified_label","label":"Verified label","default":"Verified customer"},
+    {"type":"text","id":"date","label":"Date line","default":"Ordered recently"}
+  ]
+}
+{% endschema %}

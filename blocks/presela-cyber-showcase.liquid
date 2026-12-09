@@ -1,0 +1,161 @@
+{% liquid
+  assign p = closest.product
+  assign hero = block.settings.hero_image | default: p.featured_image
+  assign hero_asset = block.settings.hero_asset
+%}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<section class="ps-cyb{% if block.settings.palette == 'warm' %} ps-cyb--warm{% endif %}" style="--cy-bg: {{ block.settings.bg }}; --cy-neon: {{ block.settings.neon }}; --cy-neon2: {{ block.settings.neon2 }};" {{ block.shopify_attributes }}>
+  <div class="ps-cyb-hero{% if block.settings.bg_image != blank or block.settings.bg_asset != blank %} ps-cyb-hero--photo{% endif %}">
+    {% if block.settings.bg_image != blank %}
+      {{ block.settings.bg_image | image_url: width: 1400 | image_tag: class: 'ps-cyb-bg', loading: 'lazy', widths: '600,900,1400', sizes: '(min-width: 990px) 600px, 100vw', alt: '' }}
+    {% elsif block.settings.bg_asset != blank %}
+      <img class="ps-cyb-bg" src="{{ block.settings.bg_asset | asset_url }}" alt="" loading="lazy">
+    {% endif %}
+    {% if block.settings.bg_image != blank or block.settings.bg_asset != blank %}<div class="ps-cyb-shade" aria-hidden="true"></div>{% else %}<div class="ps-cyb-grid" aria-hidden="true"></div>{% endif %}
+    {% if block.settings.eyebrow != blank %}<p class="ps-cyb-eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+    {% if block.settings.heading != blank %}<h2>{{ block.settings.heading | escape }}{% if block.settings.heading_accent != blank %} <span>{{ block.settings.heading_accent | escape }}</span>{% endif %}</h2>{% endif %}
+    {% if block.settings.hero_image == blank and hero_asset != blank %}
+      <div class="ps-cyb-stage"><img src="{{ hero_asset | asset_url }}" alt="{{ block.settings.heading | escape }}" loading="lazy" width="1200" height="1200"></div>
+    {% elsif hero != blank %}
+      <div class="ps-cyb-stage">
+        {{ hero | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '500,800,1000', sizes: '(min-width: 990px) 520px, 92vw', alt: block.settings.heading }}
+      </div>
+    {% endif %}
+    {% if block.settings.subheading != blank %}<p class="ps-cyb-sub">{{ block.settings.subheading | escape }}</p>{% endif %}
+  </div>
+
+  {% if block.settings.ticker != blank %}
+    {% assign ticks = block.settings.ticker | split: ',' %}
+    <div class="ps-cyb-ticker" role="list" aria-label="Highlights">
+      <div class="ps-cyb-ticker-track">
+        {% for pass in (1..2) %}{% for t in ticks %}<span class="ps-cyb-tick" {% if pass == 2 %}aria-hidden="true"{% else %}role="listitem"{% endif %}>{{ t | strip | escape }}</span>{% endfor %}{% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  <ul class="ps-cyb-tiles">
+    {% for i in (1..4) %}
+      {% assign k = 'tile_' | append: i %}{% assign kt = 'tile_text_' | append: i %}{% assign kc = 'tile_code_' | append: i %}
+      {% if block.settings[k] != blank %}
+        <li>
+          {% if block.settings[kc] != blank %}<span class="ps-cyb-code"><i class="{{ block.settings[kc] | escape }}" aria-hidden="true"></i></span>{% endif %}
+          <strong>{{ block.settings[k] | escape }}</strong>
+          {% if block.settings[kt] != blank %}<span>{{ block.settings[kt] | escape }}</span>{% endif %}
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+
+  {% if block.settings.gift_heading != blank %}
+    <div class="ps-cyb-gift">
+      <p class="ps-cyb-gift-tag"><i class="fa-solid fa-gift" aria-hidden="true"></i> {{ block.settings.gift_tag | escape }}</p>
+      <h3>{{ block.settings.gift_heading | escape }}</h3>
+      {% if block.settings.gift_text != blank %}<p>{{ block.settings.gift_text | escape }}</p>{% endif %}
+      {% if block.settings.cta_label != blank %}
+        <a class="ps-cyb-cta" href="#presela-purchase-options" onclick="var t=document.getElementById('presela-purchase-options');if(t){event.preventDefault();t.scrollIntoView({behavior:'smooth',block:'center'});}">{{ block.settings.cta_label | escape }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      {% endif %}
+      <div class="ps-cyb-stock">
+        {% if block.settings.stock_text != blank %}<span class="ps-cyb-stock-in"><i class="ps-cyb-dot" aria-hidden="true"></i>{{ block.settings.stock_text | escape }}</span>{% endif %}
+        {% render 'presela-dispatch-label', text: block.settings.cta_note %}
+      </div>
+    </div>
+  {% endif %}
+</section>
+{% stylesheet %}
+.ps-cyb{--cy-rgb:linear-gradient(90deg,#ff2a4d,#ff9f1c,#2bd96b,#29b6ff,#8b5cff,#ff2a8a);margin:24px 0;color:#0e0f14}
+.ps-cyb-hero{position:relative;isolation:isolate;overflow:hidden;padding:30px 18px 24px;text-align:center;background:#fff;border-radius:24px;box-shadow:0 14px 40px rgba(20,25,45,.08)}
+.ps-cyb-hero::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:var(--cy-rgb);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.ps-cyb-grid{position:absolute;inset:auto -20% -8% -20%;height:50%;z-index:-1;background-image:linear-gradient(rgba(41,182,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(255,42,138,.18) 1px,transparent 1px);background-size:30px 30px;transform:perspective(320px) rotateX(62deg);transform-origin:bottom;-webkit-mask-image:linear-gradient(to top,#000 10%,transparent);mask-image:linear-gradient(to top,#000 10%,transparent)}
+.ps-cyb-hero::before{content:"";position:absolute;left:50%;top:60%;width:110%;height:55%;z-index:-1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(139,92,255,.16),rgba(41,182,255,.08) 55%,transparent)}
+.ps-cyb-eyebrow{display:inline-block;margin:0 0 12px;padding:5px 12px;border-radius:999px;background:#f3f4f8;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#4a5163}
+.ps-cyb-hero h2{margin:0;font-size:clamp(34px,10vw,48px);line-height:.95;letter-spacing:-.04em;font-weight:900;text-transform:uppercase;color:#0e0f14}
+.ps-cyb-hero h2 span{display:block;background:var(--cy-rgb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ps-cyb-stage{margin:20px auto 14px;max-width:460px;filter:drop-shadow(0 16px 22px rgba(20,25,45,.18))}
+.ps-cyb-stage img{display:block;width:100%;height:auto}
+.ps-cyb-sub{margin:0 auto;max-width:30ch;font-size:15.5px;line-height:1.5;color:#4a5163}
+.ps-cyb-tiles{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.ps-cyb-tiles li{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:3px;align-items:start;padding:16px;background:#fff;border:1px solid #eceef4;border-radius:18px;box-shadow:0 6px 18px rgba(20,25,45,.05);overflow:hidden}
+.ps-cyb-tiles li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--cy-rgb);background-size:100% 600%}
+.ps-cyb-tiles li:nth-child(1)::before{background:#ff2a4d}.ps-cyb-tiles li:nth-child(2)::before{background:#2bd96b}.ps-cyb-tiles li:nth-child(3)::before{background:#29b6ff}.ps-cyb-tiles li:nth-child(4)::before{background:#8b5cff}
+.ps-cyb-code{grid-row:span 2;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;font-size:19px;color:#fff}
+.ps-cyb-tiles li:nth-child(1) .ps-cyb-code{background:linear-gradient(135deg,#ff2a4d,#ff7a3d);box-shadow:0 6px 14px rgba(255,42,77,.3)}
+.ps-cyb-tiles li:nth-child(2) .ps-cyb-code{background:linear-gradient(135deg,#2bd96b,#14b8a6);box-shadow:0 6px 14px rgba(43,217,107,.3)}
+.ps-cyb-tiles li:nth-child(3) .ps-cyb-code{background:linear-gradient(135deg,#29b6ff,#3b6bff);box-shadow:0 6px 14px rgba(41,182,255,.3)}
+.ps-cyb-tiles li:nth-child(4) .ps-cyb-code{background:linear-gradient(135deg,#8b5cff,#ff2a8a);box-shadow:0 6px 14px rgba(139,92,255,.3)}
+.ps-cyb-tiles strong{font-size:17px;line-height:1.2;font-weight:800;letter-spacing:-.01em;color:#0e0f14}
+.ps-cyb-tiles li>span:last-child:not(.ps-cyb-code){font-size:14px;line-height:1.45;color:#4a5163}
+.ps-cyb-gift{position:relative;margin-top:16px;padding:30px 20px 24px;text-align:center;background:radial-gradient(120% 80% at 0% 0%,rgba(255,42,138,.08),transparent 60%),radial-gradient(120% 80% at 100% 100%,rgba(41,182,255,.1),transparent 60%),#fff;border-radius:22px;border:1px solid #eceef4;overflow:hidden}
+.ps-cyb-gift::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--cy-rgb)}
+.ps-cyb-gift-tag{display:inline-flex;align-items:center;gap:6px;margin:0 0 18px;padding:6px 12px;border-radius:999px;background:linear-gradient(90deg,rgba(255,42,77,.12),rgba(139,92,255,.12),rgba(41,182,255,.12));color:#6d28d9;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.ps-cyb-gift h3{margin:0 0 6px;font-size:clamp(24px,6.5vw,30px);line-height:1.1;font-weight:900;letter-spacing:-.03em;color:#0e0f14}
+.ps-cyb-gift p{margin:0;font-size:15px;line-height:1.5;color:#4a5163}
+.ps-cyb-gift .ps-cyb-gift-tag{display:inline-flex;margin:0 auto 20px;padding:7px 14px 7px 12px;border-radius:999px;background:#fff;border:1px solid transparent;background-image:linear-gradient(#fff,#fff),linear-gradient(90deg,#ff2a4d,#ff9f1c,#2bd96b,#29b6ff,#8b5cff);background-origin:border-box;background-clip:padding-box,border-box;color:#3b1d8f;font-size:11.5px;font-weight:800;letter-spacing:.16em;line-height:1;box-shadow:0 4px 12px rgba(139,92,255,.15)}
+.ps-cyb-gift .ps-cyb-gift-tag i{font-size:13px;background:linear-gradient(135deg,#ff2a4d,#8b5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ps-cyb-gift h3{max-width:16ch;margin:0 auto 10px}
+.ps-cyb-gift>p:not(.ps-cyb-gift-tag){max-width:32ch;margin:0 auto}
+.ps-cyb-cta{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;margin:18px 0 0;border-radius:14px;background:linear-gradient(90deg,#ff2a4d,#8b5cff 55%,#29b6ff);background-size:160% 100%;color:#fff;font-size:16px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;box-shadow:0 10px 24px rgba(139,92,255,.3);transition:background-position .3s}
+.ps-cyb-cta:hover{background-position:100% 0}
+.ps-cyb-cta:focus-visible{outline:3px solid #29b6ff;outline-offset:3px}
+.ps-cyb-stock{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 16px;margin-top:12px;font-size:13px;line-height:1.4;color:#19376a}
+.ps-cyb-stock-in,.ps-cyb-stock .presela-dispatch-label{display:inline-flex;align-items:center;gap:6px}
+.ps-cyb-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3aa757}
+.ps-cyb-hero--photo{min-height:560px;display:flex;flex-direction:column}
+.ps-cyb-hero--photo .ps-cyb-sub{margin-top:auto;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);color:#1a1a1a;font-weight:600}
+.ps-cyb-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.ps-cyb-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.6) 28%,rgba(255,255,255,0) 50%)}
+.ps-cyb-ticker{overflow:hidden;margin:14px 0 0;padding:12px 0;border-radius:14px;background:#0e0f14;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ps-cyb-ticker-track{display:flex;width:max-content;animation:ps-cyb-tick 20s linear infinite}
+.ps-cyb-tick{display:inline-flex;align-items:center;gap:14px;padding-right:14px;color:#fff;font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.ps-cyb-tick::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--cy-rgb)}
+@keyframes ps-cyb-tick{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ps-cyb-ticker-track{animation:none}}
+.ps-cyb--warm{--cy-rgb:linear-gradient(90deg,#ff6a13,#ff9f1c,#ff6a13)}
+.ps-cyb--warm .ps-cyb-ticker{background:#111}
+.ps-cyb--warm .ps-cyb-tick::after{background:#ff6a13}
+.ps-cyb--warm .ps-cyb-eyebrow{background:#111;color:#ff8a1c}
+.ps-cyb--warm .ps-cyb-hero h2 span{background:linear-gradient(90deg,#ff6a13,#ff9f1c);-webkit-background-clip:text;background-clip:text}
+.ps-cyb--warm .ps-cyb-hero::before{background:radial-gradient(closest-side,rgba(255,159,28,.2),rgba(255,106,19,.08) 55%,transparent)}
+.ps-cyb--warm .ps-cyb-grid{background-image:linear-gradient(rgba(255,138,28,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(255,106,19,.18) 1px,transparent 1px)}
+.ps-cyb--warm .ps-cyb-tiles li:nth-child(1) .ps-cyb-code{background:linear-gradient(135deg,#ff6a13,#ff9f1c);box-shadow:0 6px 14px rgba(255,106,19,.3)}
+.ps-cyb--warm .ps-cyb-tiles li:nth-child(2) .ps-cyb-code{background:#111;color:#ff8a1c;box-shadow:0 6px 14px rgba(0,0,0,.2)}
+.ps-cyb--warm .ps-cyb-tiles li:nth-child(3) .ps-cyb-code{background:linear-gradient(135deg,#ff6a13,#ff9f1c);box-shadow:0 6px 14px rgba(255,106,19,.3)}
+.ps-cyb--warm .ps-cyb-tiles li:nth-child(4) .ps-cyb-code{background:#111;color:#ff8a1c;box-shadow:0 6px 14px rgba(0,0,0,.2)}
+.ps-cyb--warm .ps-cyb-tiles li:nth-child(1)::before,.ps-cyb--warm .ps-cyb-tiles li:nth-child(3)::before{background:#ff6a13}
+.ps-cyb--warm .ps-cyb-tiles li:nth-child(2)::before,.ps-cyb--warm .ps-cyb-tiles li:nth-child(4)::before{background:#111}
+.ps-cyb--warm .ps-cyb-cta{background:linear-gradient(90deg,#ff6a13,#ff8a1c);box-shadow:0 10px 24px rgba(255,106,19,.32)}
+.ps-cyb--warm .ps-cyb-gift .ps-cyb-gift-tag{color:#9a3412;background-image:linear-gradient(#fff,#fff),linear-gradient(90deg,#ff6a13,#ff9f1c)}
+.ps-cyb--warm .ps-cyb-gift .ps-cyb-gift-tag i{background:linear-gradient(135deg,#ff6a13,#ff9f1c);-webkit-background-clip:text;background-clip:text}
+.ps-cyb--warm .ps-cyb-gift{background:radial-gradient(120% 80% at 0% 0%,rgba(255,159,28,.1),transparent 60%),radial-gradient(120% 80% at 100% 100%,rgba(255,106,19,.07),transparent 60%),#fff}
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Cyber showcase",
+  "settings": [
+    {"type":"text","id":"eyebrow","label":"Small heading","default":"// model WS-580"},
+    {"type":"text","id":"heading","label":"Heading","default":"Built for"},
+    {"type":"text","id":"heading_accent","label":"Heading accent (neon)","default":"the future."},
+    {"type":"image_picker","id":"bg_image","label":"Background image","info":"Fills the top panel behind the text."},{"type":"text","id":"bg_asset","label":"Background theme file"},
+    {"type":"image_picker","id":"hero_image","label":"Hero image","info":"Empty = product's first photo. A cut-out image on a dark or transparent background looks best."},
+    {"type":"text","id":"hero_asset","label":"Hero theme file","info":"Used when no hero image is picked."},
+    {"type":"text","id":"subheading","label":"Text under image","default":"An angular, sci-fi pickup that's also a full Bluetooth speaker."},
+    {"type":"text","id":"ticker","label":"Scrolling highlights","info":"Separate with commas. Leave blank to hide."},
+    {"type":"header","content":"Feature tiles"},
+    {"type":"text","id":"tile_code_1","label":"Tile 1 icon","info":"Font Awesome class, e.g. fa-solid fa-volume-high","default":"01 / BT"},{"type":"text","id":"tile_1","label":"Tile 1 title","default":"Bluetooth"},{"type":"text","id":"tile_text_1","label":"Tile 1 text","default":"Stream from any phone in seconds."},
+    {"type":"text","id":"tile_code_2","label":"Tile 2 icon","default":"02 / FM"},{"type":"text","id":"tile_2","label":"Tile 2 title","default":"FM radio"},{"type":"text","id":"tile_text_2","label":"Tile 2 text","default":"Built-in radio, no app needed."},
+    {"type":"text","id":"tile_code_3","label":"Tile 3 icon","default":"03 / TF+USB"},{"type":"text","id":"tile_3","label":"Tile 3 title","default":"Plays your files"},{"type":"text","id":"tile_text_3","label":"Tile 3 text","default":"Pop in a TF card or USB stick."},
+    {"type":"text","id":"tile_code_4","label":"Tile 4 icon","default":"04 / MIC"},{"type":"text","id":"tile_4","label":"Tile 4 title","default":"Hands-free calls"},{"type":"text","id":"tile_text_4","label":"Tile 4 text","default":"Answer calls right from the truck."},
+    {"type":"header","content":"Gift banner"},
+    {"type":"text","id":"gift_tag","label":"Tag","default":"Gift-ready"},
+    {"type":"text","id":"gift_heading","label":"Heading","default":"The gift that steals the show."},
+    {"type":"text","id":"gift_text","label":"Text","default":"Arrives in a gift box. Perfect for dads, gamers, truck fans and tech lovers."},
+    {"type":"text","id":"cta_label","label":"Button label","default":"Get yours today"},
+    {"type":"text","id":"stock_text","label":"In-stock label","default":"In stock"},{"type":"text","id":"cta_note","label":"Shipping text","default":"Ships within 1 business day"},
+    {"type":"header","content":"Colors"},
+    {"type":"select","id":"palette","label":"Accent style","options":[{"value":"rgb","label":"RGB rainbow"},{"value":"warm","label":"Warm orange"}],"default":"rgb"},
+    {"type":"color","id":"bg","label":"Dark background","default":"#07080C"},
+    {"type":"color","id":"neon","label":"Neon 1","default":"#FF2A4D"},
+    {"type":"color","id":"neon2","label":"Neon 2","default":"#29E3FF"}
+  ],
+  "presets":[{"name":"Cyber showcase"}]
+}
+{% endschema %}

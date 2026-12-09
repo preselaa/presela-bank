@@ -1,0 +1,108 @@
+{% comment %}
+  Black scrolling announcement banner for product landing pages.
+  Thin, full-width, continuous scroll of uppercase white text on black.
+{% endcomment %}
+
+<div class="presela-scrolling-banner" style="--banner-bg: {{ section.settings.background_color | default: '#000000' }}; --banner-text: {{ section.settings.text_color | default: '#ffffff' }}; --banner-speed: {{ section.settings.scroll_speed | default: 20 }}s;">
+  <div class="presela-scrolling-banner__track">
+    {% assign banner_text = section.settings.banner_text | default: 'OUR BIGGEST SALE OF THE YEAR!!' | upcase %}
+    {% for i in (1..8) %}
+      <span class="presela-scrolling-banner__item">{{ banner_text }}</span>
+    {% endfor %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .presela-scrolling-banner {
+    background: var(--banner-bg);
+    color: var(--banner-text);
+    overflow: hidden;
+    white-space: nowrap;
+    width: 100%;
+    padding: 8px 0;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+  .presela-scrolling-banner__track {
+    display: inline-flex;
+    animation: presela-scroll var(--banner-speed) linear infinite;
+    gap: 2rem;
+  }
+  .presela-scrolling-banner__item {
+    padding: 0 1rem;
+    flex-shrink: 0;
+  }
+  @keyframes presela-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .presela-scrolling-banner__track {
+      animation: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Scrolling Announcement",
+  "settings": [
+    {
+      "type": "text",
+      "id": "banner_text",
+      "label": "Banner text",
+      "default": "OUR BIGGEST SALE OF THE YEAR!!"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "scroll_speed",
+      "label": "Scroll speed (seconds)",
+      "min": 10,
+      "max": 40,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "Scrolling Announcement"
+    }
+  ]
+}
+{% endschema %}
+

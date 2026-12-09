@@ -1,0 +1,43 @@
+{
+  "sections": {
+    "main": {
+      "type": "subscription-management",
+      "settings": {
+        "heading": "Manage your subscription",
+        "intro": "<p>Review your subscription, change your delivery schedule, update your details or cancel through the customer portal.</p>",
+        "button_text": "Manage my subscription"
+      },
+      "blocks": {
+        "skip": {
+          "type": "info",
+          "settings": {
+            "heading": "Skip a delivery",
+            "body": "Still have enough? Skip your next shipment."
+          }
+        },
+        "reschedule": {
+          "type": "info",
+          "settings": {
+            "heading": "Reschedule a delivery",
+            "body": "Pick a date that works for you."
+          }
+        },
+        "pause": {
+          "type": "info",
+          "settings": {
+            "heading": "Pause deliveries",
+            "body": "Take some time off and restart when ready."
+          }
+        }
+      },
+      "block_order": [
+        "skip",
+        "reschedule",
+        "pause"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

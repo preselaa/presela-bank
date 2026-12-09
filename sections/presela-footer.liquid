@@ -1,119 +1,20 @@
-<div class="ps-footer ps-footer-compact">
-  <div class="ps-wrap">
-    <a class="ps-brand" href="{{ routes.root_url }}">{% if settings.logo_inverse != blank %}{{ settings.logo_inverse | image_url: width: 320 | image_tag: widths: '160,240,320', loading: 'lazy', alt: shop.name }}{% elsif settings.logo != blank %}<span class="ps-logo">{{ settings.logo | image_url: width: 320 | image_tag: widths: '160,240,320', loading: 'lazy', alt: shop.name }}</span>{% else %}{{ shop.name | escape }}{% endif %}</a>
-    <div class="ps-footer-info">
-      <div><h3>Working Hours</h3>{{ section.settings.hours }}</div>
-      <div><h3>Business Address</h3>{{ section.settings.address }}</div>
-      <div><h3>Customer Support Email</h3><a href="mailto:{{ shop.email | default: section.settings.email | escape }}">{{ shop.email | default: section.settings.email | escape }}</a><p><a href="tel:+18888371163">+1 (888) 837-1163</a></p><p><a href="{{ shop.refund_policy.url | default: section.settings.refund_link | default: '/pages/refund-policy' }}">{{ section.settings.guarantee | escape }}</a></p></div>
-    </div>
-    <div class="ps-footer-bottom">
-      <span>© {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. All rights reserved.</span>
-      <nav aria-label="Store policies">
-        {% if pages['track-order'].url != blank %}
-          <a href="{{ pages['track-order'].url }}">Track Order</a>
-        {% endif %}
-        <a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}">Privacy policy</a>
-        <a href="{{ shop.terms_of_service.url | default: section.settings.terms_link | default: '/pages/terms-of-service' }}">Terms of service</a>
-        <a href="{{ shop.refund_policy.url | default: section.settings.refund_link | default: '/pages/refund-policy' }}">Refund policy</a>
-        <a href="{{ shop.shipping_policy.url | default: section.settings.shipping_link | default: '/pages/shipping-policy' }}">Shipping policy</a>
-        <a href="/pages/subscription-policy">Subscription policy</a>
-        <a href="/pages/data-sharing-opt-out">Your Privacy Choices</a>
-        <a href="/pages/cancel-membership">Cancel subscription</a>
-        <a href="/pages/business-contact-information">Contact information</a>
-      </nav>
-      {% if section.settings.show_payments and shop.enabled_payment_types.size > 0 %}<ul role="list" class="ps-payments">{% for type in shop.enabled_payment_types %}<li>{{ type | payment_type_svg_tag }}</li>{% endfor %}</ul>{% endif %}
-    </div>
+<div class="ps-footer">
+  <div class="ps-footer-brand"><a href="{{ routes.root_url }}" aria-label="Presela home">{% if settings.logo != blank %}{{ settings.logo | image_url: width: 480 | image_tag: loading: 'lazy', widths: '160,240,320,480', sizes: '180px', class: 'ps-footer-logo' }}{% else %}<img src="{{ 'presela-icon.svg' | asset_url }}" width="44" height="44" loading="lazy" alt=""><span>presela<span class="ps-footer-brand-dot">.</span></span>{% endif %}</a></div>
+  <div class="ps-footer-grid">
+    <div><h3>Working Hours</h3><p>{{ section.settings.working_hours | escape }}</p></div>
+    <div><h3>Business Address</h3><p>{{ section.settings.business_address | escape | newline_to_br }}</p></div>
+    <div><h3>Customer Support Email</h3><p><a href="mailto:{{ section.settings.support_email | escape }}">{{ section.settings.support_email | escape }}</a></p>{% if section.settings.support_phone != blank %}<p><a href="tel:{{ section.settings.support_phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | escape }}">{{ section.settings.support_phone | escape }}</a></p>{% endif %}</div>
+  </div>
+  <div class="ps-footer-bottom">
+    <span>© {{ 'now' | date: '%Y' }} Presela. All rights reserved.</span>
+    <nav class="ps-footer-policies" aria-label="Store policies">{% for policy in shop.policies %}{% if policy != blank %}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{% endif %}{% endfor %}{% assign subscription_page = pages['subscription-policy'] %}{% if shop.subscription_policy == blank and subscription_page != blank %}<a href="{{ subscription_page.url }}">{{ subscription_page.title | escape }}</a>{% endif %}{% assign cancellation_page = pages['cancellation-policy'] %}{% if cancellation_page != blank %}<a href="{{ cancellation_page.url }}">{{ cancellation_page.title | escape }}</a>{% endif %}<a href="/pages/cancel-membership">Cancel Membership</a><a href="/pages/data-sharing-opt-out">Your Privacy Choices</a></nav>
+    {% if shop.enabled_payment_types.size > 0 %}<div class="ps-payment" aria-label="Accepted payment methods">{% for type in shop.enabled_payment_types %}{{ type | payment_type_svg_tag: class: 'ps-payment-icon' }}{% endfor %}</div>{% endif %}
   </div>
 </div>
+{% stylesheet %}
+.ps-footer{padding:42px clamp(20px,5vw,72px) 24px;background:linear-gradient(120deg,#10264C,#19376A);color:#fff}.ps-footer-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;max-width:1320px;margin:auto}.ps-footer h3{color:#fff;font-size:17px;font-weight:700;margin:0 0 10px}.ps-footer p{font-size:15px;line-height:1.65;color:#BCDCE4;margin:0;overflow-wrap:anywhere}.ps-footer a{color:inherit;text-decoration:none}.ps-footer a:hover{text-decoration:underline}.ps-footer-bottom{max-width:1320px;margin:28px auto 0;padding-top:18px;border-top:1px solid #456084;color:#BCDCE4;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:12px}.ps-footer-policies{display:flex;flex-wrap:wrap;gap:9px 14px}.ps-payment{display:flex;gap:4px;flex-wrap:wrap}.ps-payment svg{width:36px;height:24px}@media(max-width:749px){.ps-footer-grid{grid-template-columns:1fr;gap:24px}.ps-footer{padding:30px 22px 22px}.ps-footer h3{font-size:16px}.ps-footer-bottom{align-items:flex-start;flex-direction:column}}
+.ps-footer-brand{max-width:1320px;margin:0 auto 28px}.ps-footer-brand>a{display:inline-flex;align-items:center;gap:10px;font-size:36px;line-height:1;letter-spacing:-.06em;font-weight:750;color:white}.ps-footer-brand-dot{color:#BCDCE4}.ps-footer-brand img{flex:none}.ps-footer-brand .ps-footer-logo{width:auto;max-width:190px;height:auto;max-height:64px;object-fit:contain}.ps-footer .ps-payment{flex-basis:100%;justify-content:center;gap:7px;margin-top:8px}.ps-footer .ps-payment svg{width:46px;height:30px;border-radius:4px;background:#fff}@media(max-width:749px){.ps-footer-brand>a{font-size:30px}.ps-footer-brand{margin-bottom:24px}.ps-footer .ps-payment{width:100%;justify-content:flex-start}}
+{% endstylesheet %}
 {% schema %}
-{
-  "name": "Presela footer",
-  "enabled_on": {
-    "groups": [
-      "footer"
-    ]
-  },
-  "settings": [
-    {
-      "type": "richtext",
-      "id": "about",
-      "label": "About",
-      "default": "<p>Discover everyday favorites and explore Presela VIP.</p>"
-    },
-    {
-      "type": "text",
-      "id": "shop_heading",
-      "label": "Shop heading",
-      "default": "Explore"
-    },
-    {
-      "type": "link_list",
-      "id": "shop_menu",
-      "label": "Shop menu",
-      "default": "main-menu"
-    },
-    {
-      "type": "text",
-      "id": "help_heading",
-      "label": "Help heading",
-      "default": "Customer care"
-    },
-    {
-      "type": "link_list",
-      "id": "help_menu",
-      "label": "Help menu",
-      "default": "footer"
-    },
-    {
-      "type": "text",
-      "id": "email",
-      "label": "Support email",
-      "default": "support@presela.com"
-    },
-    {
-      "type": "richtext",
-      "id": "address",
-      "label": "Registered business address",
-      "default": "<p>30 N Gould St<br>Sheridan, WY 82801<br>United States</p>"
-    },
-    {
-      "type": "richtext",
-      "id": "hours",
-      "label": "Working hours",
-      "default": "<p>8 AM – midnight Pacific Time, every day</p>"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_payments",
-      "label": "Show enabled payment icons",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "guarantee",
-      "label": "Guarantee heading",
-      "default": "30-day money-back guarantee"
-    },
-    {
-      "type": "url",
-      "id": "refund_link",
-      "label": "Refund policy fallback link"
-    },
-    {
-      "type": "url",
-      "id": "shipping_link",
-      "label": "Shipping policy fallback link"
-    },
-    {
-      "type": "url",
-      "id": "terms_link",
-      "label": "Terms of service fallback link"
-    }
-  ],
-  "presets": [
-    {
-      "name": "Presela footer"
-    }
-  ]
-}
+{"name":"Presela footer","settings":[{"type":"text","id":"working_hours","label":"Working hours","default":"8 AM – midnight Pacific Time, every day"},{"type":"textarea","id":"business_address","label":"Business address","default":"30 N Gould St\nSheridan, WY 82801\nUnited States"},{"type":"text","id":"support_email","label":"Customer support email","default":"support@presela.com"},{"type":"text","id":"support_phone","label":"Customer support phone","default":"+1 (888) 837-1163"}],"presets":[{"name":"Presela footer"}]}
 {% endschema %}

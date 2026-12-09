@@ -5,6 +5,9 @@
   @param {product} product_resource - The product to render
   @param {boolean} [show_unit_price] - Whether to show the unit price
   @param {boolean} [show_sale_price_first] - Whether to show the sale price first
+  @param {boolean} [presela_main_price] - Whether to render the Presela product-page savings tag
+  @param {number} [bundle_price] - Selected bundle total in money subunits
+  @param {number} [bundle_compare_price] - Selected bundle compare-at total in money subunits
 {%- enddoc -%}
 
 {% render 'price-styles' %}
@@ -15,6 +18,16 @@
   assign selected_variant = product_resource.selected_or_first_available_variant
   assign price = selected_variant.price
   assign compare_at_price = selected_variant.compare_at_price
+  if bundle_price != nil
+    assign price = bundle_price
+    assign compare_at_price = bundle_compare_price
+  endif
+
+  if presela_main_price and product_resource.handle == 'oval-pendant-necklace'
+    if compare_at_price == blank or compare_at_price <= price
+      assign compare_at_price = 1995
+    endif
+  endif
 
   assign show_compare_price = false
   if compare_at_price > price
@@ -60,6 +73,11 @@
     assign use_currency = true
   endif
 
+  assign presela_percent = 0
+  if show_compare_price and compare_at_price > 0
+    assign presela_percent = compare_at_price | minus: price | times: 100.0 | divided_by: compare_at_price | round
+  endif
+
   # Format all prices
   if use_currency
     assign price = price | money_with_currency
@@ -75,9 +93,6 @@
 -%}
 
 <div ref="priceContainer">
-  {% if request.page_type == "page" and page.handle == "vip-access" and customer and customer.tags contains "presela-vip-demo" and product_resource != blank and selected_variant != blank and product_resource.handle != "shipping-protection" %}
-    {% render "presela-vip-price", variant: selected_variant %}
-  {% else %}
   {% if has_volume_pricing %}
     {% comment %} Volume pricing display {% endcomment %}
     {% if show_compare_price %}
@@ -118,6 +133,19 @@
       >
     {% endif %}
   {% endif %}
+  {% if presela_main_price and presela_percent > 0 and has_volume_pricing != true %}
+    <span class="presela-main-price-saving">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 12.2 12.2 3H21v8.8L11.8 21a2 2 0 0 1-2.8 0l-6-6a2 2 0 0 1 0-2.8ZM16.9 6.1a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z" fill-rule="evenodd"/></svg>
+      {% if product_resource.handle == 'leopard-jelly-cat' or product_resource.handle == 'smudge-monkey' or product_resource.handle == 'holiday-bearista-collection' or product_resource.handle == 'oval-pendant-necklace' %}
+        FINAL RESTOCK
+      {% elsif product_resource.handle == 'rat-plush' and template.suffix == 'rat-plush' %}
+        {% if presela_percent == 49 or presela_percent == 50 %}50% OFF{% else %}SAVE {{ presela_percent }}%{% endif %}
+      {% elsif product_resource.handle == 'cross-chain-18k-gold' %}
+        BUY 1 GET 1 FREE
+      {% else %}
+        SAVE {{ presela_percent }}%
+      {% endif %}
+    </span>
   {% endif %}
   {%- if selected_variant.unit_price and show_unit_price %}
     {%- liquid
@@ -138,4 +166,3 @@
     {{- 'content.volume_pricing_available' | t -}}
   </small>
 {%- endif -%}
-

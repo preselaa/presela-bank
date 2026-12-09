@@ -1,0 +1,164 @@
+{% liquid
+  assign heading = section.settings.heading
+  assign shop_url = section.settings.button_link | default: routes.all_products_collection_url
+%}
+
+<section class="ps-home" aria-labelledby="PreselaHomeHeading-{{ section.id }}">
+  <div class="ps-home__hero{% if section.settings.hero_image == blank %} ps-home__hero--text-only{% endif %}">
+    <div class="ps-home__copy">
+      <h1 id="PreselaHomeHeading-{{ section.id }}">{{ heading | escape }}</h1>
+      {% if section.settings.description != blank %}
+        <div class="ps-home__description">{{ section.settings.description }}</div>
+      {% endif %}
+      {% if section.settings.button_label != blank %}
+        <a class="ps-home__button" href="{{ shop_url | escape }}">{{ section.settings.button_label | escape }}</a>
+      {% endif %}
+    </div>
+
+    {% if section.settings.hero_image != blank %}
+      <div class="ps-home__media">
+        {{
+          section.settings.hero_image
+          | image_url: width: 1800
+          | image_tag: alt: '', loading: 'eager', fetchpriority: 'high', widths: '400,600,800,1000,1200,1600,1800', sizes: '(min-width: 1400px) 1288px, 92vw'
+        }}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% stylesheet %}
+  .ps-home {
+    width: min(1400px, 100%);
+    margin-inline: auto;
+    padding: clamp(1rem, 3vw, 2.75rem) clamp(1rem, 4vw, 3.5rem);
+  }
+
+  .ps-home__hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-height: clamp(28rem, 45vw, 39rem);
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background: #edf5f8;
+    color: #142b50;
+  }
+
+  .ps-home__hero--text-only {
+    min-height: 0;
+  }
+
+  .ps-home__copy {
+    position: relative;
+    z-index: 1;
+    padding: clamp(2.5rem, 6vw, 6rem) clamp(1rem, 5vw, 4rem);
+    text-align: center;
+  }
+
+  .ps-home__copy h1 {
+    margin: 0 auto;
+    max-width: 19ch;
+    color: inherit;
+    font-size: clamp(2.5rem, 5.1vw, 4.75rem);
+    font-weight: 650;
+    line-height: 1.02;
+    letter-spacing: -.05em;
+    text-wrap: balance;
+  }
+
+  .ps-home__description {
+    max-width: 42ch;
+    margin: 1.15rem auto 0;
+    color: #35516a;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    line-height: 1.55;
+  }
+
+  .ps-home__description p {
+    margin: 0;
+  }
+
+  .ps-home__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    margin-block-start: 1.6rem;
+    padding: .75rem 1.65rem;
+    border-radius: .5rem;
+    background: #19376a;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .ps-home__button:hover {
+    background: #10264c;
+    color: #fff;
+  }
+
+  .ps-home__button:focus-visible {
+    outline: 2px solid #19376a;
+    outline-offset: 4px;
+  }
+
+  .ps-home__media {
+    position: absolute;
+    inset: 0;
+    background: #d5e4e9;
+  }
+
+  .ps-home__media::after {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgb(250 248 244 / .93) 0%, rgb(250 248 244 / .82) 34%, rgb(250 248 244 / .08) 78%);
+    content: '';
+  }
+
+  .ps-home__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 38%;
+  }
+
+  @media (max-width: 749px) {
+    .ps-home__hero {
+      min-height: clamp(25rem, 118vw, 35rem);
+      border-radius: 1rem;
+    }
+
+    .ps-home__hero--text-only {
+      min-height: 0;
+    }
+
+    .ps-home__copy {
+      padding: 2rem 1.5rem;
+    }
+
+    .ps-home__media::after {
+      background: linear-gradient(180deg, transparent 4%, rgb(250 248 244 / .87) 31%, rgb(250 248 244 / .87) 69%, transparent 96%);
+    }
+
+    .ps-home__media img {
+      object-position: center;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Presela homepage",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Cozy finds. Thoughtful gifts." },
+    { "type": "richtext", "id": "description", "label": "Description", "default": "<p>Presela brings together soft plushies, cozy clothing, and playful gifts for the people you love.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop Now" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero image" }
+  ],
+  "presets": [{ "name": "Presela homepage" }]
+}
+{% endschema %}

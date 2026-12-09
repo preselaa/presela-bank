@@ -1,0 +1,300 @@
+{% assign dropdown_group = 'presela-dropdowns-' | append: section.id | append: '-' | append: block.id %}
+<div
+  class="presela-product-dropdowns"
+  style="--ps-dropdown-text: {{ block.settings.text_color }}; --ps-dropdown-divider: {{ block.settings.divider_color }};"
+  {{ block.shopify_attributes }}
+>
+  {%- assign ps_dd_order = block.settings.row_order | default: '1,2,3,4,5,6' | remove: ' ' | split: ',' -%}
+  {% for ps_dd_i in ps_dd_order %}
+    {%- assign index = ps_dd_i | plus: 0 -%}
+    {%- if index < 1 or index > 6 -%}{%- continue -%}{%- endif -%}
+    {% liquid
+      assign title_key = 'title_' | append: index
+      assign answer_key = 'answer_' | append: index
+      assign title = block.settings[title_key]
+      assign answer = block.settings[answer_key]
+
+      if closest.product.handle == 'leopard-jelly-cat'
+        case index
+          when 2
+            assign answer = '<p>If you don’t love it, send it back within 30 days and we’ll refund you.</p>'
+          when 3
+            assign answer = '<p>Orders shipping within the United States usually arrive in 5–8 days.</p><p>Once your order ships, we’ll email you a tracking link so you can follow your package. If you need help locating your order, contact our support team with your order number.</p>'
+        endcase
+      endif
+
+      if index == 1
+        if template.suffix == 'plush' or template.suffix == 'highland-cow'
+          capture plush_description
+            render 'presela-plush-description', product_handle: closest.product.handle
+          endcapture
+          assign answer = plush_description | strip | default: closest.product.description
+        endif
+
+        if block.settings.use_product_description
+          assign answer = closest.product.description
+          if closest.product.handle == 'oval-pendant-necklace' and template.suffix == 'crystal-necklace'
+            assign answer = answer | replace: '14K gold-plated', '18K gold-plated'
+          endif
+        endif
+
+        if title == blank and closest.product.handle == 'leopard-jelly-cat' and closest.product.description != blank
+          assign title = 'Description'
+          assign answer = closest.product.description
+        endif
+      endif
+    %}
+    {% if title != blank %}
+      <details class="presela-product-dropdowns__row" name="{{ dropdown_group | escape }}">
+        <summary>
+          <span class="presela-product-dropdowns__heading">
+            {% if block.settings.show_topic_icons %}
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                {% case index %}
+                  {% when 1 %}<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8m0 3h.01"/>
+                  {% when 2 %}<path d="M20.5 9.1c0 3.2-4.5 6.8-8.5 10.3-4-3.5-8.5-7.1-8.5-10.3a4.5 4.5 0 0 1 8.5-2.1 4.5 4.5 0 0 1 8.5 2.1Z"/>
+                  {% when 3 %}<path d="M2.5 5.5h11V17h-2.2m2.2-9h4l3.8 4v5H20M2.5 5.5V17h2.3m10.9 0h-2.2"/><circle cx="8" cy="17.5" r="2.5"/><circle cx="18" cy="17.5" r="2.5"/>
+                  {% else %}<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8m0 3h.01"/>
+                {% endcase %}
+              </svg>
+            {% endif %}
+            {{ title | escape }}
+          </span>
+          <span class="presela-product-dropdowns__icon" aria-hidden="true"></span>
+        </summary>
+        <div class="presela-product-dropdowns__answer rte">
+          {{ answer }}
+          {% if index == 1 and block.settings.size_guide_image != blank %}
+            {{ block.settings.size_guide_image | image_url: width: 1000 | image_tag: widths: '320, 480, 720, 1000', sizes: '(min-width: 750px) 500px, 100vw', loading: 'lazy' }}
+          {% elsif index == 2 and block.settings.use_refund_link and shop.refund_policy.url != blank %}
+            <p><a href="{{ shop.refund_policy.url }}">{{ shop.refund_policy.title | escape }}</a></p>
+          {% endif %}
+        </div>
+      </details>
+    {% endif %}
+  {% endfor %}
+</div>
+
+{% if closest.product.handle == 'needoh-power-tower' %}
+<section aria-label="NeeDoh Power Tower videos" style="width:100%;margin:16px 0 0;color:#19376a">
+<h2 style="font-size:clamp(17px,4vw,23px);font-weight:700;text-align:center;line-height:1.3;margin:0 0 12px">6 groovy globs. One epic tower 🌈</h2>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<video autoplay muted loop playsinline preload="metadata" style="display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#edf3f8"><source src="https://cdn.shopify.com/videos/c/vp/0387f3c56ab74b1791bab3b3bbd3c8a4/0387f3c56ab74b1791bab3b3bbd3c8a4.SD-480p-0.9Mbps-103997248.mp4" type="video/mp4"></video>
+<video autoplay muted loop playsinline preload="metadata" style="display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#edf3f8"><source src="https://cdn.shopify.com/videos/c/vp/8b009f6ce29f4d3b8cd4e9183b04a278/8b009f6ce29f4d3b8cd4e9183b04a278.SD-480p-0.9Mbps-103997249.mp4" type="video/mp4"></video>
+<video autoplay muted loop playsinline preload="metadata" style="display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#edf3f8"><source src="https://cdn.shopify.com/videos/c/vp/6d69078a311a44db99b97f102bdb612b/6d69078a311a44db99b97f102bdb612b.SD-480p-1.2Mbps-103997250.mp4" type="video/mp4"></video>
+</div>
+</section>
+{% endif %}
+
+{% stylesheet %}
+  .presela-product-dropdowns {
+    width: 100%;
+    color: var(--ps-dropdown-text);
+  }
+
+  .presela-product-dropdowns__row {
+    border-block-start: 1px solid var(--ps-dropdown-divider);
+  }
+
+  .presela-product-dropdowns__row:last-child {
+    border-block-end: 1px solid var(--ps-dropdown-divider);
+  }
+
+  .presela-product-dropdowns__row summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    min-height: 52px;
+    padding-block: .75rem;
+    font-weight: 700;
+    line-height: 1.35;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .presela-product-dropdowns__row summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .presela-product-dropdowns__heading {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+  }
+
+  .presela-product-dropdowns__heading svg {
+    flex: none;
+  }
+
+  .presela-product-dropdowns__answer img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .presela-product-dropdowns__icon {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+  }
+
+  .presela-product-dropdowns__icon::before,
+  .presela-product-dropdowns__icon::after {
+    content: '';
+    grid-area: 1 / 1;
+    width: 16px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 1px;
+  }
+
+  .presela-product-dropdowns__icon::after {
+    transform: rotate(90deg);
+  }
+
+  .presela-product-dropdowns__row[open] .presela-product-dropdowns__icon {
+    transform: rotate(45deg);
+  }
+
+  .presela-product-dropdowns__answer {
+    padding-block-end: 1rem;
+    overflow-wrap: anywhere;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Presela product dropdowns",
+  "tag": null,
+  "settings": [
+    {"type": "checkbox", "id": "show_topic_icons", "label": "Show topic icons", "default": false},
+    {"type": "image_picker", "id": "size_guide_image", "label": "Size guide image"},
+    {"type": "checkbox", "id": "use_refund_link", "label": "Link second dropdown to refund policy", "default": false},
+    {
+      "type": "header",
+      "content": "First dropdown"
+    },
+    {
+      "type": "text",
+      "id": "title_1",
+      "label": "Title",
+      "default": "Description"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_product_description",
+      "label": "Use the Shopify product description",
+      "default": true
+    },
+    {
+      "type": "richtext",
+      "id": "answer_1",
+      "label": "Custom content",
+      "visible_if": "{{ block.settings.use_product_description == false }}"
+    },
+    {
+      "type": "header",
+      "content": "Second dropdown"
+    },
+    {
+      "type": "text",
+      "id": "title_2",
+      "label": "Title",
+      "default": "What does it help with?"
+    },
+    {
+      "type": "richtext",
+      "id": "answer_2",
+      "label": "Content",
+      "default": "<p>Check the product description for its intended use, features, and any care instructions.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Third dropdown"
+    },
+    {
+      "type": "text",
+      "id": "title_3",
+      "label": "Title",
+      "default": "When will I see results?"
+    },
+    {
+      "type": "richtext",
+      "id": "answer_3",
+      "label": "Content",
+      "default": "<p>Timing depends on the product and how you use it. Follow any guidance included in the product description.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Extra dropdown 1"
+    },
+    {
+      "type": "text",
+      "id": "title_4",
+      "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "answer_4",
+      "label": "Content"
+    },
+    {
+      "type": "header",
+      "content": "Extra dropdown 2"
+    },
+    {
+      "type": "text",
+      "id": "title_5",
+      "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "answer_5",
+      "label": "Content"
+    },
+    {
+      "type": "header",
+      "content": "Extra dropdown 3"
+    },
+    {
+      "type": "text",
+      "id": "title_6",
+      "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "answer_6",
+      "label": "Content"
+    },
+    {
+      "type": "text",
+      "id": "row_order",
+      "label": "Dropdown order",
+      "info": "Numbers of the dropdowns in the order to show them, e.g. 1,4,5,6,2,3",
+      "default": "1,2,3,4,5,6"
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Heading and icon color",
+      "default": "#19376A"
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider color",
+      "default": "#D6E7F0"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Presela product dropdowns"
+    }
+  ]
+}
+{% endschema %}

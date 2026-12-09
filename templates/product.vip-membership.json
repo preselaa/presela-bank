@@ -1,0 +1,23 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "membership": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "{{ 'presela-vip.css' | asset_url | stylesheet_tag }}\n<div class=\"ps-vip\">\n  <section class=\"ps-vip__pricing\" aria-labelledby=\"PreselaVipProductTitle\">\n    <div class=\"ps-vip__pricing-inner\">\n      <h1 id=\"PreselaVipProductTitle\">{{ product.title | escape }}</h1>\n      <p class=\"ps-vip__price\"><strong>{{ product.price | money }}</strong><span>every 28 days</span></p>\n      <p class=\"ps-vip__renewal\">Automatically renews until canceled.</p>\n      <p class=\"ps-vip__renewal\"><a href=\"{{ pages['vip-club'].url }}\">Visit the VIP Club to join</a></p>\n    </div>\n  </section>\n</div>",
+        "section_width": "full-width"
+      }
+    }
+  },
+  "order": [
+    "membership"
+  ]
+}

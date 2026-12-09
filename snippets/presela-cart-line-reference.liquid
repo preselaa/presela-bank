@@ -1,0 +1,54 @@
+{%- doc -%}
+  Returns any merchandise line's reference total in currency subunits.
+  @param {line_item} item - Cart line.
+  @param {cart} cart - Current cart, for the presentment currency.
+{%- enddoc -%}
+{%- liquid
+  assign reference_total = item.original_line_price
+  if item.selling_plan_allocation == blank
+    assign unit_reference = item.variant.compare_at_price | default: 0
+    if item.product.handle == 'holiday-collectible-cups-buy-2' or item.product.handle == 'holiday-collectible-cups-buy-3'
+      capture unit_reference
+        render 'presela-cup-offer-reference', variant: item.variant, handle: item.product.handle, currency: cart.currency.iso_code
+      endcapture
+      assign unit_reference = unit_reference | plus: 0 | at_least: item.variant.compare_at_price
+    endif
+    assign merchandise_reference = unit_reference | times: item.quantity
+    if item.product.handle == 'oval-pendant-necklace' and cart.currency.iso_code == 'USD'
+      assign necklace_quantity = 0
+      assign first_necklace_key = blank
+      for cart_line in cart.items
+        if cart_line.product.handle == 'oval-pendant-necklace'
+          assign necklace_quantity = necklace_quantity | plus: cart_line.quantity
+          if first_necklace_key == blank
+            assign first_necklace_key = cart_line.key
+          endif
+        endif
+      endfor
+      assign necklace_reference = 1995
+      assign reference_remainder = 0
+      if necklace_quantity == 2
+        assign necklace_reference = 1747
+        assign reference_remainder = 1
+      elsif necklace_quantity == 3
+        assign necklace_reference = 1498
+        assign reference_remainder = 1
+      endif
+      assign merchandise_reference = item.quantity | times: necklace_reference
+      if item.key == first_necklace_key
+        assign merchandise_reference = merchandise_reference | plus: reference_remainder
+      endif
+    endif
+    if item.product.handle == 'leopard-jelly-cat' and cart.currency.iso_code == 'USD' and item.quantity >= 2
+      for allocation in item.line_level_discount_allocations
+        if allocation.discount_application.title == 'Leopard Jelly Cat — Buy 2 for $34.95'
+          assign additional_units = item.quantity | minus: 2
+          assign merchandise_reference = unit_reference | times: additional_units | plus: 11600
+          break
+        endif
+      endfor
+    endif
+    assign reference_total = reference_total | at_least: merchandise_reference
+  endif
+  echo reference_total
+-%}

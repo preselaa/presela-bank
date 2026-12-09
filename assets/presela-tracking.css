@@ -1,0 +1,133 @@
+/* Scoped to the existing Track123 app-proxy route. */
+#MainContent.presela-tracking {
+  --main-p1: #19376A;
+  --main-p2: #EAF4F8;
+  --text-p1: #142B50;
+  --text-p2: #48576C;
+  --text-p3: #64748B;
+  --background-p1: #ffffff;
+  --background-p2: #F4F7FA;
+  --line-p1: #CBD5E1;
+  --line-p2: #DCE5ED;
+  background: #fff;
+  color: #142B50;
+  padding: clamp(28px,5vw,58px) 16px 36px;
+}
+.presela-tracking .presela-tracking-intro,
+.presela-tracking .presela-tracking-help {
+  max-width: 580px;
+  margin: 0 auto;
+  text-align: center;
+}
+.presela-tracking-intro h1 {
+  font-size: clamp(28px,4vw,40px);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  margin: 0 0 10px;
+  color: #142B50;
+}
+.presela-tracking-intro p,
+.presela-tracking-help p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #48576C;
+}
+.presela-tracking .track_form {
+  padding-top: 20px !important;
+  padding-bottom: 20px !important;
+  background-image: none !important;
+  min-height: 0 !important;
+}
+.presela-tracking .track123_form_wrapper {
+  max-width: 600px;
+  width: 100%;
+  margin-inline: auto !important;
+  background: #fff !important;
+  color: #142B50;
+}
+.presela-tracking .track123_track_form_title { text-align: center !important; }
+.presela-tracking .track123_form_input {
+  padding: 12px !important;
+  min-height: 48px;
+  border-radius: 8px;
+}
+.presela-tracking .track123_form_button {
+  background: #19376A;
+  border: 1px solid #19376A;
+  color: white;
+  min-height: 48px;
+  border-radius: 8px;
+}
+.presela-tracking .track123_form_button:hover { background: #10264C; }
+.presela-tracking .track123_form_button:focus-visible {
+  outline: 2px solid #19376A;
+  outline-offset: 3px;
+}
+.presela-tracking .presela-tracking-help {
+  padding: 18px;
+  margin-top: 22px;
+  background: #F4F7FA;
+  border-radius: 10px;
+}
+.presela-tracking-help a { color: #19376A; text-decoration: underline; }
+
+/* Compact the lookup page without affecting tracking results or the store header. */
+#MainContent.presela-tracking { padding: clamp(24px, 4vw, 44px) 16px 32px; }
+.presela-tracking .presela-tracking-intro { width: min(100%, 580px); margin: 0 auto 18px; }
+.presela-tracking .track123_block2_wrapper,
+.presela-tracking .track123_tab_form_wrapper { margin-top: 0 !important; }
+.presela-tracking .track123_tab_form_wrapper { width: 100%; max-width: 580px; margin-inline: auto !important; }
+.presela-tracking .track_form { padding-block: 8px !important; }
+.presela-tracking .presela-tracking-banner-hidden { display: none !important; }
+.presela-tracking .presela-tracking-compact { margin-top: 0 !important; padding-top: 0 !important; min-height: 0 !important; }
+.presela-tracking .presela-tracking-lookup-shell { margin-bottom: 0 !important; padding-bottom: 0 !important; min-height: 0 !important; }
+.presela-tracking .presela-tracking-help {
+  box-sizing: border-box;
+  width: min(100%, 580px);
+  max-width: 580px;
+  margin: 14px auto 0 !important;
+  padding: 20px 16px;
+  border: 1px solid #DCE5ED;
+  border-radius: 10px;
+  background: #F4F7FA;
+  text-align: center;
+}
+.presela-tracking-help .presela-help-title { font-size: 18px; color: #142B50; font-weight: 700; margin: 0 0 5px; }
+.presela-tracking-help .presela-help-copy { font-size: 14px; color: #48576C; margin: 0 0 8px; }
+.presela-tracking-help a { display: inline-block; font-size: 15px; font-weight: 600; text-underline-offset: 3px; }
+
+/* Classic Track123 app-block page: do not modify shipment result layouts. */
+#MainContent.presela-classic-tracking {
+  background: #fff;
+  color: #142B50;
+  padding: clamp(20px,4vw,44px) 16px 32px;
+}
+.presela-classic-tracking > .shopify-section { width: 100%; max-width: 1100px; margin-inline: auto; }
+.presela-classic-tracking .track123_form_wrapper,
+.presela-classic-tracking .track123_tab_form_wrapper {
+  box-sizing: border-box; width: 100%; max-width: 580px; margin: 0 auto !important;
+}
+.presela-classic-tracking .presela-classic-help {
+  box-sizing: border-box;
+  width: min(100%, 580px);
+  margin: 16px auto 0;
+  padding: 18px 16px;
+  border: 1px solid #DCE5ED;
+  border-radius: 10px;
+  background: #F4F7FA;
+  text-align: center;
+}
+.presela-classic-help h2 { font-size: 19px; line-height: 1.35; color: #142B50; margin: 0 0 6px; }
+.presela-classic-help p { font-size: 14px; line-height: 1.5; color: #48576C; margin: 0 0 9px; }
+.presela-classic-help a { display: inline-block; font-size: 15px; font-weight: 600; color: #19376A; text-decoration: underline; text-underline-offset: 3px; }
+.presela-classic-help a:focus-visible { outline: 2px solid #19376A; outline-offset: 3px; }
+
+/* Compact customer care on the Classic tracking page. */
+#MainContent.presela-classic-tracking { padding: clamp(22px, 4vw, 40px) 16px 30px; }
+.presela-classic-tracking .presela-classic-help {
+  width: min(100%, 580px); margin: 10px auto 0; padding: 20px 18px;
+  background: #F4F7FA; border: 1px solid #DCE5ED; border-radius: 10px;
+}
+.presela-classic-tracking .presela-classic-help h2 { font-size: 20px; }
+.presela-classic-tracking .presela-classic-help a { font-size: 15px; }

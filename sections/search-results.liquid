@@ -45,11 +45,13 @@
       {% endif %}
 
       {% capture children %}
-        {% for product in products %}
-          {% if product.tags contains 'presela-vip-only' or product.tags contains 'vip-only' %}{% continue %}{% endif %}
+        {%- comment %}<locksmith:078d>{% endcomment -%}
+          {%- assign locksmith_e76e_forloop__size = 0 %}{% for product in products %}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_e76e_forloop__size = locksmith_e76e_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_e76e_forloop__index = nil -%}
+        {%- comment %}</locksmith:078d>{% endcomment -%}
+        {% for product in products %}{%- comment %}<locksmith:9437>{% endcomment -%}{%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_e76e_forloop__index == nil %}{% assign locksmith_e76e_forloop__index = 1 %}{% assign locksmith_e76e_forloop__index0 = 0 %}{% else %}{% assign locksmith_e76e_forloop__index = locksmith_e76e_forloop__index | plus: 1 %}{% assign locksmith_e76e_forloop__index0 = locksmith_e76e_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_e76e_forloop__index == 1 %}{% assign locksmith_e76e_forloop__first = true %}{% else %}{% assign locksmith_e76e_forloop__first = false %}{% endif %}{% if locksmith_e76e_forloop__index == locksmith_e76e_forloop__size %}{% assign locksmith_e76e_forloop__last = true %}{% else %}{% assign locksmith_e76e_forloop__last = false %}{% endif %}{% assign locksmith_e76e_forloop__rindex = locksmith_e76e_forloop__size | minus: locksmith_e76e_forloop__index | minus: 1 %}{% assign locksmith_e76e_forloop__rindex0 = locksmith_e76e_forloop__size | minus: locksmith_e76e_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}{%- comment %}</locksmith:9437>{% endcomment -%}{% if product.handle == 'shipping-protection' %}{% continue %}{% endif %}
           <li
             id="{{ section.id }}-{{ product.id }}"
-            class="product-grid__item product-grid__item--{{ forloop.index0 }}"
+            class="product-grid__item product-grid__item--{{ locksmith_e76e_forloop__index0 }}"
             data-page="{{ paginate.current_page }}"
             data-product-id="{{ product.id }}"
             ref="cards[]"

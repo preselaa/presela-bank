@@ -12,32 +12,52 @@
     "main": {
       "type": "product-information",
       "blocks": {
+        "disclosures": {
+          "type": "disclosures",
+          "settings": {
+            "heading": "Disclosures",
+            "heading_preset": "h4",
+            "open_by_default": false,
+            "icon": "caret",
+            "disclosure_heading_preset": "h5",
+            "text_color": "",
+            "dividers": true,
+            "divider_color": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
         "media-gallery": {
           "type": "_product-media-gallery",
           "static": true,
           "settings": {
             "media_presentation": "carousel",
             "media_columns": "two",
-            "image_gap": 4,
+            "image_gap": 8,
             "large_first_image": false,
             "icons_style": "arrow",
             "slideshow_controls_style": "thumbnails",
-            "slideshow_mobile_controls_style": "dots",
+            "slideshow_mobile_controls_style": "thumbnails",
             "thumbnail_position": "bottom",
-            "thumbnail_width": 44,
+            "thumbnail_width": 72,
+            "thumbnail_radius": 2,
+            "presela_thumbnail_arrows": false,
+            "presela_media_background": "#ecf5fa",
             "aspect_ratio": "adapt",
             "constrain_to_viewport": true,
             "media_fit": "contain",
-            "media_radius": 14,
+            "media_radius": 2,
             "extend_media": false,
             "zoom": true,
             "video_loop": false,
-            "hide_variants": true,
+            "hide_variants": false,
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
-            "padding-inline-end": 0,
-            "thumbnail_radius": 8
+            "padding-inline-end": 0
           },
           "blocks": {}
         },
@@ -51,14 +71,16 @@
             "custom_width_mobile": 100,
             "height": "fit",
             "details_position": "flex-start",
-            "gap": 18,
+            "gap": 17,
             "sticky_details_desktop": true,
             "background_media": "none",
+            "background_color": "",
             "video_position": "cover",
             "background_image_position": "cover",
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
+            "border_color": "",
             "border_radius": 0,
             "padding-block-start": 24,
             "padding-block-end": 24,
@@ -77,7 +99,7 @@
                 "align_baseline": false,
                 "horizontal_alignment_flex_direction_column": "flex-start",
                 "vertical_alignment_flex_direction_column": "center",
-                "gap": 12,
+                "gap": 9,
                 "width": "fill",
                 "custom_width": 100,
                 "width_mobile": "fill",
@@ -85,6 +107,7 @@
                 "height": "fit",
                 "custom_height": 100,
                 "background_media": "none",
+                "background_color": "",
                 "video_position": "cover",
                 "background_image_position": "cover",
                 "toggle_overlay": false,
@@ -94,6 +117,7 @@
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
+                "border_color": "",
                 "border_radius": 0,
                 "link": "",
                 "open_in_new_tab": false,
@@ -112,13 +136,14 @@
                     "width": "fit-content",
                     "max_width": "normal",
                     "alignment": "left",
-                    "type_preset": "h3",
+                    "type_preset": "h2",
                     "font": "var(--font-body--family)",
                     "font_size": "1rem",
                     "line_height": "normal",
                     "letter_spacing": "normal",
                     "case": "none",
                     "wrap": "pretty",
+                    "text_color": "",
                     "background": false,
                     "background_color": "#00000026",
                     "corner_radius": 0,
@@ -129,13 +154,18 @@
                   },
                   "blocks": {}
                 },
+                "presela_leopard_intro": {
+                  "type": "presela-leopard-intro",
+                  "settings": {},
+                  "blocks": {}
+                },
                 "price_tVjtKg": {
                   "type": "price",
                   "settings": {
                     "show_sale_price_first": true,
-                    "show_installments": true,
-                    "show_tax_info": true,
-                    "type_preset": "paragraph",
+                    "show_installments": false,
+                    "show_tax_info": false,
+                    "type_preset": "h5",
                     "width": "100%",
                     "alignment": "left",
                     "font": "var(--font-body--family)",
@@ -143,6 +173,7 @@
                     "line_height": "normal",
                     "letter_spacing": "normal",
                     "case": "none",
+                    "text_color": "",
                     "padding-block-start": 4,
                     "padding-block-end": 0,
                     "padding-inline-start": 0,
@@ -153,19 +184,30 @@
               },
               "block_order": [
                 "text_xpVMaM",
+                "presela_leopard_intro",
                 "price_tVjtKg"
               ]
             },
-            "divider_VJhene": {
-              "type": "_divider",
-              "name": "t:names.divider",
+            "presela_stock_notice": {
+              "type": "product-inventory",
+              "name": "Stock notice above options",
               "settings": {
-                "thickness": 1,
-                "corner_radius": "square",
-                "divider_color": "{{ settings.color_palette.color3 }}",
-                "width_percent": 100,
+                "presela_stock_notice": true,
+                "presela_notice_low": "Low stock - selling fast",
+                "presela_notice_available": "Low stock - selling fast",
+                "presela_notice_rule": "#bcdce4",
+                "presela_fulfillment": false,
+                "presela_stock_text": "In stock",
+                "presela_dispatch_text": "Ships out in 1 business day",
+                "presela_backorder_text": "Available to order",
+                "presela_unavailable_text": "Out of stock",
+                "inventory_threshold": 10,
+                "show_inventory_quantity": true,
+                "text_color": "#19376a",
                 "padding-block-start": 0,
-                "padding-block-end": 0
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
               },
               "blocks": {}
             },
@@ -174,6 +216,15 @@
               "settings": {
                 "variant_style": "buttons",
                 "show_swatches": false,
+                "option_label_text_color": "",
+                "variant_style_class": "default",
+                "custom_variant_background": "{{ settings.color_palette.background }}",
+                "custom_variant_text": "{{ settings.color_palette.foreground }}",
+                "custom_variant_border": "{{ settings.color_palette.foreground }}",
+                "selected_variant_style_class": "default",
+                "custom_selected_variant_background": "{{ settings.color_palette.foreground }}",
+                "custom_selected_variant_text": "{{ settings.color_palette.background }}",
+                "custom_selected_variant_border": "{{ settings.color_palette.foreground }}",
                 "alignment": "left",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
@@ -185,9 +236,44 @@
             "buy_buttons_eYQEYi": {
               "type": "buy-buttons",
               "settings": {
-                "stacking": true,
+                "presela_faq_target": true,
+                "presela_full_width": true,
+                "presela_delivery_estimate": true,
+                "presela_delivery_label": "Order now for estimated delivery by:",
+                "presela_delivery_days": 4,
+                "presela_bundle_choices": true,
+                "presela_subscription_choices": true,
+                "presela_bundle_heading": "Choose your quantity",
+                "presela_unit_label": "unit",
+                "presela_units_label": "units",
+                "presela_plan_heading": "Purchase options",
+                "presela_one_time_label": "One-time purchase",
+                "presela_plan_note": "Select a recurring plan only if you want repeat deliveries. Manage or cancel through your subscription portal.",
+                "presela_label_1": "Buy 1",
+                "presela_qty_1": 1,
+                "presela_label_2": "Buy 2",
+                "presela_qty_2": 2,
+                "presela_label_3": "Buy 3",
+                "presela_qty_3": 3,
+                "stacking": false,
+                "text_color": "",
                 "show_pickup_availability": false,
+                "show_physical_stores": true,
                 "gift_card_form": true,
+                "recipient_button_style": "default",
+                "recipient_button_background": "{{ settings.color_palette.background }}",
+                "recipient_button_text": "{{ settings.color_palette.foreground }}",
+                "recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_style": "default",
+                "selected_recipient_button_background": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_text": "{{ settings.color_palette.background }}",
+                "selected_recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "input_style": "default",
+                "input_background_color": "{{ settings.color_palette.background }}",
+                "input_text_color": "{{ settings.color_palette.foreground }}",
+                "input_border_color": "{{ settings.color_palette.foreground }}",
+                "border_width": 1,
+                "border_radius": 0,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -197,14 +283,25 @@
                 "quantity": {
                   "type": "quantity",
                   "static": true,
-                  "settings": {},
+                  "settings": {
+                    "input_style": "default",
+                    "input_background_color": "{{ settings.color_palette.background }}",
+                    "input_text_color": "{{ settings.color_palette.foreground }}",
+                    "input_border_color": "{{ settings.color_palette.foreground }}",
+                    "border_width": 1,
+                    "border_radius": 0
+                  },
                   "blocks": {}
                 },
                 "add-to-cart": {
                   "type": "add-to-cart",
                   "static": true,
                   "settings": {
-                    "style_class": "button"
+                    "button_label": "",
+                    "style_class": "button-custom",
+                    "custom_button_background": "#19376a",
+                    "custom_button_text": "#ffffff",
+                    "custom_button_border": "#19376a"
                   },
                   "blocks": {}
                 },
@@ -217,24 +314,30 @@
               },
               "block_order": []
             },
-            "text_aEtTtq": {
-              "type": "text",
-              "name": "t:names.product_description",
+            "presela_hourly": {
+              "type": "presela-hourly-purchases",
+              "name": "Hourly purchases",
               "settings": {
-                "text": "{{ closest.product.description }}",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
+                "count": "",
+                "singular_text": "person bought this in the last hour",
+                "plural_text": "people bought this in the last hour",
+                "stock_text": "In stock",
+                "dispatch_text": "Ships within 24 hours"
+              },
+              "blocks": {}
+            },
+            "presela_payment": {
+              "type": "payment-icons",
+              "name": "Accepted payment icons",
+              "settings": {
+                "presela_color_brands": true,
+                "presela_font_awesome": false,
+                "presela_use_checkout_types": false,
+                "presela_payment_types": "apple_pay,google_pay,master,visa,american_express,discover,diners_club",
+                "presela_payment_tiles": false,
+                "presela_payment_width": 42,
+                "horizontal_alignment": "center",
+                "gap": 10,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -242,28 +345,49 @@
               },
               "blocks": {}
             },
-            "presela_purchase_info": {
-              "type": "presela-purchase-info",
-              "settings": {},
+            "presela_shop_notice": {
+              "type": "custom-liquid",
+              "name": "Shopping notice",
+              "settings": {
+                "custom_liquid": "{% if product.handle == 'leopard-jelly-cat' %}\n<aside aria-labelledby=\"presela-low-stock-heading\" style=\"display:grid;grid-template-columns:22px minmax(0,1fr);gap:11px;align-items:start;padding:12px 14px;border:2px dashed #fff;border-radius:9px;background:#fceaea;color:#171717;font-size:.875rem;line-height:1.4\">\n  <span aria-hidden=\"true\" style=\"display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border:2px solid #fff;border-radius:50%;background:#c62347;color:#fff;font-size:.875rem;font-weight:800;line-height:1\">i</span>\n  <div>\n    <strong id=\"presela-low-stock-heading\" style=\"display:block;margin-bottom:3px;font-size:.95rem\">WARNING: Low Stock Notice</strong>\n    <p style=\"margin:0\">This product sold out 12 times last year. We encourage you to take advantage of the limited time sale and buy now. PS: Only available here, don’t buy fakes on Amazon/eBay</p>\n  </div>\n</aside>\n{% else %}\n<aside aria-label=\"Shopping notice\" style=\"display:grid;grid-template-columns:17px minmax(0,1fr);gap:9px;align-items:start;padding:11px 13px;border:1px dashed #ce9693;border-radius:9px;background:#fff0ef;color:#713b36;font-size:.825rem;line-height:1.45\">\n  <span aria-hidden=\"true\" style=\"display:grid;place-items:center;width:17px;height:17px;margin-top:2px;border-radius:50%;background:#ab4038;color:#fff;font-size:.72rem;font-weight:800;line-height:1\">!</span>\n  <div><strong style=\"display:block;margin-bottom:2px;color:#8b3029;font-size:.875rem\">Watch Out For Cheap Replicas</strong>Our brand guarantees the highest quality, and our products are loved by thousands.</div>\n</aside>\n{% endif %}"
+              },
+              "blocks": {}
+            },
+            "presela_product_dropdowns": {
+              "type": "presela-product-dropdowns",
+              "settings": {
+                "show_topic_icons": true,
+                "use_refund_link": false,
+                "title_1": "Description",
+                "use_product_description": true,
+                "answer_1": "",
+                "title_2": "Our Guarantee",
+                "answer_2": "<p>We offer a 30-day money-back guarantee.</p>",
+                "title_3": "Shipping & Delivery",
+                "answer_3": "<p>All orders ship within 24 hours. Shipping takes 5 to 8 days for all orders.</p>",
+                "title_4": "",
+                "answer_4": "",
+                "title_5": "",
+                "answer_5": "",
+                "title_6": "",
+                "answer_6": "",
+                "row_order": "1,2,3,4,5,6",
+                "text_color": "#19376a",
+                "divider_color": "#d6e7f0"
+              },
               "blocks": {}
             }
           },
           "block_order": [
             "group_icgrde",
-            "divider_VJhene",
+            "presela_stock_notice",
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
-            "presela_purchase_info",
-            "text_aEtTtq"
+            "presela_hourly",
+            "presela_payment",
+            "presela_shop_notice",
+            "presela_product_dropdowns"
           ]
-        },
-        "disclosures": {
-          "type": "disclosures",
-          "settings": {
-            "padding-block-start": 0,
-            "padding-block-end": 0
-          },
-          "blocks": {}
         }
       },
       "block_order": [
@@ -272,192 +396,88 @@
       "settings": {
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
-        "equal_columns": false,
+        "equal_columns": true,
         "limit_details_width": false,
-        "gap": 48,
-        "padding-block-start": 24,
-        "padding-block-end": 24
-      }
-    },
-    "product_recommendations_qggXJq": {
-      "type": "product-recommendations",
-      "blocks": {
-        "text_cbcgyb": {
-          "type": "text",
-          "name": "t:names.header",
-          "settings": {
-            "text": "<h2>You may also like </h2>",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h4",
-            "font": "var(--font-body--family)",
-            "font_size": "",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
-          "settings": {
-            "product_card_gap": 8,
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 8,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_card_gallery_DNizbJ": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "adapt",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_M7MJkb": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "paragraph",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "price_gLWgA6": {
-              "type": "price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_card_gallery_DNizbJ",
-            "product_title_M7MJkb",
-            "price_gLWgA6"
-          ]
-        }
-      },
-      "block_order": [
-        "text_cbcgyb"
-      ],
-      "name": "t:names.product_recommendations",
-      "settings": {
-        "product": "{{ closest.product }}",
-        "recommendation_type": "related",
-        "layout_type": "grid",
-        "carousel_on_mobile": false,
-        "max_products": 4,
-        "columns": 4,
-        "mobile_columns": "2",
-        "columns_gap": 12,
-        "rows_gap": 24,
-        "icons_style": "arrow",
-        "icons_shape": "none",
-        "section_width": "page-width",
-        "gap": 28,
-        "padding-block-start": 48,
+        "gap": 44,
+        "enable_sticky_add_to_cart": true,
+        "background_color": "",
+        "padding-block-start": 32,
         "padding-block-end": 48
       }
     },
+    "presela_promise": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<style>\n#shopify-section-{{ section.id }},#shopify-section-{{ section.id }}>.section{width:100%;min-width:0;max-width:100%}\n.ps-promise{width:100%;max-width:700px;min-width:0;box-sizing:border-box;margin:0 auto;border:1.5px solid #19376a;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#f2f6fc,#fff);color:#19376a;text-align:center}\n.ps-promise *{box-sizing:border-box}\n.ps-promise__ribbon{background:#19376a;color:#fff;font-size:11px;letter-spacing:.22em;font-weight:650;padding:10px 8px;text-transform:uppercase}\n.ps-promise__body{padding:20px 16px 16px}\n.ps-promise__shield{display:grid;place-items:center;margin:0 auto 12px;width:58px;height:58px;border-radius:50%;border:2px dashed #bdd5e9;background:#e7f1fa;color:#19376a}\n.ps-promise__shield svg{width:29px;height:29px}\n.ps-promise__tag{display:inline-block;border-radius:999px;padding:5px 13px;background:#19376a;color:#fff;font-size:11px;font-weight:600}\n.ps-promise h2{font-size:clamp(22px,4.5vw,28px);font-weight:650;line-height:1.2;margin:12px 0 8px;color:#19376a}\n.ps-promise p{font-size:14px;line-height:1.55;margin:0 auto;color:#465872;max-width:550px}\n.ps-promise__rows{display:grid;gap:8px;margin:18px 0 0;padding:0;list-style:none;text-align:left}\n.ps-promise__rows li{display:flex;align-items:center;gap:10px;border:1px solid #dce7f0;border-radius:8px;background:#fff;padding:10px 12px;font-size:13px;line-height:1.4}\n.ps-promise__check{display:grid;place-items:center;background:#19376a;color:#fff;border-radius:5px;width:23px;height:23px;flex:none;font-weight:bold}\n.ps-promise__foot{margin-top:15px!important;font-size:12px!important;font-style:italic}\n.ps-promise__foot a{color:#19376a;text-decoration:underline}\n@media(max-width:600px){.ps-promise__body{padding:16px 12px 14px}.ps-promise__rows{margin-top:14px}.ps-promise__rows li{padding:9px 10px}}\n</style>\n<div class=\"ps-promise\">\n<div class=\"ps-promise__ribbon\">Our Promise To You</div>\n<div class=\"ps-promise__body\">\n<div class=\"ps-promise__shield\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2 3.5 5.5v6.2c0 4.8 3.5 8.1 8.5 10.3 5-2.2 8.5-5.5 8.5-10.3V5.5L12 2Z\"/><path d=\"m8.2 12 2.5 2.5 5.1-5.2\"/></svg></div>\n<span class=\"ps-promise__tag\">30-Day Money Back Guarantee</span>\n<h2>Love It or Your Money Back</h2>\n{% if product.handle == 'leopard-jelly-cat' %}<p>If you don’t love it, send it back within 30 days and we’ll refund you.</p>{% else %}<p>We're confident you'll love your purchase. If you're not satisfied, our 30-day money-back guarantee applies in accordance with our return policy.</p>{% endif %}\n<ul class=\"ps-promise__rows\"><li><span class=\"ps-promise__check\" aria-hidden=\"true\">✓</span>30-day money-back guarantee</li><li><span class=\"ps-promise__check\" aria-hidden=\"true\">✓</span>Refunds for eligible returns</li><li><span class=\"ps-promise__check\" aria-hidden=\"true\">✓</span>Contact our support team for help</li></ul>\n<p class=\"ps-promise__foot\">Your satisfaction is our priority.</p>\n</div></div>",
+        "background_color": "",
+        "section_width": "page-width",
+        "padding-block-start": 20,
+        "padding-block-end": 24
+      }
+    },
     "presela_faq": {
-      "type": "presela-faq",
-      "settings": {},
+      "type": "presela-product-faq",
       "blocks": {
-        "question0": {
+        "shipping": {
           "type": "question",
           "settings": {
             "question": "When will my order ship?",
-            "answer": "<p>Orders ship out within 72 hours of payment confirmation. See our <a href=\"/pages/shipping-policy\">Shipping Policy</a> for delivery estimates.</p>"
+            "answer": "<p>All orders ship within 24 hours. Delivery takes 5–8 days for all orders.</p>",
+            "open_by_default": false,
+            "policy": "shipping",
+            "link_text": "View shipping policy"
           }
         },
-        "question1": {
+        "tracking": {
           "type": "question",
           "settings": {
             "question": "How do I track my order?",
-            "answer": "<p>Open the <a href=\"/pages/track-order\">Track Order page</a> and sign in with the email you used at checkout. Select your order to see its status and any carrier tracking details.</p>"
+            "answer": "<p>Check your shipping confirmation for a tracking link. If you need help finding it, use the customer support email below with your order number.</p>",
+            "open_by_default": false,
+            "policy": "none",
+            "link_text": ""
           }
         },
-        "question2": {
+        "returns": {
           "type": "question",
           "settings": {
             "question": "What is your return policy?",
-            "answer": "<p>Eligible physical products are covered by our 30-day money-back guarantee. See the <a href=\"/pages/refund-policy\">Refund Policy</a> for eligibility and how to request a return.</p>"
-          }
-        },
-        "question3": {
-          "type": "question",
-          "settings": {
-            "question": "How do I manage or cancel VIP membership?",
-            "answer": "<p>Go to the <a href=\"/pages/cancel-membership\">Cancel Membership page</a> to manage or cancel your Presela VIP membership.</p>"
+            "answer": "<p>We offer a 30-day money-back guarantee.</p>",
+            "open_by_default": false,
+            "policy": "refund",
+            "link_text": "View refund policy"
           }
         }
       },
       "block_order": [
-        "question0",
-        "question1",
-        "question2",
-        "question3"
-      ]
+        "shipping",
+        "tracking",
+        "returns"
+      ],
+      "settings": {
+        "hide_on_shipping_protection": false,
+        "show_purchase_button": true,
+        "purchase_button_label": "Buy now",
+        "purchase_link": "",
+        "purchase_button_color": "#19376a",
+        "purchase_button_text": "#ffffff",
+        "purchase_shipping_text": "Ships within 24 hours",
+        "eyebrow": "",
+        "heading": "Frequently asked questions",
+        "introduction": "",
+        "background": "#f3f8fc",
+        "card_background": "",
+        "border_color": "#d6e7f0",
+        "text_color": "#19376a",
+        "content_width": 860,
+        "padding_top": 48,
+        "padding_bottom": 56
+      }
     }
   },
   "order": [
     "main",
-    "product_recommendations_qggXJq",
+    "presela_promise",
     "presela_faq"
   ]
 }

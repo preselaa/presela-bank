@@ -9,17 +9,13 @@
  */
 {
   "type": "footer",
-  "name": "t:names.footer",
+  "name": "Footer",
   "sections": {
     "presela_footer": {
       "type": "presela-footer",
       "settings": {
-        "shop_menu": "main-menu",
-        "help_menu": "footer",
-        "email": "support@presela.com",
-        "address": "<p><strong>Presela LLC</strong><br>30 N Gould St<br>Sheridan, WY 82801<br>United States</p>",
-        "hours": "<p>8 AM – midnight Pacific Time, every day</p>",
-        "guarantee": "30-day money-back guarantee"
+        "working_hours": "8 AM – midnight Pacific Time, every day",
+        "business_address": "30 N Gould St\nSheridan, WY 82801\nUnited States"
       }
     }
   },

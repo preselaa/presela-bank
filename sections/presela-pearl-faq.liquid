@@ -1,0 +1,17 @@
+{{ 'presela-pearl.css' | asset_url | stylesheet_tag }}
+<section class="ps-pearl ps-pearl-faq{% if section.settings.soft %} ps-pearl--soft{% endif %}">
+  <div class="ps-pearl__inner">
+    {% render 'presela-pearl-head', s: section.settings %}
+    <div class="ps-pearl-faq__list">
+      {%- for block in section.blocks -%}
+        <details {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.question | escape }}</summary>
+          <div class="ps-pearl-faq__answer">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"Pearl: FAQ","tag":"div","settings":[{"type":"text","id":"eyebrow","label":"Small heading"},{"type":"text","id":"heading","label":"Heading"},{"type":"richtext","id":"text","label":"Text"},{"type":"checkbox","id":"soft","label":"Soft blush background","default":false}],"blocks":[{"type":"question","name":"Question","settings":[{"type":"text","id":"question","label":"Question"},{"type":"richtext","id":"answer","label":"Answer"}]}],"max_blocks":12,"presets":[{"name":"Pearl: FAQ"}]}
+{% endschema %}

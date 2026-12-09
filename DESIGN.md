@@ -1,5 +1,17 @@
-# Presela
-
-Everyday apparel with easy silhouettes and a consistent studio catalog. Lead with editorial photography, then let shoppers browse quickly. Use deep navy #101e3a for prominent surfaces, Presela navy #102c69 for controls and links, ice blue #eef5fc for information panels, and white for product cards. Use Horizon Inter with stronger contrast between editorial headlines and shopping copy. Use 16px mobile and 24px desktop gutters, a 1200px content width, and familiar keyboard-accessible product and cart controls.
-
-On product pages, prioritize the gallery, price, size, and add-to-cart action. Use actual availability, payment information, reviews, and policy terms. Keep Shipping Protection optional in the cart drawer. Use Shopify's native product discovery, account history, and storefront cart.
+# Presela storefront design
+## Brand overview
+Fashion, gifts and lifestyle products for everyday online shoppers. Direct, editorial and clear.
+## Design thesis
+Clean retail photography and decisive typography make offers easy to understand.
+## Colors
+White #FFFFFF (surface), near-black #171717 (text), Presela navy #19376A (brand), light blue #BCDCE4 (accent), gray #D5D5D5 (borders).
+## Typography
+Arial / Helvetica, sans-serif, regular 400 for body, bold 700 for headings and primary actions. Heading line height 1.12 with tight tracking; product titles 24–40px; body 14–16px.
+## Spacing and composition
+Use consistent 8–16px gaps and straightforward white space; media corners 0–3px, inputs and buttons 3–5px, selected offers 7px. Preserve readable page widths.
+## Components
+Product gallery: large image and scrolling thumbnails, no redundant arrows. Product offers: stacked radio cards, high contrast prices and compact dropdowns. Cart and navigation preserve brand navy, no unnecessary pills. Review stars reflect actual ratings. Announcement remains visible after an offer ends without expired sale claims.
+## Dos and don'ts
+Do prioritize clear prices, actual savings, readable selectors and keyboard accessibility. Don't invent reviews or use false urgency. Don't remove unrelated components.
+## Motion philosophy
+Use native scroll and selection; avoid unnecessary animation or motion.

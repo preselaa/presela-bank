@@ -1,0 +1,32 @@
+{{ 'presela-pearl.css' | asset_url | stylesheet_tag }}
+<section class="ps-pearl ps-pearl-real{% if section.settings.soft %} ps-pearl--soft{% endif %}">
+  <div class="ps-pearl__inner">
+    <div class="ps-pearl__head">
+      {%- if section.settings.eyebrow != blank -%}<p class="ps-pearl__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2 class="ps-pearl__heading">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+      {%- if section.settings.answer != blank -%}<p class="ps-pearl-real__answer">{{ section.settings.answer | escape }}</p>{%- endif -%}
+      {%- if section.settings.text != blank -%}<div class="ps-pearl__text">{{ section.settings.text }}</div>{%- endif -%}
+    </div>
+    {%- if section.blocks.size > 0 -%}
+      <div class="ps-pearl__track ps-pearl-real__shades" tabindex="0" aria-label="Pearl shades">
+        {%- for block in section.blocks -%}
+          <div class="ps-pearl-real__shade" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              {% render 'presela-pearl-media', image: block.settings.image, label: block.settings.name, ratio: '1/1', sizes: '(min-width: 750px) 300px, 45vw' %}
+            {%- else -%}
+              <span class="ps-pearl-real__orb" style="--shade: {{ block.settings.color }}"></span>
+            {%- endif -%}
+            <span class="ps-pearl-real__name">{{ block.settings.name | escape }}</span>
+          </div>
+        {%- endfor -%}
+      </div>
+      <p class="ps-pearl__hint">Swipe to see the shades</p>
+    {%- endif -%}
+    {%- if section.settings.guarantee != blank -%}
+      <div class="ps-pearl-real__guarantee">{% render 'presela-pearl-icon', name: 'shield', size: 22 %}<div>{{ section.settings.guarantee }}</div></div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{"name":"Pearl: real pearl","tag":"div","settings":[{"type":"text","id":"eyebrow","label":"Small heading"},{"type":"text","id":"heading","label":"Heading"},{"type":"text","id":"answer","label":"Short answer line"},{"type":"richtext","id":"text","label":"Text"},{"type":"richtext","id":"guarantee","label":"Guarantee note"},{"type":"checkbox","id":"soft","label":"Soft blush background","default":true}],"blocks":[{"type":"shade","name":"Pearl shade","settings":[{"type":"text","id":"name","label":"Shade name"},{"type":"color","id":"color","label":"Shade colour (used when no image)","default":"#F2EDE6"},{"type":"image_picker","id":"image","label":"Photo (optional)"}]}],"max_blocks":8,"presets":[{"name":"Pearl: real pearl"}]}
+{% endschema %}

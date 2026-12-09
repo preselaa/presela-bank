@@ -1,7 +1,7 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "Horizon",
+    "theme_name": "Presela",
     "theme_version": "4.5.0",
     "theme_author": "Shopify",
     "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
@@ -1526,6 +1526,19 @@
         "visible_if": "{{ settings.cart_type == 'drawer' }}"
       },
       {
+        "type": "checkbox",
+        "id": "presela_cart_stock_notice",
+        "label": "Show cart stock notice",
+        "default": false
+      },
+      {
+        "type": "number",
+        "id": "presela_cart_stock_count",
+        "label": "Actual units remaining",
+        "default": 13,
+        "info": "Enter the actual remaining stock for the cart notice."
+      },
+      {
         "type": "header",
         "content": "t:content.cart_features"
       },
@@ -2119,23 +2132,24 @@
     ]
   },
   {
-    "name": "Presela shipping protection",
+    "name": "Presela membership",
     "settings": [
       {
-        "type": "product",
-        "id": "presela_protection_product",
-        "label": "Optional shipping protection product"
-      },
+        "type": "url",
+        "id": "presela_reign_portal_url",
+        "label": "Reign cancellation portal URL",
+        "info": "Enter your verified Reign customer-facing portal URL. Do not use an admin URL."
+      }
+    ]
+  },
+  {
+    "name": "Checkout payment icons",
+    "settings": [
       {
         "type": "text",
-        "id": "presela_protection_description",
-        "label": "Description",
-        "default": "Optional shipping protection. Review the product terms before adding."
-      },
-      {
-        "type": "image_picker",
-        "id": "presela_protection_icon",
-        "label": "Shipping protection icon"
+        "id": "presela_checkout_payment_types",
+        "label": "Accepted Reign payment methods",
+        "info": "Comma-separated Shopify icon names for methods actually accepted by your Reign checkout. Example: visa,master,american_express,discover. Leave blank to use Shopify-enabled methods."
       }
     ]
   }

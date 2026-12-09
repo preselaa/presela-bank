@@ -1,0 +1,51 @@
+{% assign banana = all_products['fabulous-banana'] %}
+{% assign one = product.variants | where: 'option1', 'Buy 1' | first %}
+{% assign two = product.variants | where: 'option1', 'Buy 2' | first %}
+
+<presela-monkey-bundle class="ps-purchase ps-monkey-bundle">
+  <div class="ps-monkey-stock-notice">LOW STOCK - 16 UNITS LEFT</div>
+  <fieldset class="ps-monkey-fieldset"><legend class="visually-hidden">Choose your bundle</legend>
+    {% for n in (1..2) %}
+      {% if n == 1 %}{% assign v = one %}{% else %}{% assign v = two %}{% endif %}
+      {% assign saving = v.compare_at_price | minus: v.price %}{% if v.compare_at_price > v.price %}{% assign percent = saving | times: 100.0 | divided_by: v.compare_at_price | round %}{% endif %}
+      <div class="ps-monkey-card" data-offer="{{ n }}" {% if n == 2 %}data-selected{% endif %}>
+        {% if n == 2 %}<span class="ps-bundle-popular">
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0c.9 4.9 3.1 7.1 8 8-4.9.9-7.1 3.1-8 8C7.1 11.1 4.9 8.9 0 8 4.9 7.1 7.1 4.9 8 0Z"/></svg>
+                <span class="ps-bundle-popular-text"><span>Most</span><span>Popular</span></span>
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0c.9 4.9 3.1 7.1 8 8-4.9.9-7.1 3.1-8 8C7.1 11.1 4.9 8.9 0 8 4.9 7.1 7.1 4.9 8 0Z"/></svg>
+              </span>{% endif %}
+        <label class="ps-monkey-header">
+          <input type="radio" name="presela_monkey_offer" value="{{ n }}" {% if n == 2 %}checked{% endif %}>
+          <span class="ps-bundle-copy"><strong>Buy {{ n }}</strong><small>{% if v.compare_at_price > v.price %}SAVE {{ percent }}% OFF{% else %}Standard price{% endif %}</small></span>
+          <span class="ps-bundle-prices"><strong class="ps-bundle-price">{{ v.price | money }}</strong>{% if v.compare_at_price > v.price %}<s class="ps-bundle-compare">{{ v.compare_at_price | money }}</s>{% endif %}</span>
+        </label>
+        <template data-monkey-price-preview>{% render 'price', product_resource: product, show_sale_price_first: true, presela_main_price: true, bundle_price: v.price, bundle_compare_price: v.compare_at_price %}</template>
+        <div class="ps-monkey-picks" {% if n == 1 %}hidden{% endif %}>
+          {% for i in (1..n) %}
+            <label class="ps-monkey-color"><span class="ps-monkey-thumb">{% assign idx = 2 %}{% if i == 2 %}{% assign idx = 1 %}{% endif %}{% if product.images[idx] %}{{ product.images[idx] | image_url: width: 160 | image_tag }}{% endif %}</span><span>Color{% if n == 2 %} {{ i }}{% endif %}<select data-monkey-color aria-label="Monkey {{ i }} color"><option>Brown</option><option {% if i == 2 %}selected{% endif %}>Pink</option></select></span></label>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </fieldset>
+  {% if banana.available %}<label class="ps-monkey-banana" data-monkey-addon><input type="checkbox" aria-label="Optional Fabulous Banana, {{ banana.price | money | strip_html | escape }}" data-banana-price="{{ banana.price }}" data-banana-id="{{ banana.selected_or_first_available_variant.id }}"><span class="ps-monkey-thumb">{% if banana.featured_image %}{{ banana.featured_image | image_url: width: 160 | image_tag }}{% endif %}</span><span><strong>{{ banana.title | escape }}</strong><small>Optional add-on</small></span><span class="ps-monkey-banana-prices"><strong>{{ banana.price | money }}</strong>{% if banana.compare_at_price > banana.price %}<s class="ps-bundle-compare">{{ banana.compare_at_price | money }}</s>{% endif %}</span></label>{% endif %}
+  <p data-monkey-error role="alert" hidden>Please choose an available color combination.</p>
+  <script type="application/json" data-monkey-variants>{{ product.variants | json }}</script>
+  <script type="application/json" data-monkey-images>[{% for image in product.images %}{{ image | image_url: width: 160 | json }}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+</presela-monkey-bundle>
+<style>
+.ps-monkey-stock-notice{display:flex;align-items:center;gap:12px;margin:0 0 18px;color:#19376a;font-size:13px;font-weight:750;line-height:1.3;letter-spacing:.025em;text-align:center;text-transform:uppercase}.ps-monkey-stock-notice::before,.ps-monkey-stock-notice::after{content:"";height:2px;background:#bdd9e3;flex:1;min-width:12px}
+.ps-monkey-fieldset{border:0;padding:0;margin:0;display:grid;gap:12px}.ps-monkey-bundle{display:block;width:100%}.ps-monkey-bundle [hidden]{display:none!important}.ps-monkey-card{border:1.5px solid #bcdce4;border-radius:8px;background:#eaf4f8;overflow:hidden}.ps-monkey-card[data-selected]{background:white;border:2px solid #19376a}.ps-monkey-header{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:11px;padding:15px 12px;cursor:pointer;min-height:78px}.ps-monkey-header input,.ps-monkey-banana input{width:22px;height:22px;accent-color:#19376a;margin:0}.ps-monkey-header .ps-bundle-copy strong{font-size:18px;color:#19376a}.ps-monkey-picks{display:grid;gap:9px;padding:0 13px 13px}.ps-monkey-color{display:flex;align-items:center;gap:9px;color:#536a83;font-size:12px}.ps-monkey-thumb{width:49px;height:49px;background:#f2f5f6;flex:none;border-radius:5px;overflow:hidden;display:block}.ps-monkey-thumb img{width:100%;height:100%;object-fit:contain}.ps-monkey-color select{display:block;margin-top:3px;min-width:110px;min-height:40px;border:1px solid #b5c8d5;background:#fff;border-radius:4px;padding:6px 10px;color:#19376a;font-size:15px}.ps-monkey-banana{display:grid;grid-template-columns:22px 43px minmax(0,1fr) auto;align-items:center;gap:9px;padding:10px 12px;border-top:1px solid #cfe0e9;background:#edf4f7;cursor:pointer;color:#19376a;font-size:13px}.ps-monkey-banana .ps-monkey-thumb{width:43px;height:43px}.ps-monkey-banana>strong{white-space:nowrap;text-align:right}.ps-monkey-banana>span:nth-child(3){min-width:0}.ps-monkey-banana{min-height:62px}.ps-monkey-banana small{display:block;font-size:11px;color:#536a83}.ps-monkey-bundle [data-monkey-error]{font-size:13px;color:#a11}.presela-theme product-form-component:has(presela-monkey-bundle) .quantity-selector-wrapper{display:none!important}
+.ps-monkey-card{position:relative;overflow:visible}.ps-monkey-card[data-offer="2"]{margin-top:6px}.ps-monkey-card[data-offer="2"] .ps-monkey-header{padding-top:20px}.ps-monkey-card .ps-bundle-popular{z-index:2;right:8px;top:-16px}.ps-monkey-card .ps-monkey-banana{grid-template-columns:20px 34px minmax(0,1fr) auto;gap:7px;min-height:45px;padding:5px 10px;border-radius:0 0 6px 6px;font-size:12px}.ps-monkey-banana .ps-monkey-thumb{width:34px;height:34px}.ps-monkey-banana input{width:19px;height:19px}.ps-monkey-banana-prices{display:flex;flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap;line-height:1.15}.ps-monkey-banana-prices .ps-bundle-compare{font-size:11px}
+
+/* Match the compact bunny offer medallion; keep its lower edge above the price. */
+.ps-monkey-bundle .ps-monkey-card[data-offer="2"]{margin-top:0}
+.ps-monkey-bundle .ps-monkey-card[data-offer="2"] .ps-monkey-header{padding-top:24px}
+.ps-monkey-bundle .ps-monkey-card .ps-bundle-popular{top:-18px;right:7px;width:89px;min-height:32px;height:32px;padding:3px 12px;z-index:2;transform:rotate(3deg);box-sizing:border-box;box-shadow:0 2px 0 #102443,0 3px 5px #19376A20}
+.ps-monkey-bundle .ps-bundle-popular-text{font-size:13px;transform:rotate(-3deg)}
+.ps-monkey-bundle .ps-bundle-popular svg:nth-of-type(1){left:7px;top:13px;width:8px;height:8px}
+.ps-monkey-bundle .ps-bundle-popular svg:nth-of-type(2){right:7px;top:9px;width:10px;height:10px}
+.ps-monkey-bundle .ps-bundle-popular::before{top:2px;right:23px}
+.ps-monkey-bundle .ps-bundle-popular::after{bottom:2px;right:23px}
+.ps-monkey-bundle .ps-monkey-fieldset{gap:12px}
+</style>

@@ -1,0 +1,107 @@
+{% liquid
+  assign has_video = false
+  for index in (1..3)
+    assign video_key = 'video_' | append: index
+    if section.settings[video_key] != blank
+      assign has_video = true
+      break
+    endif
+  endfor
+  assign heading = section.settings.photo_heading
+  if has_video
+    assign heading = section.settings.heading
+  endif
+%}
+<section class="presela-chain-clips" aria-labelledby="ChainClips-{{ section.id }}">
+{% if product.handle == 'cross-chain-18k-gold' %}
+<ul class="presela-chain-benefits" aria-label="Cross Chain features">
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c3 5 7 9 7 13a7 7 0 1 1-14 0c0-4 4-8 7-13Z"/></svg><div><strong>Waterproof</strong><span>For showers, swims, and workouts</span></div></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><div><strong>Presela Support</strong><span>Help with orders and returns</span></div></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg><div><strong>Easy to Layer</strong><span>Pair it with your favorite pieces</span></div></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4v6h6v4h-6v8h-4v-8H4V9h6V3Z"/></svg><div><strong>Everyday Design</strong><span>A classic cross for daily wear</span></div></li>
+</ul>
+{% endif %}
+  <h2 id="ChainClips-{{ section.id }}">{{ heading | escape }}</h2>
+  <div class="presela-chain-clips__row">
+    {% for index in (1..3) %}
+      {% liquid
+        assign video_key = 'video_' | append: index
+        assign photo_key = 'photo_' | append: index
+        assign clip = section.settings[video_key]
+        assign photo = section.settings[photo_key]
+      %}
+      {% if clip != blank %}
+        {{ clip | video_tag: muted: true, loop: true, controls: false, playsinline: true, preload: 'metadata', image_size: '600x', class: 'presela-chain-clips__media' }}
+      {% elsif photo != blank %}
+        {{ photo | image_url: width: 750 | image_tag: widths: '240, 360, 540, 750', sizes: '(min-width: 750px) 260px, 30vw', loading: 'lazy', class: 'presela-chain-clips__media' }}
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% if has_video %}
+    <script>
+      (() => {
+        const section = document.currentScript.closest('.presela-chain-clips');
+        const videos = section.querySelectorAll('video');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        const observer = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            const video = entry.target;
+            if (entry.intersectionRatio < 0.35) {
+              if (video.muted) video.pause();
+              continue;
+            }
+
+            if (!reducedMotion.matches && video.paused && video.muted) {
+              video.play().catch(() => {
+                // Leave the poster visible when the browser blocks autoplay.
+              });
+            }
+          }
+        }, { threshold: 0.35 });
+
+        for (const video of videos) {
+          video.defaultMuted = true;
+          video.muted = true;
+          video.playsInline = true;
+          video.controls = false;
+          video.setAttribute('disablepictureinpicture', '');
+          video.setAttribute('disableremoteplayback', '');
+          observer.observe(video);
+        }
+      })();
+    </script>
+  {% endif %}
+</section>
+
+{% stylesheet %}
+  .presela-chain-clips{width:min(92%, 55rem);margin:0 auto clamp(2.5rem, 6vw, 4rem);text-align:center}
+  .presela-chain-clips h2{margin:0 0 1.25rem;color:#19376a;font-size:clamp(1.5rem, 3.5vw, 2.3rem);line-height:1.12}
+  .presela-chain-clips__row{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:clamp(.5rem, 2vw, 1rem)}
+  .presela-chain-clips__media{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:clamp(.55rem, 1.8vw, 1rem);background:#f1f1f1}
+  video.presela-chain-clips__media{object-fit:cover;background:#171717}
+  .presela-chain-benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:0 0 clamp(1.7rem,5vw,3rem);padding:0;list-style:none;text-align:left}
+  .presela-chain-benefits li{display:flex;align-items:flex-start;gap:.65rem;min-width:0;padding:clamp(.65rem,2vw,1rem);background:#f2f7fa;border-radius:.65rem;color:#19376a}
+  .presela-chain-benefits svg{display:block;flex:none;width:clamp(1.15rem,3.6vw,1.65rem);height:auto}
+  .presela-chain-benefits strong,.presela-chain-benefits span{display:block}
+  .presela-chain-benefits strong{font-size:clamp(.84rem,2.3vw,1rem);line-height:1.25;font-weight:700}
+  .presela-chain-benefits span{margin-top:.25rem;color:#3d4e61;font-size:clamp(.75rem,2vw,.9rem);line-height:1.4}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Cross Chain TikTok",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading with TikTok clips", "default": "As Seen on TikTok" },
+    { "type": "text", "id": "photo_heading", "label": "Heading before clips are added", "default": "How to Style It" },
+    { "type": "video", "id": "video_1", "label": "TikTok clip 1" },
+    { "type": "image_picker", "id": "photo_1", "label": "Photo 1" },
+    { "type": "video", "id": "video_2", "label": "TikTok clip 2" },
+    { "type": "image_picker", "id": "photo_2", "label": "Photo 2" },
+    { "type": "video", "id": "video_3", "label": "TikTok clip 3" },
+    { "type": "image_picker", "id": "photo_3", "label": "Photo 3" }
+  ],
+  "presets": [{ "name": "Cross Chain TikTok" }]
+}
+{% endschema %}

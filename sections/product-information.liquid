@@ -38,6 +38,8 @@
     class="sticky-add-to-cart"
     data-variant-available="{{ current_variant.available }}"
     data-product-id="{{ product.id }}"
+    data-product-handle="{{ product.handle }}"
+    {% if template.suffix == "plush" or template.suffix == "highland-cow" or template.suffix == "cat-paw-projection" or template.suffix == "cyber-truck-speaker" or template.suffix == "squirrel-dog-toy" %}data-plush-scroll-to-options{% endif %}
     data-current-variant-id="{{ current_variant.id }}"
     data-initial-quantity="{{ initial_quantity }}"
     data-default-variant-title="{{ 'products.product.default_title' | t }}"

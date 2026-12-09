@@ -18,7 +18,7 @@
     endif
   endif
 
-  assign alt_text_fallback = 'accessibility.home_logo_alt' | t: store_name: shop.name
+  assign alt_text_fallback = 'accessibility.home_logo_alt' | t: store_name: 'Presela'
 %}
 
 {% comment %}
@@ -55,14 +55,14 @@
     {% endif %}
     data-testid="header-logo"
   >
-    {% render 'image',
+    {% if settings.logo == blank %}<span class="ps-brandmark"><svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#19376A"/><path d="M20 47V17h14c9 0 14 5 14 12s-5 12-14 12h-5v6h-9Zm9-14h5c4 0 6-1 6-4s-2-4-6-4h-5v8Z" fill="#fff"/><circle cx="45" cy="46" r="5" fill="#BCDCE4"/></svg><span>presela<span class="ps-brand-dot">.</span></span></span>{% else %}{% render 'image',
       image: settings.logo,
       class: 'header-logo__image',
       height: settings.logo_height,
       alt_text_fallback: alt_text_fallback,
-      text_fallback: shop.name,
+      text_fallback: 'Presela',
       style: logo_style
-    %}
+    %}{% endif %}
   </span>
 
   {% if use_inverse_logo %}
@@ -75,7 +75,7 @@
         class: 'header-logo__image',
         height: settings.logo_height,
         alt_text_fallback: alt_text_fallback,
-        text_fallback: shop.name,
+        text_fallback: 'Presela',
         style: inverse_logo_style
       %}
     </span>

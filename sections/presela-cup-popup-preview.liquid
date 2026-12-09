@@ -1,0 +1,311 @@
+{% assign recent_purchases = product.metafields.custom.recent_paid_purchases.value %}
+{% if product.handle == 'holiday-bearista-collection' %}
+  <presela-cup-purchase-preview aria-hidden="true" inert{% if request.design_mode %} data-in-editor{% endif %}>
+    <template data-preview-photos>
+      {% for variant in product.variants %}
+        {% if variant.featured_image %}
+          <span data-variant-id="{{ variant.id }}" data-src="{{ variant.featured_image | image_url: width: 112 | escape }}"></span>
+        {% endif %}
+      {% endfor %}
+    </template>
+    {% if request.design_mode %}
+      <template data-editor-purchases>
+        <span data-name="Hailey" data-location="Scottsdale, AZ" data-age="1m ago" data-variant-id="68692493566180"></span>
+        <span data-name="Emma" data-location="Roseville, CA" data-age="27s ago" data-variant-id="68701614604516"></span>
+        <span data-name="Mason" data-location="Cleveland, OH" data-age="44s ago" data-variant-id="68692493631716"></span>
+        <span data-name="Chloe" data-location="Charlotte, NC" data-age="2m ago" data-variant-id="68692493598948"></span>
+        <span data-name="Bella" data-location="Seattle, WA" data-age="3m ago" data-variant-id="68692493664484"></span>
+        <span data-name="Olivia" data-location="Phoenix, AZ" data-age="58s ago" data-variant-id="68692493533412"></span>
+        <span data-name="Logan" data-location="Madison, WI" data-age="51s ago" data-variant-id="68701607493860"></span>
+        <span data-name="Maya" data-location="Denver, CO" data-age="5m ago" data-variant-id="68692493467876"></span>
+        <span data-name="Ethan" data-location="Miami, FL" data-age="38s ago" data-variant-id="68692493500644"></span>
+        <span data-name="Isabella" data-location="Atlanta, GA" data-age="32s ago" data-variant-id="68692493631716"></span>
+        <span data-name="Sophia" data-location="Portland, OR" data-age="16s ago" data-variant-id="68692493533412"></span>
+        <span data-name="Zoe" data-location="Dallas, TX" data-age="23s ago" data-variant-id="68701607493860"></span>
+        <span data-name="Natalie" data-location="Boise, ID" data-age="4m ago" data-variant-id="68701614604516"></span>
+        <span data-name="Caleb" data-location="San Diego, CA" data-age="58s ago" data-variant-id="68692493467876"></span>
+        <span data-name="Nora" data-location="Nashville, TN" data-age="38s ago" data-variant-id="68692493566180"></span>
+        <span data-name="Ella" data-location="Richmond, VA" data-age="51s ago" data-variant-id="68692493598948"></span>
+        <span data-name="Brooklyn" data-location="Boston, MA" data-age="23s ago" data-variant-id="68692493500644"></span>
+        <span data-name="James" data-location="Philadelphia, PA" data-age="16s ago" data-variant-id="68692493664484"></span>
+        <span data-name="Layla" data-location="Omaha, NE" data-age="5m ago" data-variant-id="68692493533412"></span>
+        <span data-name="Miles" data-location="Grand Rapids, MI" data-age="1m ago" data-variant-id="68701607493860"></span>
+        <span data-name="Grace" data-location="Tulsa, OK" data-age="32s ago" data-variant-id="68692493631716"></span>
+        <span data-name="Hannah" data-location="Minneapolis, MN" data-age="2m ago" data-variant-id="68692493664484"></span>
+        <span data-name="Sofia" data-location="Raleigh, NC" data-age="4m ago" data-variant-id="68701614604516"></span>
+        <span data-name="Cameron" data-location="Tacoma, WA" data-age="27s ago" data-variant-id="68692493500644"></span>
+        <span data-name="Amelia" data-location="Orlando, FL" data-age="44s ago" data-variant-id="68692493598948"></span>
+        <span data-name="Savannah" data-location="Jersey City, NJ" data-age="3m ago" data-variant-id="68692493467876"></span>
+        <span data-name="Jasmine" data-location="St. Louis, MO" data-age="4m ago" data-variant-id="68692493566180"></span>
+        <span data-name="Madison" data-location="Albuquerque, NM" data-age="3m ago" data-variant-id="68692493664484"></span>
+        <span data-name="Harper" data-location="Salt Lake City, UT" data-age="2m ago" data-variant-id="68692493631716"></span>
+        <span data-name="Charlie" data-location="Lexington, KY" data-age="23s ago" data-variant-id="68701607493860"></span>
+        <span data-name="Skylar" data-location="Colorado Springs, CO" data-age="16s ago" data-variant-id="68692493533412"></span>
+        <span data-name="Leo" data-location="Sacramento, CA" data-age="5m ago" data-variant-id="68692493566180"></span>
+        <span data-name="Aria" data-location="Chicago, IL" data-age="44s ago" data-variant-id="68692493500644"></span>
+        <span data-name="Addison" data-location="Baltimore, MD" data-age="32s ago" data-variant-id="68701614604516"></span>
+        <span data-name="Audrey" data-location="Providence, RI" data-age="1m ago" data-variant-id="68692493467876"></span>
+        <span data-name="Daniel" data-location="Burlington, VT" data-age="38s ago" data-variant-id="68692493598948"></span>
+        <span data-name="Mia" data-location="Manchester, NH" data-age="51s ago" data-variant-id="68692493533412"></span>
+        <span data-name="Stella" data-location="Portland, ME" data-age="58s ago" data-variant-id="68692493598948"></span>
+        <span data-name="Hazel" data-location="Wilmington, DE" data-age="27s ago" data-variant-id="68692493500644"></span>
+        <span data-name="Jack" data-location="Hartford, CT" data-age="3m ago" data-variant-id="68692493631716"></span>
+        <span data-name="Elena" data-location="Des Moines, IA" data-age="27s ago" data-variant-id="68692493664484"></span>
+        <span data-name="Violet" data-location="Fargo, ND" data-age="16s ago" data-variant-id="68701614604516"></span>
+        <span data-name="Clara" data-location="Sioux Falls, SD" data-age="4m ago" data-variant-id="68692493467876"></span>
+        <span data-name="Paisley" data-location="Missoula, MT" data-age="5m ago" data-variant-id="68701607493860"></span>
+        <span data-name="Leah" data-location="Cheyenne, WY" data-age="58s ago" data-variant-id="68692493566180"></span>
+        <span data-name="Kennedy" data-location="Las Vegas, NV" data-age="1m ago" data-variant-id="68692493533412"></span>
+        <span data-name="Lucy" data-location="New Orleans, LA" data-age="2m ago" data-variant-id="68701614604516"></span>
+        <span data-name="Adrian" data-location="Jackson, MS" data-age="44s ago" data-variant-id="68692493500644"></span>
+        <span data-name="Riley" data-location="Birmingham, AL" data-age="32s ago" data-variant-id="68692493631716"></span>
+        <span data-name="Ivy" data-location="Charleston, SC" data-age="23s ago" data-variant-id="68692493664484"></span>
+        <span data-name="Noah" data-location="Little Rock, AR" data-age="38s ago" data-variant-id="68692493566180"></span>
+        <span data-name="Sadie" data-location="Wichita, KS" data-age="51s ago" data-variant-id="68701607493860"></span>
+        <span data-name="Owen" data-location="Indianapolis, IN" data-age="58s ago" data-variant-id="68692493467876"></span>
+        <span data-name="Lila" data-location="Charleston, WV" data-age="44s ago" data-variant-id="68692493598948"></span>
+        <span data-name="Kinsley" data-location="Anchorage, AK" data-age="16s ago" data-variant-id="68692493500644"></span>
+        <span data-name="Alexis" data-location="Honolulu, HI" data-age="23s ago" data-variant-id="68692493467876"></span>
+        <span data-name="Gabriel" data-location="Brooklyn, NY" data-age="5m ago" data-variant-id="68692493566180"></span>
+        <span data-name="Tessa" data-location="Savannah, GA" data-age="4m ago" data-variant-id="68692493533412"></span>
+        <span data-name="Autumn" data-location="Irvine, CA" data-age="2m ago" data-variant-id="68692493631716"></span>
+        <span data-name="Madeline" data-location="Knoxville, TN" data-age="51s ago" data-variant-id="68701607493860"></span>
+      </template>
+    {% endif %}
+    <template data-paid-purchases>
+      {% for purchase in recent_purchases limit: 20 %}
+        <span
+          data-paid-at="{{ purchase.paid_at | escape }}"
+          data-variant-id="{{ purchase.variant_id | escape }}"
+          data-first-name="{{ purchase.first_name | escape }}"
+          data-city="{{ purchase.city | escape }}"
+          data-state="{{ purchase.state | escape }}"
+        ></span>
+      {% endfor %}
+    </template>
+    <img width="34" height="34" alt="" data-preview-image>
+    <div class="ps-cup-preview__copy" role="status">
+      <p class="ps-cup-preview__lead"><strong data-preview-name></strong><span data-preview-city></span> purchased</p>
+      <div class="ps-cup-preview__meta">
+        <span class="ps-cup-preview__title">{{ product.title | escape }}</span>
+        <span class="ps-cup-preview__age"><span class="ps-cup-preview__check" aria-hidden="true">✓</span><span data-preview-age></span></span>
+      </div>
+    </div>
+    <button type="button" class="ps-cup-preview__close" aria-label="Dismiss purchase notification">×</button>
+  </presela-cup-purchase-preview>
+
+  <style>
+    presela-cup-purchase-preview {
+      position: fixed;
+      bottom: var(--ps-cup-preview-bottom, max(12px, env(safe-area-inset-bottom)));
+      left: max(12px, calc((100vw - 414px) / 2));
+      width: min(414px, calc(100vw - 24px));
+      z-index: var(--layer-sticky, 10);
+      box-sizing: border-box;
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      align-items: center;
+      gap: 7px;
+      padding: 5px 8px 5px 6px;
+      border: 1px solid #d7dedc;
+      border-radius: 10px;
+      background: #fff;
+      color: #151b1b;
+      box-shadow: 0 6px 24px #10213c26;
+      font: 13px/1.2 system-ui, sans-serif;
+      transform: translateX(calc(-50vw - 100%));
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform .26s ease-in, visibility 0s linear .26s;
+    }
+    presela-cup-purchase-preview[data-visible] {
+      transform: translateX(0);
+      visibility: visible;
+      pointer-events: auto;
+      transition: transform .26s ease-out;
+    }
+    presela-cup-purchase-preview > img { width: 34px; height: 34px; object-fit: contain; border-radius: 4px; }
+    .ps-cup-preview__lead { margin: 0; padding-right: 26px; overflow-wrap: anywhere; }
+    .ps-cup-preview__meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 6px; margin-top: 2px; }
+    .ps-cup-preview__title { padding: 1px 4px; border: 1px dashed #8bbfb5; border-radius: 6px; background: #e8f8f3; color: #126e65; font-size: 12px; font-weight: 750; }
+    .ps-cup-preview__age { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; white-space: nowrap; }
+    .ps-cup-preview__check { display: grid; place-items: center; width: 13px; height: 13px; border-radius: 50%; background: #137e70; color: white; font-size: 10px; font-weight: 800; }
+    .ps-cup-preview__close { position: absolute; inset: 0 0 auto auto; width: 32px; height: 27px; padding: 0; border: 0; background: transparent; color: inherit; font: 20px/1 system-ui, sans-serif; cursor: pointer; }
+    .ps-cup-preview__close:focus-visible { outline: 2px solid #126e65; outline-offset: -3px; border-radius: 6px; }
+    @media (prefers-reduced-motion: reduce) {
+      presela-cup-purchase-preview, presela-cup-purchase-preview[data-visible] { transform: none; transition: none; }
+    }
+  </style>
+
+{% endif %}
+
+{% javascript %}
+    const tag = 'presela-cup-purchase-preview';
+    if (!customElements.get(tag)) {
+      const maxPurchaseAge = 7 * 24 * 60 * 60 * 1000;
+      function shuffledPicker(values) {
+        let pool = [];
+        let last;
+        return () => {
+          if (!pool.length) {
+            pool = [...values];
+            for (let i = pool.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            if (pool.at(-1) === last) {
+              const end = pool.length - 1;
+              [pool[0], pool[end]] = [pool[end], pool[0]];
+            }
+          }
+          last = pool.pop();
+          return last;
+        };
+      }
+      class PreselaCupPurchasePreview extends HTMLElement {
+        connectedCallback() {
+          this.started = false;
+          this.rotation = undefined;
+          this.controller = new AbortController();
+          const { signal } = this.controller;
+          const main = this.closest('main');
+          this.sticky = main?.querySelector('.sticky-add-to-cart__bar');
+          this.picker = main?.querySelector('variant-picker');
+          this.cart = document.querySelector('cart-drawer-component')?.closest('dialog');
+          this.closeButton = this.querySelector('button');
+          const variantImages = new Map(
+            [...this.querySelector('[data-preview-photos]').content.children]
+              .map(({ dataset }) => [dataset.variantId, dataset.src])
+          );
+          const now = Date.now();
+          const purchases = new Map();
+          for (const { dataset } of this.querySelector('[data-paid-purchases]').content.children) {
+            const variantId = dataset.variantId.replace(/^gid:\/\/shopify\/ProductVariant\//, '');
+            const time = Date.parse(dataset.paidAt);
+            const photo = variantImages.get(variantId);
+            if (!Number.isFinite(time) || time > now || now - time >= maxPurchaseAge || !photo) continue;
+            const city = dataset.city.trim();
+            const state = dataset.state.trim();
+            const location = city && city.length <= 45 && /^[A-Z]{2}$/.test(state) ? city + ', ' + state : '';
+            const name = dataset.firstName.trim();
+            if (!name || !location) continue;
+            purchases.set(time + ':' + variantId, {time, photo, location, name});
+          }
+          this.purchases = [...purchases.values()].sort((a, b) => b.time - a.time);
+          this.demo = this.hasAttribute('data-in-editor') && this.purchases.length === 0;
+          if (!this.demo && !this.purchases.length) return;
+          if (this.demo) {
+            const records = [...this.querySelector('[data-editor-purchases]').content.children]
+              .map(({ dataset }) => ({
+                name: dataset.name,
+                location: dataset.location,
+                age: dataset.age,
+                photo: variantImages.get(dataset.variantId)
+              }))
+              .filter(({ photo }) => photo);
+            if (!records.length) return;
+            this.nextEditorPurchase = shuffledPicker(records);
+          }
+
+          this.closeButton.addEventListener('click', () => this.hide(), { signal });
+          window.addEventListener('scroll', () => this.onScroll(), { signal, passive: true });
+          window.addEventListener('resize', () => this.updatePosition(), { signal });
+          this.sticky?.addEventListener('transitionend', () => this.updatePosition(), { signal });
+          document.addEventListener('visibilitychange', () => this.sync(), { signal });
+          this.observer = new MutationObserver(() => { this.updatePosition(); this.sync(); });
+          if (this.sticky) this.observer.observe(this.sticky, { attributes: true, attributeFilter: ['data-stuck'] });
+          if (this.cart) this.observer.observe(this.cart, { attributes: true, attributeFilter: ['open'] });
+          if (this.hasAttribute('data-in-editor')) {
+            this.closest('.shopify-section')?.addEventListener('shopify:section:select', () => this.show(), { signal });
+            this.show();
+          }
+        }
+
+        disconnectedCallback() {
+          this.controller?.abort();
+          this.observer?.disconnect();
+          this.hide();
+          clearTimeout(this.rotation);
+        }
+
+        onScroll() {
+          this.updatePosition();
+          if (this.started || !this.picker || window.scrollY < 36) return;
+          if (this.picker.getBoundingClientRect().top > window.innerHeight * .85) return;
+          this.started = true;
+          if (!this.hasAttribute('data-visible')) this.show();
+          this.schedule();
+        }
+
+        updatePosition() {
+          if (this.sticky?.dataset.stuck !== 'true') {
+            this.style.removeProperty('--ps-cup-preview-bottom');
+            return;
+          }
+          const offset = parseFloat(getComputedStyle(this.sticky).bottom) || 0;
+          const height = this.sticky.getBoundingClientRect().height;
+          this.style.setProperty('--ps-cup-preview-bottom', Math.max(12, offset + height + 9) + 'px');
+        }
+
+        sync() {
+          if (document.hidden || this.cart?.open) {
+            this.hide();
+            clearTimeout(this.rotation);
+            this.rotation = undefined;
+          } else if (this.started && !this.rotation) {
+            this.schedule();
+          }
+        }
+
+        show() {
+          if (!this.isConnected || document.hidden || this.cart?.open) return;
+          const now = Date.now();
+          const sale = this.demo ? this.nextEditorPurchase() : this.purchases.shift();
+          if (!this.demo && (!sale || now - sale.time >= maxPurchaseAge)) return;
+          this.updatePosition();
+          const location = sale.location;
+          const seconds = this.demo ? 0 : Math.floor((now - sale.time) / 1000);
+          const age = seconds < 60 ? seconds + 's ago' : seconds < 3600 ? Math.floor(seconds / 60) + 'm ago' : seconds < 86400 ? Math.floor(seconds / 3600) + 'h ago' : Math.floor(seconds / 86400) + 'd ago';
+          this.querySelector('[data-preview-name]').textContent = sale.name;
+          this.querySelector('[data-preview-city]').textContent = location ? ' from ' + location : '';
+          this.querySelector('[data-preview-age]').textContent = this.demo ? sale.age : age;
+          this.querySelector('img').src = sale.photo;
+          this.removeAttribute('aria-hidden');
+          this.inert = false;
+          this.setAttribute('data-visible', '');
+          clearTimeout(this.expiry);
+          this.expiry = setTimeout(() => this.hide(), 6260);
+        }
+
+        hide() {
+          clearTimeout(this.expiry);
+          this.closeButton?.blur();
+          this.removeAttribute('data-visible');
+          this.setAttribute('aria-hidden', 'true');
+          this.inert = true;
+        }
+
+        schedule() {
+          clearTimeout(this.rotation);
+          this.rotation = undefined;
+          if (!this.isConnected || document.hidden || this.cart?.open) return;
+          if (!this.demo && !this.purchases.some(({ time }) => Date.now() - time < maxPurchaseAge)) return;
+          const delay = 15000 + Math.floor(Math.random() * 5001);
+          this.rotation = setTimeout(() => {
+            this.show();
+            this.schedule();
+          }, delay);
+        }
+      }
+      customElements.define(tag, PreselaCupPurchasePreview);
+    }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Cup popup preview",
+  "settings": [],
+  "presets": [{"name": "Cup popup preview"}],
+  "enabled_on": {"templates": ["product"]}
+}
+{% endschema %}

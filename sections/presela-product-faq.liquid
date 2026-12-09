@@ -1,0 +1,246 @@
+{% liquid
+  assign use_shared_plush_faq = false
+  if product.handle == 'leopard-jelly-cat' or template.suffix == 'smudge-monkey'
+    assign use_shared_plush_faq = true
+  endif
+%}
+{% unless closest.product.handle == 'shipping-protection' and section.settings.hide_on_shipping_protection %}
+  <div class="section-background" style="background: {{ section.settings.background }};"></div>
+  <section
+    class="section section--page-width presela-faq"
+    {% if section.settings.heading != blank %}aria-labelledby="PreselaFaqHeading-{{ section.id }}"{% else %}aria-label="Product questions"{% endif %}
+    style="--ps-faq-row-bg: {{ section.settings.card_background | default: 'transparent' }}; --ps-faq-ink: {{ section.settings.text_color }}; --ps-faq-line: {{ section.settings.border_color }}; --ps-faq-pad-top: {{ section.settings.padding_top }}px; --ps-faq-pad-bottom: {{ section.settings.padding_bottom }}px; --ps-faq-width: {{ section.settings.content_width }}px;"
+  >
+    <div class="presela-faq__content">
+      {% if section.settings.eyebrow != blank %}
+        <p class="presela-faq__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h2 id="PreselaFaqHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      {% endif %}
+      {% if section.settings.introduction != blank %}
+        <div class="presela-faq__intro">{{ section.settings.introduction }}</div>
+      {% endif %}
+      <div class="presela-faq__rows">
+        {% if use_shared_plush_faq %}
+          <details class="presela-faq__row">
+            <summary><span>How long will my order take to deliver?</span><span class="presela-faq__indicator" aria-hidden="true"></span></summary>
+            <div class="presela-faq__answer rte"><p>Estimated delivery is 5–8 days. You will receive tracking information once your order ships.</p></div>
+          </details>
+          <details class="presela-faq__row">
+            <summary><span>How do I track my order?</span><span class="presela-faq__indicator" aria-hidden="true"></span></summary>
+            <div class="presela-faq__answer rte"><p>Your tracking number is emailed to you after your order ships. Use it to track your package on the carrier’s website.</p></div>
+          </details>
+          <details class="presela-faq__row">
+            <summary><span>Can I change my order?</span><span class="presela-faq__indicator" aria-hidden="true"></span></summary>
+            <div class="presela-faq__answer rte"><p>If you need to change your order or shipping address, contact us as soon as possible after placing your order. Once your order has shipped, changes may no longer be possible, but our team will do its best to help.</p></div>
+          </details>
+          <details class="presela-faq__row">
+            <summary><span>Do you ship on weekends or holidays?</span><span class="presela-faq__indicator" aria-hidden="true"></span></summary>
+            <div class="presela-faq__answer rte"><p>Orders placed on weekends or holidays may begin processing on the next business day. Estimated delivery is 5–8 days.</p></div>
+          </details>
+          <details class="presela-faq__row">
+            <summary><span>How do I contact support?</span><span class="presela-faq__indicator" aria-hidden="true"></span></summary>
+            <div class="presela-faq__answer rte"><p>Email us at <a href="mailto:support@presela.com">support@presela.com</a>. We respond as quickly as possible.</p></div>
+          </details>
+        {% endif %}
+        {% for block in section.blocks %}
+          {% if use_shared_plush_faq %}
+            {% if block.id == 'shipping' or block.id == 'tracking' or block.settings.question == 'When will my order ship?' or block.settings.question == 'How do I track my order?' %}
+              {% continue %}
+            {% endif %}
+          {% endif %}
+          {% if block.settings.question != blank or request.design_mode %}
+            <details class="presela-faq__row" {% if block.settings.open_by_default %}open{% endif %} {{ block.shopify_attributes }}>
+              <summary>
+                <span>{{ block.settings.question | default: 'Question' | escape }}</span>
+                <span class="presela-faq__indicator" aria-hidden="true"></span>
+              </summary>
+              {% if block.settings.answer != blank or block.settings.policy != 'none' %}
+                <div class="presela-faq__answer rte">
+                  {{ block.settings.answer }}
+                  {% liquid
+                    assign policy = nil
+                    case block.settings.policy
+                      when 'shipping'
+                        assign policy = shop.shipping_policy
+                      when 'refund'
+                        assign policy = shop.refund_policy
+                    endcase
+                  %}
+                  {% if policy.url != blank and use_shared_plush_faq == false %}
+                    <p><a href="{{ policy.url }}">{{ block.settings.link_text | default: policy.title | escape }}</a></p>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </details>
+          {% endif %}
+        {% endfor %}
+      </div>
+      {% if section.settings.show_purchase_button and section.settings.purchase_button_label != blank %}
+        <div class="presela-faq__purchase" style="--ps-faq-button: {{ section.settings.purchase_button_color }}; --ps-faq-button-text: {{ section.settings.purchase_button_text }};">
+          <a class="button presela-faq__purchase-button" href="{{ section.settings.purchase_link | default: '#presela-purchase-options' | escape }}">
+            {{ section.settings.purchase_button_label | escape }}
+          </a>
+          {% liquid
+            assign selected_variant = closest.product.selected_or_first_available_variant
+            assign show_dispatch = false
+            if selected_variant.available and selected_variant.requires_shipping
+              if selected_variant.inventory_management != 'shopify' or selected_variant.inventory_quantity > 0
+                assign show_dispatch = true
+              endif
+            endif
+          %}
+          {% if show_dispatch %}
+            {% render 'presela-dispatch-label', text: section.settings.purchase_shipping_text %}
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% endunless %}
+
+{% stylesheet %}
+  .presela-faq {
+    color: var(--ps-faq-ink);
+    padding-block: var(--ps-faq-pad-top) var(--ps-faq-pad-bottom);
+  }
+  .presela-faq__content {
+    grid-column: 2;
+    width: min(100%, var(--ps-faq-width));
+    margin-inline: auto;
+  }
+  .presela-faq__eyebrow {
+    margin: 0 0 .6rem;
+    text-align: center;
+    color: inherit;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+  .presela-faq h2 {
+    color: inherit;
+    font-size: clamp(1.55rem, 3.2vw, 2.45rem);
+    letter-spacing: -.035em;
+    text-align: center;
+    margin: 0 0 1.25rem;
+  }
+  .presela-faq__intro {
+    text-align: center;
+    margin: -.6rem auto 1.5rem;
+    max-width: 56ch;
+  }
+  .presela-faq__row {
+    background: var(--ps-faq-row-bg);
+  }
+  .presela-faq__row + .presela-faq__row {
+    border-block-start: 1px solid var(--ps-faq-line);
+  }
+  .presela-faq__row summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem clamp(.9rem, 3vw, 1.3rem);
+    font-weight: 650;
+    cursor: pointer;
+    list-style: none;
+  }
+  .presela-faq__row summary::-webkit-details-marker {
+    display: none;
+  }
+  .presela-faq__indicator {
+    width: .9rem;
+    height: .9rem;
+    display: grid;
+    place-items: center;
+    position: relative;
+    flex: none;
+  }
+  .presela-faq__indicator::before,
+  .presela-faq__indicator::after {
+    position: absolute;
+    content: '';
+    width: .8rem;
+    height: 2px;
+    background: currentColor;
+    border-radius: 1px;
+  }
+  .presela-faq__indicator::after {
+    transform: rotate(90deg);
+  }
+  .presela-faq__row[open] .presela-faq__indicator::after {
+    transform: none;
+  }
+  .presela-faq__answer {
+    padding: 0 clamp(.9rem, 3vw, 1.3rem) .9rem;
+  }
+  .presela-faq__answer a {
+    color: inherit;
+    text-decoration: underline;
+  }
+  .presela-faq__purchase {
+    display: grid;
+    justify-items: center;
+    gap: .45rem;
+    width: min(100%, 25rem);
+    margin: 1.4rem auto 0;
+    font-size: .875rem;
+    text-align: center;
+  }
+
+  .presela-faq .presela-faq__purchase-button {
+    width: 100%;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ps-faq-button);
+    border-color: var(--ps-faq-button);
+    color: var(--ps-faq-button-text);
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Presela product FAQs",
+  "enabled_on": {"templates": ["product"]},
+  "settings": [
+    {"type": "checkbox", "id": "hide_on_shipping_protection", "label": "Hide on the Shipping Protection product", "default": true},
+    {"type": "checkbox", "id": "show_purchase_button", "label": "Show button below FAQs", "default": false},
+    {"type": "text", "id": "purchase_button_label", "label": "Button label", "default": "Buy now"},
+    {"type": "url", "id": "purchase_link", "label": "Button link", "info": "Leave blank to jump to the purchase options."},
+    {"type": "color", "id": "purchase_button_color", "label": "Button color", "default": "#19376A"},
+    {"type": "color", "id": "purchase_button_text", "label": "Button text color", "default": "#FFFFFF"},
+    {"type": "text", "id": "purchase_shipping_text", "label": "Shipping note below button", "default": "Ships out in 1 business day"},
+    {"type": "text", "id": "eyebrow", "label": "Small heading above title"},
+    {"type": "text", "id": "heading", "label": "Heading", "default": "Frequently asked questions"},
+    {"type": "richtext", "id": "introduction", "label": "Intro"},
+    {"type": "color", "id": "background", "label": "Section background", "default": "#F3F8FC"},
+    {"type": "color", "id": "card_background", "label": "Question row background"},
+    {"type": "color", "id": "border_color", "label": "Question divider color", "default": "#D6E7F0"},
+    {"type": "color", "id": "text_color", "label": "Text and icon color", "default": "#19376A"},
+    {"type": "range", "id": "content_width", "label": "Content width", "min": 480, "max": 1200, "step": 20, "unit": "px", "default": 860},
+    {"type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 48},
+    {"type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 56}
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {"type": "text", "id": "question", "label": "Question", "default": "What would you like to know?"},
+        {"type": "richtext", "id": "answer", "label": "Answer"},
+        {"type": "checkbox", "id": "open_by_default", "label": "Open by default", "default": false},
+        {"type": "select", "id": "policy", "label": "Policy link", "options": [{"value": "none", "label": "None"}, {"value": "shipping", "label": "Shipping policy"}, {"value": "refund", "label": "Refund policy"}], "default": "none"},
+        {"type": "text", "id": "link_text", "label": "Policy link label"}
+      ]
+    }
+  ],
+  "presets": [{"name": "Presela product FAQs", "blocks": [{"type": "question"}]}]
+}
+{% endschema %}

@@ -232,7 +232,9 @@ export class Slideshow extends Component {
     if (!slides?.length || requestedIndex === undefined || isNaN(requestedIndex)) return;
 
     const requestedSlideElement = slides?.[requestedIndex];
-    if (currentSlide === requestedSlideElement) return;
+    // Holiday product gallery may set the selected thumbnail before its main slide is scrolled.
+    const forceHolidayScroll = this.closest('media-gallery[data-presela-holiday-gallery]') && options.animate === false;
+    if (currentSlide === requestedSlideElement && !forceHolidayScroll) return;
 
     if (!this.infinite) requestedIndex = clamp(requestedIndex, 0, slides.length - 1);
 

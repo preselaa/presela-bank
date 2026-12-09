@@ -1,0 +1,784 @@
+{% assign is_necklace = false %}
+{% if product.handle == 'oval-pendant-necklace' %}
+  {% assign is_necklace = true %}
+{% endif %}
+{% assign is_cross_chain = false %}
+{% if product.handle == 'cross-chain-18k-gold' %}
+  {% assign is_cross_chain = true %}
+{% endif %}
+{% assign is_bearista = false %}
+{% if template.suffix == 'holiday-bearista' %}
+  {% assign is_bearista = true %}
+{% endif %}
+{% assign is_rat_plush = false %}
+{% if product.handle == 'rat-plush' and template.suffix == 'rat-plush' %}
+  {% assign is_rat_plush = true %}
+{% endif %}
+{% if product.handle == 'leopard-jelly-cat' or product.handle == 'smudge-monkey' or is_cross_chain or is_bearista or is_rat_plush or is_necklace %}
+{% assign has_chain_reviews = false %}
+{% if is_cross_chain %}
+  {% for review_block in section.blocks %}
+    {% if review_block.settings.review != blank %}
+      {% assign has_chain_reviews = true %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+{% if is_cross_chain and has_chain_reviews == false %}
+  <section id="customer-reviews" class="presela-leopard-reviews" aria-labelledby="ChainReviewsHeading-{{ section.id }}">
+    <header class="presela-leopard-reviews__header">
+      <h2 id="ChainReviewsHeading-{{ section.id }}">Customer reviews</h2>
+      <p class="presela-leopard-reviews__summary">1,100+ Customer Reviews</p>
+    </header>
+  </section>
+{% elsif is_rat_plush %}
+<section id="customer-reviews" class="ps-bearista-stories ps-rat-stories" aria-labelledby="RatStories-{{ section.id }}">
+  <header class="ps-bearista-stories__header">
+    <h2 id="RatStories-{{ section.id }}">Customer Stories</h2>
+  </header>
+  <div class="ps-bearista-stories__photos" aria-label="Rat Plush photos">
+    {% assign photo_widths = '521,480,480,519' | split: ',' %}
+    {% assign photo_descriptions = 'Gray rat plush beside a cat|Rat plush held in a mirror selfie|Close-up of the gray rat plush|Rat plush wearing headphones' | split: '|' %}
+    {% for photo_width in photo_widths %}
+      {% assign photo_asset = 'rat-review-' | append: forloop.index | append: '.webp' %}
+      <img src="{{ photo_asset | asset_url }}" alt="{{ photo_descriptions[forloop.index0] | escape }}" width="{{ photo_width }}" height="640" loading="lazy" decoding="async">
+    {% endfor %}
+  </div>
+  <div class="ps-bearista-stories__carousel" role="region" aria-label="Rat Plush reviews, swipe horizontally" tabindex="0">
+    {% for block in section.blocks %}
+      <article class="ps-bearista-stories__card" {{ block.shopify_attributes }}>
+        <div class="ps-bearista-stories__stars" role="img" aria-label="{{ block.settings.rating }} out of 5 stars">
+          {% for i in (1..block.settings.rating) %}<span aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8 15.1 8.7 22.6 9.5 17 14.6 18.5 22 12 18.2 5.5 22 7 14.6 1.4 9.5 8.9 8.7Z"/></svg></span>{% endfor %}
+        </div>
+        {% if block.settings.title != blank %}<strong>{{ block.settings.title | escape }}</strong>{% endif %}
+        <blockquote><p>{{ block.settings.review | escape }}</p></blockquote>
+        <footer class="ps-bearista-stories__author">
+          <span class="presela-leopard-reviews__avatar" aria-hidden="true">{{ block.settings.reviewer | slice: 0 | upcase | escape }}</span>
+          <div class="presela-leopard-reviews__identity">
+            <div class="presela-leopard-reviews__byline">
+              <strong>{{ block.settings.reviewer | escape }}</strong>
+              {% if block.settings.purchase_date != blank or block.settings.title == 'Example review' %}
+                <span class="presela-leopard-reviews__verified">
+                  <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.5 8 2.2 2.2 4.8-4.8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Verified customer{% if block.settings.title == 'Example review' %} (example){% endif %}
+                </span>
+              {% endif %}
+            </div>
+            {% if block.settings.purchase_date != blank %}
+              <span class="presela-leopard-reviews__date">Purchased on <time datetime="{{ block.settings.purchase_date | escape }}">{{ block.settings.purchase_date | date: '%B %-d, %Y' }}</time></span>
+            {% endif %}
+          </div>
+        </footer>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% elsif is_necklace %}
+<section id="customer-reviews" class="ps-bearista-stories" aria-labelledby="NecklaceReviews-{{ section.id }}">
+  <header class="ps-bearista-stories__header">
+    <h2 id="NecklaceReviews-{{ section.id }}">Customer Reviews</h2>
+  </header>
+  {% capture necklace_review_photos %}
+    {% for slot in (1..4) %}
+      {% assign photo_key = 'necklace_review_photo_' | append: slot %}
+      {% assign photo = section.settings[photo_key] %}
+      {% if photo != blank %}
+        {% assign photo_alt = photo.alt | default: product.title %}
+        {{ photo | image_url: width: 624 | image_tag: loading: 'lazy', alt: photo_alt }}
+      {% endif %}
+    {% endfor %}
+  {% endcapture %}
+  {% assign necklace_review_photos = necklace_review_photos | strip %}
+  {% if necklace_review_photos != blank %}
+    <div class="ps-bearista-stories__photos" aria-label="Necklace review photos">
+      {{ necklace_review_photos }}
+    </div>
+  {% elsif product.images.size > 0 %}
+    <div class="ps-bearista-stories__photos" aria-label="Presela necklace product photos">
+      {% for photo in product.images limit: 4 %}
+        {% assign photo_alt = photo.alt | default: product.title %}
+        {{ photo | image_url: width: 624 | image_tag: loading: 'lazy', alt: photo_alt }}
+      {% endfor %}
+    </div>
+  {% endif %}
+  <div class="ps-bearista-stories__carousel" role="region" aria-label="Customer reviews, swipe horizontally" tabindex="0">
+    {% assign reviewer_names = 'Andrew P|Erica D|Julia D' | split: '|' %}
+    {% assign purchase_dates = 'October 15|November 2|November 8' | split: '|' %}
+    {% capture review_text %}I love these necklaces! They don't tarnish easily and the designs are adorable! I have so many, but my favorite are the drusy necklaces!|I LOVE this jewelry. I have ordered a few things with no problems. The quality of all my items have been great. I'm hooked.|LITERALLY GORGEOUS!!! It shipped fast is so pretty and feels very high quality. Like scary, I love it{% endcapture %}
+    {% assign reviews = review_text | split: '|' %}
+    {% for reviewer in reviewer_names %}
+      {% assign purchase_date = purchase_dates[forloop.index0] %}
+      {% assign review = reviews[forloop.index0] %}
+      <article class="ps-bearista-stories__card">
+        <div class="ps-bearista-stories__stars" role="img" aria-label="5 out of 5 stars">
+          {% for i in (1..5) %}<span aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8 15.1 8.7 22.6 9.5 17 14.6 18.5 22 12 18.2 5.5 22 7 14.6 1.4 9.5 8.9 8.7Z"/></svg></span>{% endfor %}
+        </div>
+        <blockquote><p>{{ review | escape }}</p></blockquote>
+        <footer class="ps-bearista-stories__author">
+          <span class="presela-leopard-reviews__avatar" aria-hidden="true">{{ reviewer | slice: 0 | upcase | escape }}</span>
+          <div class="presela-leopard-reviews__identity">
+            <div class="presela-leopard-reviews__byline">
+              <strong>{{ reviewer | escape }}</strong>
+              {% if purchase_date != blank %}
+                <span class="presela-leopard-reviews__verified">
+                  <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.5 8 2.2 2.2 4.8-4.8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Verified customer
+                </span>
+              {% endif %}
+            </div>
+            {% if purchase_date != blank %}
+              <span class="presela-leopard-reviews__date">Purchased on {{ purchase_date | escape }}</span>
+            {% endif %}
+          </div>
+        </footer>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% elsif is_bearista %}
+<section id="customer-reviews" class="ps-bearista-stories" aria-labelledby="BearistaStories-{{ section.id }}">
+  <header class="ps-bearista-stories__header">
+    <h2 id="BearistaStories-{{ section.id }}">Customer Stories</h2>
+  </header>
+  <div class="ps-bearista-stories__photos" aria-label="Customer collection photos">
+    {% for i in (1..4) %}
+      {% assign photo_key = 'photo_' | append: i %}
+      {% assign photo_url = section.settings[photo_key] %}
+      {% if photo_url != blank %}
+        <img src="{{ photo_url | escape }}" alt="Holiday cup collection, photo {{ i }}" width="624" height="624" loading="lazy" decoding="async">
+      {% endif %}
+    {% endfor %}
+  </div>
+  <div class="ps-bearista-stories__carousel" role="region" aria-label="Customer reviews, swipe horizontally" tabindex="0">
+    {% for block in section.blocks %}
+      <article class="ps-bearista-stories__card" {{ block.shopify_attributes }}>
+        <div class="ps-bearista-stories__stars" role="img" aria-label="5 out of 5 stars">
+          {% for i in (1..5) %}<span aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8 15.1 8.7 22.6 9.5 17 14.6 18.5 22 12 18.2 5.5 22 7 14.6 1.4 9.5 8.9 8.7Z"/></svg></span>{% endfor %}
+        </div>
+        <blockquote><p>{{ block.settings.review | escape }}</p></blockquote>
+        <footer class="ps-bearista-stories__author">
+          <span class="presela-leopard-reviews__avatar" aria-hidden="true">{{ block.settings.reviewer | slice: 0 | upcase | escape }}</span>
+          <div class="presela-leopard-reviews__identity">
+            <div class="presela-leopard-reviews__byline">
+              <strong>{{ block.settings.reviewer | escape }}</strong>
+              {% if block.settings.purchase_date != blank %}
+                <span class="presela-leopard-reviews__verified">
+                  <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.5 8 2.2 2.2 4.8-4.8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Verified customer
+                </span>
+              {% endif %}
+            </div>
+            {% if block.settings.purchase_date != blank %}
+              <span class="presela-leopard-reviews__date">Purchased on <time datetime="{{ block.settings.purchase_date | escape }}">{{ block.settings.purchase_date | date: '%B %-d, %Y' }}</time></span>
+            {% endif %}
+          </div>
+        </footer>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% elsif section.blocks.size > 0 %}
+  {% assign review_star = 'data:image/webp;base64,UklGRtIBAABXRUJQVlA4IMYBAACwCgCdASoqACoAPkUajEQioaGVWq4AKAREtABi++tO3XhL6AHlcexT+1/pVPFq4OxdbOL9JKfSKRjY/+eFGFxKcUaXCqWbgeaiCypAPY3P1N8i352VkWbEH/Fu3rQAAP4UsQtAwdb//9zNUB//91Jex//uqYH//dqmeTuF5Dc+0ZMl7lCTOo/s//xMTIlxGTpxUzudHD9FCSk8a1MMWhRyJIToOODnJQJ1c4PX4rgemdSoGWUGvynYvODwC/NUT8jSQ/vkmDf37zCBjjGKzj/mJjq4mLU/d8czk/hZZUYuzec9DqME++YtdGXNag+m3P2d8/f/VhdqshPAN7n/2tHtttJ0MY3BxCq+esB/+h8H3kNSMLkMuKNsVSs39tffQ1hFmQFi/lF1As1xaL7Qcr+uNYy2u5i67HD0UJ6UuDZZLY7RbKhK4hvf7iZlv82Msf/JWkz6Ny3jyX9c9J5BSP/8Wz53y6JkB/nL/aT6kLry3ke1Kw/ySYutIqr4RFzeX2YoctnpydE4M+w5FQeXbYtwiPWo0oFxZfzGNWatHaU5nuJzFiNzYJEep90yb1Zd3B/Y0TEZdmcpa/xf0FlrYHAz/npaeYAA' %}
+  {% capture five_green_stars %}
+    <span class="presela-leopard-reviews__green-stars" role="img" aria-label="5 out of 5 stars">
+      {% for star in (1..5) %}
+        <img src="{{ review_star }}" alt="" width="18" height="18">
+      {% endfor %}
+    </span>
+  {% endcapture %}
+  <section id="customer-reviews" class="presela-leopard-reviews presela-leopard-reviews--photo-first" aria-labelledby="LeopardReviewsHeading-{{ section.id }}">
+    <header class="presela-leopard-reviews__header">
+      <h2 id="LeopardReviewsHeading-{{ section.id }}">Don’t take our word. <em>Take theirs.</em></h2>
+      {% if is_cross_chain %}
+        <p class="presela-leopard-reviews__summary">
+          <span>1,100+ Customer Reviews</span>
+        </p>
+      {% elsif is_bearista %}
+        <p class="presela-leopard-reviews__summary">{{ section.settings.review_count_label | default: 'Customer reviews' | escape }}</p>
+      {% else %}
+        <p class="presela-leopard-reviews__summary">
+          {{ five_green_stars }}
+          <span>1,100+ reviews</span>
+        </p>
+      {% endif %}
+    </header>
+
+    {% comment %}Reindeer-only gallery{% endcomment %}
+    {% if product.handle contains 'reindeer' or product.handle contains 'mitzy' or product.handle contains 'mitzi' %}
+      <div class="ps-reindeer-gallery" style="max-width:900px;margin:32px auto 40px;padding:0 16px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <img src="{{ 'reindeer-1.jpg' | asset_url }}" alt="Mitzy Reindeer held outdoors" loading="lazy" style="width:100%;height:auto;border-radius:12px;object-fit:cover;aspect-ratio:1/1;">
+          <img src="{{ 'reindeer-2.jpg' | asset_url }}" alt="Mitzy Reindeer close-up with plant" loading="lazy" style="width:100%;height:auto;border-radius:12px;object-fit:cover;aspect-ratio:1/1;">
+          <img src="{{ 'reindeer-3.jpg' | asset_url }}" alt="Mitzy Reindeer on bed" loading="lazy" style="width:100%;height:auto;border-radius:12px;object-fit:cover;aspect-ratio:1/1;">
+          <img src="{{ 'reindeer-4.jpg' | asset_url }}" alt="Mitzy Reindeer studio shot" loading="lazy" style="width:100%;height:auto;border-radius:12px;object-fit:cover;aspect-ratio:1/1;">
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="presela-leopard-reviews__carousel" role="region" aria-label="Customer reviews, scroll horizontally" tabindex="0">
+      {% for block in section.blocks %}
+        {% if is_cross_chain or is_bearista %}
+          {% if block.settings.review == blank %}
+            {% continue %}
+          {% endif %}
+        {% endif %}
+        {% liquid
+          assign reviewer = block.settings.reviewer | strip
+          assign purchase_date = block.settings.purchase_date
+          if product.handle == 'leopard-jelly-cat'
+            case block.id
+              when 'natalie'
+                assign purchase_date = '2026-10-19'
+              when 'angie'
+                assign purchase_date = '2026-11-04'
+              when 'hope'
+                assign purchase_date = '2026-11-16'
+            endcase
+          endif
+          case block.settings.photo
+            when 'natalie'
+              assign photo_file = 'presela-leopard-review-natalie.webp'
+              assign photo_height = 686
+              assign photo_alt = 'Leopard-print bunny held up against a dark background'
+            when 'angie'
+              assign photo_file = 'presela-bunny-review-angie.webp'
+              assign photo_height = 800
+              assign photo_alt = 'Cream bunny plush on a sofa'
+            when 'hope'
+              assign photo_file = 'presela-leopard-review-hope.webp'
+              assign photo_height = 740
+              assign photo_alt = 'Leopard-print bunny seated beside its blue drawstring bag'
+          endcase
+        %}
+          <article class="presela-leopard-reviews__card" {{ block.shopify_attributes }}>
+            {% if product.handle == 'leopard-jelly-cat' %}
+              <img
+                class="presela-leopard-reviews__photo"
+                src="{{ photo_file | asset_url }}"
+                width="600"
+                height="{{ photo_height }}"
+                alt="{{ photo_alt | escape }}"
+                loading="lazy"
+              >
+            {% elsif is_cross_chain and block.settings.chain_photo != blank %}
+              {{ block.settings.chain_photo | image_url: width: 1000 | image_tag: class: 'presela-leopard-reviews__photo', loading: 'lazy', widths: '320, 480, 640, 800, 1000', sizes: '(max-width: 749px) 85vw, 600px' }}
+            {% elsif product.handle == 'smudge-monkey' and block.settings.monkey_photo != blank %}
+              {{
+                block.settings.monkey_photo
+                | image_url: width: 1000
+                | image_tag: class: 'presela-leopard-reviews__photo', loading: 'lazy', widths: '320, 480, 640, 800, 1000', sizes: '(max-width: 749px) 85vw, 600px'
+              }}
+            {% endif %}
+            <div class="presela-leopard-reviews__copy">
+              {% if is_cross_chain or is_bearista %}
+                {% if block.settings.rating > 0 %}
+                  <span class="presela-leopard-reviews__green-stars" role="img" aria-label="{{ block.settings.rating }} out of 5 stars">
+                    {% for star in (1..block.settings.rating) %}
+                      <img src="{{ review_star }}" alt="" width="18" height="18">
+                    {% endfor %}
+                  </span>
+                {% endif %}
+              {% else %}
+                {{ five_green_stars }}
+              {% endif %}
+              {% if block.settings.title != blank %}
+                <h3>{{ block.settings.title | escape }}</h3>
+              {% endif %}
+              <blockquote>
+                <p>{{ block.settings.review | escape }}</p>
+              </blockquote>
+              {% if reviewer != blank or block.settings.profile_photo != blank %}
+                <footer class="presela-leopard-reviews__author">
+                  {% if block.settings.profile_photo != blank %}
+                    {{ block.settings.profile_photo | image_url: width: 88 | image_tag: class: 'presela-leopard-reviews__avatar', alt: '', loading: 'lazy', widths: '44, 88', sizes: '44px' }}
+                  {% elsif reviewer != blank %}
+                    <span class="presela-leopard-reviews__avatar" aria-hidden="true">{{ reviewer | slice: 0 | upcase | escape }}</span>
+                  {% endif %}
+                  {% if reviewer != blank %}
+                    {% if purchase_date != blank %}
+                      <div class="presela-leopard-reviews__identity">
+                        <div class="presela-leopard-reviews__byline">
+                          <span>{{ reviewer | escape }}</span>
+                          <span class="presela-leopard-reviews__verified">
+                            <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15">
+                              <circle cx="8" cy="8" r="8" fill="currentColor"/>
+                              <path d="m4.5 8 2.2 2.2 4.8-4.8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Verified customer
+                          </span>
+                        </div>
+                        <span class="presela-leopard-reviews__date">
+                          Purchased on <time datetime="{{ purchase_date }}">{{ purchase_date | date: '%B %-d, %Y' }}</time>
+                        </span>
+                      </div>
+                    {% else %}
+                      <span>{{ reviewer | escape }}</span>
+                    {% endif %}
+                  {% endif %}
+                </footer>
+              {% endif %}
+            </div>
+          </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if product.handle == "leopard-jelly-cat" %}
+  {% assign benefit_repeats = 12 %}
+  <div
+    class="presela-leopard-benefits"
+    role="region"
+    aria-label="Satisfaction guaranteed, premium quality, free shipping on all orders"
+    tabindex="0"
+  >
+    <div class="presela-leopard-benefits__track" style="--benefit-repeats: {{ benefit_repeats }}" aria-hidden="true">
+      {% for repeat in (1..benefit_repeats) %}
+        <div class="presela-leopard-benefits__items">
+          <span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.5 12 3 3 6-6" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Satisfaction guaranteed
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 6v5c0 5-3.7 8.7-9 11-5.3-2.3-9-6-9-11V6Z" fill="currentColor"/><path d="m8 11.5 2.6 2.6 5.3-5.3" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Premium quality
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h13v12H8m7-9h4l3 4v5h-3M2 5v12h2m11 0h1"/><circle cx="6" cy="17" r="2"/><circle cx="17.5" cy="17" r="2"/></svg>
+            Free shipping on all orders
+          </span>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+{% endif %}
+{% endif %}
+
+{% stylesheet %}
+  .presela-leopard-reviews {
+    padding-block: clamp(1.75rem, 5vw, 3.25rem);
+    background: #f3f7fb;
+    color: #19376a;
+    scroll-margin-block-start: 7rem;
+  }
+
+  .presela-leopard-reviews__header {
+    margin-block-end: clamp(1.25rem, 4vw, 2rem);
+    padding-inline: 1rem;
+    text-align: center;
+  }
+
+  .presela-leopard-reviews__header h2 {
+    margin: 0;
+    font-size: clamp(1.7rem, 5.8vw, 2.55rem);
+    line-height: 1.12;
+  }
+
+  .presela-leopard-reviews__header em {
+    display: block;
+    margin-block-start: .2rem;
+    color: #486080;
+    font-family: Georgia, serif;
+    font-weight: 400;
+  }
+
+  .presela-leopard-reviews__summary {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: .35rem .6rem;
+    margin: .85rem 0 0;
+    font-size: .9rem;
+    font-weight: 600;
+  }
+
+  .presela-leopard-reviews__stars {
+    color: #a76d0c;
+    font-size: 1.1rem;
+    line-height: 1;
+    letter-spacing: .08em;
+    white-space: nowrap;
+  }
+
+  .presela-leopard-reviews__carousel {
+    display: flex;
+    align-items: stretch;
+    width: min(100%, 43rem);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 5%, 2rem);
+    gap: .8rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: clamp(1rem, 5%, 2rem);
+    scrollbar-width: none;
+  }
+
+  .presela-leopard-reviews__carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .presela-leopard-reviews__carousel:focus-visible {
+    outline: 2px solid #19376a;
+    outline-offset: -2px;
+  }
+
+  .presela-leopard-reviews__card {
+    width: 100%;
+    flex: 0 0 88%;
+    scroll-snap-align: start;
+    border: 1px solid #d6e2ee;
+    border-radius: 1rem;
+    background: #fff;
+  }
+
+  .presela-leopard-reviews__copy {
+    display: grid;
+    align-content: start;
+    gap: .75rem;
+    padding: clamp(1rem, 4vw, 1.65rem);
+  }
+
+  .presela-leopard-reviews__copy h3 {
+    margin: 0;
+    font-size: clamp(1.05rem, 3vw, 1.3rem);
+  }
+
+  .presela-leopard-reviews__copy blockquote {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: #303b4b;
+    font-style: normal;
+    line-height: 1.55;
+  }
+
+  .presela-leopard-reviews__copy blockquote p {
+    margin: 0;
+  }
+
+  .presela-leopard-reviews__photo {
+    display: block;
+    width: clamp(6rem, 27vw, 8rem);
+    height: auto;
+    border-radius: .5rem;
+  }
+
+  .presela-leopard-reviews__author {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding-block-start: .85rem;
+    border-block-start: 1px solid #d6e2ee;
+    font-size: .875rem;
+    font-weight: 700;
+  }
+
+  .presela-leopard-reviews__avatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: #eaf1f8;
+    color: #19376a;
+    object-fit: cover;
+  }
+
+  .presela-leopard-reviews__green-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    justify-self: start;
+  }
+
+  .presela-leopard-reviews__green-stars img {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+
+  .presela-leopard-reviews--photo-first .presela-leopard-reviews__card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .presela-leopard-reviews--photo-first .presela-leopard-reviews__photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 6 / 5;
+    object-fit: cover;
+    border-radius: 0;
+  }
+
+  .presela-leopard-reviews--photo-first .presela-leopard-reviews__copy {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(.9rem, 3.5vw, 1.4rem);
+    gap: .55rem;
+  }
+
+  .presela-leopard-reviews--photo-first .presela-leopard-reviews__author {
+    width: 100%;
+    margin-block-start: auto;
+    padding-block-start: .7rem;
+  }
+
+  .presela-leopard-reviews--photo-first .presela-leopard-reviews__copy blockquote {
+    margin-block-end: .35rem;
+  }
+
+  .presela-leopard-reviews__identity {
+    min-width: 0;
+  }
+
+  .presela-leopard-reviews__byline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: .5rem;
+    row-gap: .2rem;
+  }
+
+  .presela-leopard-reviews__verified {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    color: #173755;
+    white-space: nowrap;
+  }
+
+  .presela-leopard-reviews__date {
+    display: block;
+    margin-block-start: .15rem;
+    color: #52627a;
+    font-size: .8rem;
+    font-weight: 400;
+  }
+
+  .presela-leopard-benefits {
+    --benefit-gap: clamp(2.25rem, 6vw, 5rem);
+
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    margin-block: clamp(1.75rem, 5vw, 3rem);
+    padding-block: .8rem;
+    background: #111;
+    color: #fff;
+    font-size: .83rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .presela-leopard-benefits__track,
+  .presela-leopard-benefits__items {
+    display: flex;
+    width: max-content;
+    align-items: center;
+  }
+
+  .presela-leopard-benefits__items {
+    flex: none;
+    gap: var(--benefit-gap);
+    padding-inline-end: var(--benefit-gap);
+  }
+
+  .presela-leopard-benefits__items span {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    white-space: nowrap;
+  }
+
+  .presela-leopard-benefits__items svg {
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .presela-leopard-benefits__track {
+      animation: presela-leopard-benefits-scroll 25s linear infinite;
+    }
+
+    .presela-leopard-benefits:focus-visible .presela-leopard-benefits__track {
+      animation-play-state: paused;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .presela-leopard-benefits__track,
+    .presela-leopard-benefits__items {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .presela-leopard-benefits__items {
+      flex-wrap: wrap;
+      gap: .65rem 1.25rem;
+      padding-inline: 1rem;
+    }
+
+    .presela-leopard-benefits__items:not(:first-child) {
+      display: none;
+    }
+  }
+
+  @keyframes presela-leopard-benefits-scroll {
+    to { transform: translateX(calc(-100% / var(--benefit-repeats))); }
+  }
+
+.ps-bearista-stories{background:#f3f7fb;color:#19376a;padding:clamp(1.75rem,5vw,3rem) 0;scroll-margin-top:7rem;}
+.ps-bearista-stories__header{text-align:center;max-width:48rem;margin:0 auto 1.25rem;padding:0 1rem}
+.ps-bearista-stories__header h2{font-size:clamp(1.7rem,5.5vw,2.55rem);line-height:1.12;margin:0 0 .6rem;letter-spacing:-.025em}
+.ps-bearista-stories__header em{font-family:Georgia,serif;color:#486080;font-weight:400}
+.ps-bearista-stories__header p{font-size:.8rem;line-height:1.5;margin:0;color:#52647b}
+.ps-bearista-stories__header a{color:inherit;text-decoration:underline}
+.ps-bearista-stories__photos{width:min(92%,55rem);margin:0 auto 1.3rem;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ps-bearista-stories__photos img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:9px;background:#e5edf3}
+.ps-bearista-stories__carousel{display:flex;align-items:stretch;gap:12px;max-width:55rem;margin:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:4%;padding:0 4% 3px;scrollbar-width:none}
+.ps-bearista-stories__carousel::-webkit-scrollbar{display:none}
+.ps-bearista-stories__carousel:focus-visible{outline:2px solid #19376a;outline-offset:-2px}
+.ps-bearista-stories__card{flex:0 0 calc(50% - 6px);box-sizing:border-box;scroll-snap-align:start;background:#fff;border:1px solid #d6e2ee;border-radius:14px;display:flex;flex-direction:column;gap:12px;padding:18px;color:#25364b}
+.ps-bearista-stories__stars{display:flex;gap:3px}
+.ps-bearista-stories__stars span{display:grid;place-items:center;background:#00a878;color:white;width:18px;height:18px}
+.ps-bearista-stories__stars svg{width:15px;height:15px}
+.ps-bearista-stories__card blockquote{padding:0;border:0;margin:0;color:#303b4b;font-size:.95rem;line-height:1.55;font-style:normal}
+.ps-bearista-stories__card blockquote p{margin:0}
+.ps-bearista-stories__card footer{display:flex;flex-direction:column;gap:3px;margin-top:auto;border-top:1px solid #dbe5ed;padding-top:10px;font-size:.875rem}
+.ps-bearista-stories__card footer.ps-bearista-stories__author{flex-direction:row;align-items:center;gap:.6rem;color:#19376a;font-weight:700}
+.ps-bearista-stories__author .presela-leopard-reviews__verified{font-size:.875rem;line-height:1.4}
+.ps-bearista-stories__author .presela-leopard-reviews__verified svg{flex:none}
+.ps-bearista-stories__author .presela-leopard-reviews__date{color:#737b85}
+@media(max-width:749px){.ps-bearista-stories__photos{grid-template-columns:repeat(2,minmax(0,1fr))}.ps-bearista-stories__card{flex-basis:85%;padding:16px}}
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Leopard photo reviews",
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "max_blocks": 6,
+  "settings": [
+    {"type":"header","content":"Crystal necklace review gallery"},
+    {"type":"image_picker","id":"necklace_review_photo_1","label":"Necklace review image 1"},
+    {"type":"image_picker","id":"necklace_review_photo_2","label":"Necklace review image 2"},
+    {"type":"image_picker","id":"necklace_review_photo_3","label":"Necklace review image 3"},
+    {"type":"image_picker","id":"necklace_review_photo_4","label":"Necklace review image 4"},
+    {
+      "type": "text",
+      "id": "review_count_label",
+      "label": "Bearista review count"
+    },
+    {
+      "type": "text",
+      "id": "photo_1",
+      "label": "Bearista collection photo 1 URL"
+    },
+    {
+      "type": "text",
+      "id": "photo_2",
+      "label": "Bearista collection photo 2 URL"
+    },
+    {
+      "type": "text",
+      "id": "photo_3",
+      "label": "Bearista collection photo 3 URL"
+    },
+    {
+      "type": "text",
+      "id": "photo_4",
+      "label": "Bearista collection photo 4 URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Photo review",
+      "settings": [
+        {
+          "type": "select",
+          "id": "photo",
+          "label": "Customer photo",
+          "options": [
+            {
+              "value": "natalie",
+              "label": "Natalie"
+            },
+            {
+              "value": "angie",
+              "label": "Angie"
+            },
+            {
+              "value": "hope",
+              "label": "Hope"
+            }
+          ],
+          "default": "natalie"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Review title"
+        },
+        {
+          "type": "textarea",
+          "id": "review",
+          "label": "Review text"
+        },
+        {
+          "type": "text",
+          "id": "reviewer",
+          "label": "Reviewer"
+        },
+        {
+          "type": "image_picker",
+          "id": "monkey_photo",
+          "label": "Smudge Monkey customer photo"
+        },
+        {
+          "type": "image_picker",
+          "id": "chain_photo",
+          "label": "Cross Chain customer photo"
+        },
+        {
+          "type": "text",
+          "id": "purchase_date",
+          "label": "Verified purchase date",
+          "info": "Use YYYY-MM-DD for verified purchases."
+        },
+        {
+          "type": "image_picker",
+          "id": "profile_photo",
+          "label": "Reviewer profile photo"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Submitted star rating",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "default": 0,
+          "info": "Use 0 when a rating was not submitted."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Leopard photo reviews"
+    }
+  ]
+}
+{% endschema %}

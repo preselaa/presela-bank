@@ -1,0 +1,221 @@
+{% liquid
+  assign vip_url = section.settings.collection.url | default: '/collections/vip-shop'
+  assign portal_url = section.settings.portal_url | default: settings.presela_reign_portal_url | default: '/pages/cancel-membership'
+  assign membership = section.settings.membership_product | default: all_products['presela-vip-membership']
+  assign member_variant = membership.selected_or_first_available_variant
+  assign active_member = false
+  if customer and customer.tags contains 'presela_vip_active'
+    assign active_member = true
+  endif
+  assign member_plan = nil
+  for allocation in member_variant.selling_plan_allocations
+    if allocation.selling_plan.name == 'Every 28 days' and allocation.price == 2999
+      assign member_plan = allocation.selling_plan
+      break
+    endif
+  endfor
+  assign test_access = false
+  assign test_product = all_products['presela-vip-cart-test']
+  assign test_variant = test_product.selected_or_first_available_variant
+  if customer and customer.email == shop.email and test_variant.available and test_variant.price == 0
+    assign test_access = true
+  endif
+  assign ready = false
+  if section.settings.enrollment_enabled and section.settings.discount_enabled and section.settings.shipping_enabled and membership.requires_selling_plan and member_variant.available and member_plan != blank
+    assign ready = true
+  endif
+%}
+<div class="ps-vip-club" data-vip-root>
+  <div class="ps-vip-hero">
+    <div class="ps-vip-mark" aria-hidden="true"><img src="{{ 'presela-icon.svg' | asset_url }}" width="44" height="44" alt=""></div>
+    <p class="ps-vip-kicker">THE PRESELA VIP CLUB</p>
+    <h1>Why become a member?</h1>
+    <p class="ps-vip-intro">{% if section.settings.discount_enabled and section.settings.shipping_enabled %}Get 50% off every merchandise product and free shipping on every VIP order. Enjoy exclusive member prices and better value.{% else %}Discover the upcoming VIP collection, member offers and a more rewarding way to shop Presela.{% endif %}</p>
+    <div class="ps-vip-actions">
+      {% if active_member %}
+        <a class="ps-vip-button" href="{{ vip_url | escape }}">Shop the VIP collection <span aria-hidden="true">→</span></a>
+      {% elsif ready %}
+        {% form 'product', membership, class: 'ps-vip-form' %}
+          <input type="hidden" name="id" value="{{ member_variant.id }}">
+          <input type="hidden" name="quantity" value="1">
+          <input type="hidden" name="selling_plan" value="{{ member_plan.id }}">
+          <label class="ps-vip-consent"><input type="checkbox" name="properties[Membership consent]" value="I agree to $29.99 every 28 days until canceled" required><span>I agree to $29.99 every 28 days until I cancel. <a href="{{ portal_url | escape }}">Manage or cancel membership</a>.</span></label>
+          <button type="submit" class="ps-vip-button">Join &amp; Save <span aria-hidden="true">→</span></button>
+          <p class="ps-vip-error" role="status" aria-live="polite"></p>
+        {% endform %}
+      {% elsif test_access %}
+        {% form 'product', test_product, class: 'ps-vip-form' %}
+          <input type="hidden" name="id" value="{{ test_variant.id }}">
+          <input type="hidden" name="quantity" value="1">
+          <button type="submit" class="ps-vip-button">Join &amp; Save <span aria-hidden="true">→</span></button>
+          <p class="ps-vip-renewal">Merchant cart test · $0 · No recurring charges or membership access.</p>
+          <p class="ps-vip-error" role="status" aria-live="polite" aria-atomic="true"></p>
+        {% endform %}
+      {% else %}
+        <a class="ps-vip-button" href="{{ routes.account_login_url }}">Join &amp; Save <span aria-hidden="true">→</span></a>
+        <p class="ps-vip-renewal">New membership enrollment opens when billing is connected.</p>
+      {% endif %}
+      {% unless active_member %}<a class="ps-vip-button ps-vip-secondary" href="{{ vip_url | escape }}">Existing Member? Click Here <span aria-hidden="true">→</span></a>{% endunless %}
+    </div>
+    <p class="ps-vip-note">{% if active_member %}Your membership is active.{% else %}Already a member? Sign in with your membership email.{% endif %}</p>
+  </div>
+  <section class="ps-vip-join-price" aria-label="Membership pricing">
+    <p class="ps-vip-kicker">JOIN TODAY</p>
+        <div class="ps-vip-price"><strong>$29.99</strong><span>every 28 days</span></div>
+    <p class="ps-vip-renewal">{% if ready %}Renews until canceled. Optional membership.{% else %}Planned membership price. Enrollment has not opened.{% endif %}</p>
+
+  </section>
+  <section class="ps-vip-section">
+    <h2>Membership benefits</h2>
+    <div class="ps-vip-benefits">
+      <article><span class="ps-vip-benefit-icon" aria-hidden="true">%</span><div><h3>{% if section.settings.discount_enabled %}50% off every merchandise product{% else %}Planned 50% member savings{% endif %}</h3><p>{% if section.settings.discount_enabled %}Enjoy 50% off eligible merchandise with your active membership.{% else %}50% merchandise savings are planned, pending checkout setup.{% endif %}</p></div></article>
+      <article><span class="ps-vip-benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h12v12H3zM15 9h3l3 4v4h-6M7 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4M18 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></svg></span><div><h3>{% if section.settings.shipping_enabled %}Free shipping on every VIP order{% else %}Planned VIP shipping benefit{% endif %}</h3><p>{% if section.settings.shipping_enabled %}Enjoy free shipping on eligible VIP orders.{% else %}Free shipping is planned for active members and will be available once configured.{% endif %}</p></div></article>
+      <article><span class="ps-vip-benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></span><div><h3>Member-only access</h3><p>Sign in securely with the email linked to your active membership.</p></div></article>
+      <article><span class="ps-vip-benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span><div><h3>Manage your membership</h3><p>Review or cancel your membership online.</p></div></article>
+    </div>
+  </section>
+  <section class="ps-vip-section ps-vip-faq">
+    <h2>Frequently asked questions</h2>
+    <details><summary>How do I join?</summary><p>{% if ready %}Add the membership to your cart after reviewing the recurring billing terms and complete checkout.{% else %}New enrollment is not available yet.{% endif %}</p></details>
+    <details><summary>Is the membership fee a recurring charge?</summary><p>Yes. Membership is $29.99 every 28 days when enrollment is available, and renews until canceled. Enrollment is optional.</p></details>
+    <details><summary>How do I access my VIP benefits?</summary><p>Sign in with your active membership email and visit the <a href="{{ vip_url | escape }}">VIP collection</a>.</p></details>
+    <details><summary>How do I cancel my membership?</summary><p>Visit the <a href="{{ portal_url | escape }}">membership cancellation page</a> to manage or cancel your membership, or contact customer support.</p></details>
+  </section>
+  <section class="ps-vip-support">
+    <p class="ps-vip-kicker">MEMBERSHIP SUPPORT</p>
+    <h2>Want to manage or cancel your membership?</h2>
+    <p>Use the membership page to manage your account or request cancellation. Need help? <a href="/pages/contact">Contact us</a>.</p>
+    {% form 'contact', id: 'PreselaVipCancelForm', class: 'ps-vip-cancel-form' %}
+      {% if form.posted_successfully? %}
+        <p role="status">Your cancellation request was sent. We will confirm cancellation by email.</p>
+      {% else %}
+        {{ form.errors | default_errors }}
+        <input type="hidden" name="contact[subject]" value="Presela VIP cancellation request">
+        <label for="ps-vip-cancel-name">Name</label>
+        <input id="ps-vip-cancel-name" name="contact[name]" type="text" autocomplete="name" value="{{ customer.name | escape }}">
+        <label for="ps-vip-cancel-email">Membership email (required)</label>
+        <input id="ps-vip-cancel-email" name="contact[email]" type="email" required autocomplete="email" value="{{ customer.email | escape }}">
+        <label for="ps-vip-cancel-order">Order number (optional)</label>
+        <input id="ps-vip-cancel-order" name="contact[order number]" type="text">
+        <label for="ps-vip-cancel-message">Message</label>
+        <textarea id="ps-vip-cancel-message" name="contact[body]" rows="3" required>Please cancel my Presela VIP membership.</textarea>
+        <button type="submit" class="ps-vip-button ps-vip-support-button">Send cancellation request <span aria-hidden="true">→</span></button>
+      {% endif %}
+    {% endform %}
+    <p class="ps-vip-cancel-alt"><a href="{{ portal_url | escape }}">Manage or cancel membership online</a> or email <a href="mailto:support@presela.com">support@presela.com</a>. Please do not include card details.</p>
+  </section>
+</div>
+{% stylesheet %}
+.ps-vip-club{max-width:850px;margin:0 auto;padding:20px clamp(14px,4vw,32px) 48px;color:#142b50}
+.ps-vip-club *{box-sizing:border-box}
+.ps-vip-hero{background:radial-gradient(ellipse at 90% 0%,#2b4b83 0%,transparent 54%),linear-gradient(130deg,#101f3a,#19376a);border-radius:18px;padding:clamp(28px,5vw,54px) clamp(18px,5vw,56px);text-align:center;color:white;box-shadow:0 8px 28px #19376a13}
+.ps-vip-mark{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 19px;background:#ffffff0c;border:1px solid #ffffff22;border-radius:15px}
+.ps-vip-mark img{display:block;width:44px;height:44px;object-fit:contain}
+.ps-vip-kicker{font-size:11px;font-weight:750;letter-spacing:.18em;margin:0 0 12px;color:#19376a}
+.ps-vip-hero .ps-vip-kicker{color:#bcdce4}
+.ps-vip-hero h1{font-size:clamp(33px,6vw,54px);letter-spacing:-.055em;line-height:1.05;color:#fff;margin:0 auto 16px;max-width:560px}
+.ps-vip-intro{font-size:clamp(14px,2.5vw,17px);line-height:1.55;color:#e1eaf7;max-width:520px;margin:0 auto 22px}
+.ps-vip-price{display:flex;gap:8px;align-items:baseline;justify-content:center;flex-wrap:wrap;color:white}
+.ps-vip-price strong{font-size:clamp(39px,7vw,58px);letter-spacing:-.055em;line-height:1;font-weight:800}
+.ps-vip-price span{font-size:14px}
+.ps-vip-renewal,.ps-vip-note{font-size:12px;line-height:1.5;color:#c5d7ec;margin:8px 0 0}
+.ps-vip-actions{max-width:460px;margin:24px auto 16px;display:grid;gap:10px}
+.ps-vip-form{display:grid;gap:10px;margin:0}
+.ps-vip-button{display:flex;justify-content:center;align-items:center;position:relative;gap:12px;min-height:52px;width:100%;padding:12px 36px;border:1px solid #b9dfff;background:#b9dfff;color:#142b50;border-radius:8px;font-size:15px;font-weight:750;text-decoration:none;cursor:pointer;transition:background .18s ease,box-shadow .18s ease;text-align:center}
+.ps-vip-button span{position:absolute;right:15px;font-size:19px}
+.ps-vip-button:hover:not(:disabled){background:#d9efff;box-shadow:0 2px 12px #0002}
+.ps-vip-button:disabled{opacity:.7;cursor:not-allowed}
+.ps-vip-secondary{background:#fff;border-color:#fff}
+.ps-vip-consent{display:flex;text-align:left;gap:10px;align-items:flex-start;color:#fff;font-size:12px;line-height:1.5}
+.ps-vip-consent input{width:18px;height:18px;flex:none;accent-color:#b9dfff;margin-top:2px}
+.ps-vip-consent a{color:inherit;text-decoration:underline}
+.ps-vip-error{margin:0;font-size:13px;color:#fff}
+.ps-vip-section{padding:28px 0 0}
+.ps-vip-section h2,.ps-vip-support h2{font-size:clamp(21px,4vw,29px);line-height:1.18;letter-spacing:-.035em;color:#142b50;margin:0 0 14px}
+.ps-vip-benefits{display:grid;gap:10px}
+.ps-vip-benefits article{display:flex;gap:14px;align-items:center;padding:16px;border:1px solid #dce8f4;background:linear-gradient(120deg,#f1f6fc,#eaf3fa);border-radius:12px}
+.ps-vip-benefit-icon{display:grid;place-items:center;flex:0 0 45px;height:45px;background:#e0edf9;border-radius:9px;color:#19376a;font-size:23px;font-weight:700}
+.ps-vip-benefit-icon svg{width:24px;height:24px}
+.ps-vip-benefits h3{font-size:15px;font-weight:750;color:#19376a;margin:0 0 4px;line-height:1.3}
+.ps-vip-benefits p,.ps-vip-faq p,.ps-vip-support p:not(.ps-vip-kicker){font-size:14px;line-height:1.5;color:#536a83;margin:0}
+.ps-vip-faq details{border-bottom:1px solid #d6e7f0}
+.ps-vip-faq summary{padding:17px 30px 17px 0;list-style:none;position:relative;cursor:pointer;font-weight:700;font-size:15px}
+.ps-vip-faq summary::-webkit-details-marker{display:none}
+.ps-vip-faq summary::after{content:'';position:absolute;right:5px;top:21px;width:8px;height:8px;border-bottom:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+.ps-vip-faq details[open] summary::after{transform:rotate(225deg)}
+.ps-vip-faq details p{padding-bottom:16px}
+.ps-vip-faq a,.ps-vip-support p a{color:#19376a;text-decoration:underline}
+.ps-vip-support{margin-top:30px;border:1px solid #d6e7f0;border-radius:14px;padding:23px;background:#eaf4f8}
+.ps-vip-support-button{margin-top:18px;background:#19376a;color:white;border-color:#19376a}
+.ps-vip-support-button:hover:not(:disabled){background:#294c82;color:white}
+.ps-vip-club :focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(min-width:750px){.ps-vip-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.ps-vip-club *{transition:none!important}}
+.ps-vip-cancel-form{display:grid;gap:8px;margin:18px 0 12px}.ps-vip-cancel-form label{font-weight:650;font-size:13px;color:#142b50}.ps-vip-cancel-form input,.ps-vip-cancel-form textarea{font:inherit;font-size:15px;min-height:46px;width:100%;border:1px solid #a7bacb;background:white;color:#142b50;border-radius:7px;padding:11px 12px;margin:0 0 5px}.ps-vip-cancel-form textarea{resize:vertical}.ps-vip-cancel-form .ps-vip-support-button{margin-top:4px}.ps-vip-cancel-alt{font-size:12px!important}
+.ps-vip-club{max-width:900px}.ps-vip-hero{padding-block:clamp(38px,7vw,68px);border-radius:14px;background:radial-gradient(ellipse at 100% 0%,#294b82,transparent 64%),#142b50}.ps-vip-hero .ps-vip-actions{margin-bottom:12px}.ps-vip-join-price{text-align:center;padding:28px 12px 25px;border-bottom:1px solid #dce8f4}.ps-vip-join-price .ps-vip-kicker{letter-spacing:.25em;font-size:14px;margin-bottom:10px}.ps-vip-join-price .ps-vip-price{color:#142b50;gap:5px}.ps-vip-join-price .ps-vip-price strong{font-size:22px;letter-spacing:-.025em}.ps-vip-join-price .ps-vip-price span{font-size:15px}.ps-vip-join-price .ps-vip-renewal{color:#536a83;margin-top:7px}.ps-vip-hero .ps-vip-consent{margin-bottom:6px}
+{% endstylesheet %}
+{% javascript %}
+function initPreselaVip() {
+  for (const root of document.querySelectorAll('[data-vip-root]')) {
+    if (root.dataset.vipInitialized) continue;
+    root.dataset.vipInitialized = 'true';
+    for (const item of root.querySelectorAll('.ps-vip-faq details')) {
+      item.addEventListener('toggle', () => {
+        if (item.open) for (const other of root.querySelectorAll('.ps-vip-faq details[open]')) if (other !== item) other.open = false;
+      });
+    }
+    const form = root.querySelector('.ps-vip-form');
+    if (!form) continue;
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!form.reportValidity() || form.dataset.busy) return;
+      const button = form.querySelector('button[type="submit"]');
+      const status = form.querySelector('.ps-vip-error');
+      form.dataset.busy = 'true';
+      button.disabled = true;
+      button.textContent = 'Adding to cart…';
+      status.textContent = '';
+      try {
+        const rootUrl = window.Shopify?.routes?.root || '/';
+        const { CartLinesUpdateEvent } = await import('@shopify/events');
+        const formData = new FormData(form);
+        const sections = [...new Set([...document.querySelectorAll('cart-items-component')].map(node => node.dataset.sectionId).filter(Boolean))].slice(0,5);
+        if (sections.length) formData.append('sections', sections.join(','));
+        const response = await fetch(rootUrl + 'cart/add.js', {method:'POST',body:formData,headers:{Accept:'application/json'}});
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.description || data.message || 'Unable to add item.');
+        const cartResponse = await fetch(rootUrl + 'cart.js', {headers:{Accept:'application/json'},cache:'no-store'});
+        if (!cartResponse.ok) { window.location.assign(rootUrl + 'cart'); return; }
+        const cart = await cartResponse.json();
+        const promise = Promise.resolve({
+          cart: CartLinesUpdateEvent.createCartFromAjaxResponse(cart),
+          detail: {items:cart.items, source:'product-form-component', sourceId:form.id, itemCount:1, sections:data.sections, didError:false}
+        });
+        form.dispatchEvent(new CartLinesUpdateEvent({
+          action:'add',context:'product',lines:[{merchandiseId:String(formData.get('id')),quantity:1}],promise
+        }));
+        const drawer = document.querySelector('#cart-drawer');
+        if (drawer) {
+          await customElements.whenDefined('theme-drawer');
+          requestAnimationFrame(() => { if (!drawer.isOpen) drawer.open(); });
+        } else { window.location.assign(rootUrl + 'cart'); return; }
+        status.textContent = 'Added to cart.';
+        button.disabled = false;
+        button.textContent = 'Join & Save';
+        delete form.dataset.busy;
+      } catch (error) {
+        status.textContent = error.message || 'Please try again.';
+        button.disabled = false;
+        button.textContent = 'Join & Save';
+        delete form.dataset.busy;
+      }
+    });
+  }
+}
+initPreselaVip();
+document.addEventListener('shopify:section:load', initPreselaVip);
+{% endjavascript %}
+{% schema %}
+{"name":"Presela VIP club","settings":[{"type":"text","id":"heading","label":"Heading","default":"Welcome to the Presela VIP Club."},{"type":"richtext","id":"intro","label":"Introduction","default":"<p>Discover a members-only collection of wellness essentials and exclusive offers.</p>"},{"type":"image_picker","id":"hero_image","label":"Hero image"},{"type":"collection","id":"collection","label":"VIP collection"},{"type":"url","id":"join_url","label":"Reign enrollment URL"},{"type":"text","id":"billing_terms","label":"Membership price and renewal terms"},{"type":"url","id":"portal_url","label":"Reign management / cancellation URL"},{"type":"product","id":"membership_product","label":"Recurring membership product"},{"type":"checkbox","id":"enrollment_enabled","label":"Enable enrollment after billing and benefits verification","default":false},{"type":"checkbox","id":"discount_enabled","label":"50% merchandise discount is configured","default":false},{"type":"checkbox","id":"shipping_enabled","label":"Free VIP shipping is configured","default":false}],"blocks":[{"type":"benefit","name":"Member benefit","settings":[{"type":"text","id":"heading","label":"Heading","default":"Exclusive products"},{"type":"textarea","id":"description","label":"Description","default":"Explore products reserved for members."}]}],"max_blocks":9,"presets":[{"name":"Presela VIP club"}]}
+{% endschema %}
+

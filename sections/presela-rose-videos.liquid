@@ -1,0 +1,26 @@
+{{ 'presela-rose.css' | asset_url | stylesheet_tag }}
+<section class="ps-rose ps-rose-videos{% if section.blocks.size == 1 %} ps-rose-videos--single{% endif %}{% if section.settings.blush %} ps-rose--blush{% endif %}">
+  <div class="ps-rose__inner">
+    {% render 'presela-rose-head', s: section.settings %}
+    {% if section.blocks.size == 1 %}
+      {% assign block = section.blocks.first %}
+      <div class="ps-rose__media" {{ block.shopify_attributes }}>
+        {% if block.settings.video != blank %}{{ block.settings.video | video_tag: controls: true, playsinline: true, preload: 'metadata', image_size: '1200x' }}{% else %}{{ 'lifestyle-2' | placeholder_svg_tag: 'ps-rose__ph' }}{% endif %}
+      </div>
+    {% else %}
+      <div class="ps-rose-videos__track" role="list">
+        {% for block in section.blocks %}
+          <div class="ps-rose-videos__item" role="listitem" {{ block.shopify_attributes }}>
+            <div class="ps-rose__media">
+              {% if block.settings.video != blank %}{{ block.settings.video | video_tag: controls: true, playsinline: true, preload: 'metadata', image_size: '600x' }}{% else %}{{ 'lifestyle-1' | placeholder_svg_tag: 'ps-rose__ph' }}{% endif %}
+            </div>
+            {% if block.settings.caption != blank %}<span class="ps-rose__label">{{ block.settings.caption | escape }}</span>{% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% schema %}
+{"name":"Rose: videos","tag":"div","settings":[{"type":"text","id":"eyebrow","label":"Small heading"},{"type":"text","id":"heading","label":"Heading"},{"type":"richtext","id":"text","label":"Text"},{"type":"checkbox","id":"blush","label":"Blush background","default":false}],"blocks":[{"type":"video","name":"Video","settings":[{"type":"video","id":"video","label":"Video"},{"type":"text","id":"caption","label":"Caption"}]}],"max_blocks":10,"presets":[{"name":"Rose: videos"}]}
+{% endschema %}

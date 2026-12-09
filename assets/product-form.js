@@ -1,3 +1,4 @@
+import { enqueueCartMutation, requestCart } from '@theme/presela-cart-protection';
 import { Component } from '@theme/component';
 import { fetchConfig, preloadImage, onAnimationEnd, yieldToMainThread, parseIntOrDefault } from '@theme/utilities';
 import { cartPerformance } from '@theme/performance';
@@ -251,22 +252,7 @@ class ProductFormComponent extends Component {
   }
 
   async #refreshCart() {
-    /** @type {import('@theme/component-cart-items').CartItemsComponent | null} */
-    const cartItemsComponent = document.querySelector('cart-items-component');
-
-    if (cartItemsComponent) {
-      await customElements.whenDefined('cart-items-component');
-      return cartItemsComponent.fetchCartData();
-    }
-
-    // Fallback for pages without cart-items-component (e.g. page-based cart on product pages)
-    return fetch(`${Theme.routes.cart_url}.json`, {
-      headers: { Accept: 'application/json' },
-      credentials: 'same-origin',
-    }).then((response) => {
-      if (!response.ok) throw new Error(`Failed to fetch cart: ${response.status}`);
-      return response.json();
-    });
+    return requestCart('cart.js');
   }
 
   /**
@@ -323,6 +309,51 @@ class ProductFormComponent extends Component {
   /** @param {Event} event */
   handleSubmit(event) {
     event.preventDefault();
+    if (this.hasAttribute('data-plush-direct-checkout')) {
+      const chosen = this.querySelector('[data-plush-variant][aria-pressed="true"]:not(:disabled)');
+      if (!chosen?.dataset.plushVariant || this.querySelector('button[type="submit"]')?.disabled) return;
+      this.#processAddToCart(chosen.dataset.plushVariant, 1, event);
+      // Plush bundle variants use the standard cart flow so the cart drawer opens instead of checkout.
+      return;
+    }
+
+    if (String(this.#getVariantIdInput()) === '68715466096868') return;
+    const cup = this.querySelector('presela-cup-bundle');
+    if (cup && this.#variantChangeInProgress) return;
+    const jacket = this.querySelector('presela-jacket-bundle, presela-archive-bundle, presela-monkey-bundle, presela-cup-bundle, presela-necklace-bundle, presela-sunkissed-bundle');
+    if (jacket) {
+      const items = jacket.matches('presela-sunkissed-bundle') ? jacket.validate?.() : jacket.getItems?.();
+      if (!items?.length) return;
+      if (this.querySelector('button[type="submit"]')?.disabled) return;
+      if (jacket.matches('presela-necklace-bundle')) {
+        this.#processNecklaceCheckout(items);
+      } else {
+        this.#processBatchAddToCart(items.map(item => ({variantId:item.id, quantity:item.quantity})));
+      }
+      return;
+    }
+
+    // Rat orders carry one pair of unlisted checkout fee lines per cart.
+    if (this.dataset.productId === '15549236347108') {
+      if (this.querySelector('button[type="submit"]')?.disabled) return;
+      const ratId = this.#getVariantIdInput();
+      if (!ratId) return;
+      this.#refreshCart().then((cart) => {
+        const current = cart.items || [];
+        const items = [{ variantId: ratId, quantity: this.#getQuantity() }];
+        if (!current.some((item) => String(item.variant_id) === '68732030451940')) {
+          items.push({ variantId: '68732030451940', quantity: 1 });
+        }
+        if (!current.some((item) => String(item.variant_id) === '68732031631588')) {
+          items.push({ variantId: '68732031631588', quantity: 1 });
+        }
+        this.#processBatchAddToCart(items);
+      }).catch((error) => {
+        console.error('[rat-fees] Unable to check existing cart fees:', error);
+        this.#setLiveRegionText('Please try adding to cart again.');
+      });
+      return;
+    }
 
     if (this.#variantChangeInProgress) {
       this.#addToCartQueue.push(this.#createQueuedAddToCartItem());
@@ -417,6 +448,8 @@ class ProductFormComponent extends Component {
       }
     }
 
+    const preselaPlan = form.querySelector('[data-ps-plan]');
+    if (preselaPlan && !preselaPlan.disabled && !preselaPlan.reportValidity()) return;
     const formData = new FormData(form);
 
     if (overrideVariantId) {
@@ -427,13 +460,16 @@ class ProductFormComponent extends Component {
     }
 
     const cartItemsComponents = document.querySelectorAll('cart-items-component');
-    let cartItemComponentsSectionIds = [];
+    const cartItemComponentsSectionIds = [];
     cartItemsComponents.forEach((item) => {
       if (item instanceof HTMLElement && item.dataset.sectionId) {
         cartItemComponentsSectionIds.push(item.dataset.sectionId);
       }
-      formData.append('sections', cartItemComponentsSectionIds.join(','));
     });
+    if (cartItemComponentsSectionIds.length) {
+      formData.set('sections', [...new Set(cartItemComponentsSectionIds)].slice(0, 5).join(','));
+      formData.set('sections_url', location.pathname);
+    }
 
     const itemCount = Number(formData.get('quantity')) || Number(this.dataset.quantityDefault);
     const deferredEventPromise = CartLinesUpdateEvent.createPromise();
@@ -454,11 +490,11 @@ class ProductFormComponent extends Component {
 
     const fetchCfg = fetchConfig('javascript', { body: formData });
 
-    fetch(Theme.routes.cart_add_url, {
+    return enqueueCartMutation(() => fetch(Theme.routes.cart_add_url, {
       ...fetchCfg,
       headers: {
         ...fetchCfg.headers,
-        Accept: 'text/html',
+        Accept: 'application/json',
       },
     })
       .then((response) => response.json())
@@ -483,6 +519,8 @@ class ProductFormComponent extends Component {
                 detail: {
                   didError: true,
                   items: ajaxCart.items,
+                  absoluteItemCount: ajaxCart.item_count,
+                  cartTotal: ajaxCart.total_price,
                   source: 'product-form-component',
                   sourceId: this.id.toString(),
                   itemCount,
@@ -547,6 +585,8 @@ class ProductFormComponent extends Component {
                 cart: CartLinesUpdateEvent.createCartFromAjaxResponse(ajaxCart),
                 detail: {
                   items: ajaxCart.items,
+                  absoluteItemCount: ajaxCart.item_count,
+                  cartTotal: ajaxCart.total_price,
                   source: 'product-form-component',
                   sourceId: this.id.toString(),
                   itemCount,
@@ -580,7 +620,92 @@ class ProductFormComponent extends Component {
         if (event) {
           cartPerformance.measureFromEvent('add:user-action', event);
         }
+      }));
+  }
+
+  #plushCheckoutPending = false;
+
+  async #processPlushCheckout(variantId) {
+    if (this.#plushCheckoutPending) return;
+    this.#plushCheckoutPending = true;
+    const buttons = Array.from(this.querySelectorAll('button[type="submit"]:enabled'));
+    buttons.forEach(button => { button.disabled = true; });
+    const errorNode = this.querySelector('[data-plush-checkout-error]');
+    if (errorNode) errorNode.hidden = true;
+    const reset = () => {
+      this.#plushCheckoutPending = false;
+      buttons.forEach(button => { if (button.isConnected) button.disabled = false; });
+    };
+    window.addEventListener('pageshow', reset, { once: true });
+    try {
+      await enqueueCartMutation(async () => {
+        const cart = await requestCart('cart.js');
+        const dragon = this.dataset.plushDirectCheckout === 'lazulia-jelly-dragon';
+        const existingDragon = dragon && cart.items.find(item => String(item.variant_id) === String(variantId));
+        if (existingDragon) {
+          if (existingDragon.quantity !== 1) await requestCart('cart/update.js', { updates: { [existingDragon.key]: 1 } });
+        } else {
+          await requestCart('cart/add.js', { items: [{ id: Number(variantId), quantity: 1 }] });
+        }
+        const updatedCart = await requestCart('cart.js');
+        const protection = Object.fromEntries(updatedCart.items.filter(item => item.handle === 'shipping-protection').map(item => [item.key, 0]));
+        if (Object.keys(protection).length) await requestCart('cart/update.js', { updates: protection });
       });
+      if (typeof window.preselaNecklaceCheckout === 'function') {
+        await window.preselaNecklaceCheckout();
+      } else {
+        window.location.assign('/checkout');
+      }
+    } catch (error) {
+      console.error('[plush-checkout]', error);
+      if (errorNode) {
+        errorNode.textContent = error.message || 'Unable to continue. Please try again.';
+        errorNode.hidden = false;
+      }
+      reset();
+    }
+  }
+
+  #necklaceCheckoutPending = false;
+
+  async #processNecklaceCheckout(items) {
+    if (this.#necklaceCheckoutPending) return;
+    this.#necklaceCheckoutPending = true;
+    const buttons = Array.from(this.querySelectorAll('button[type="submit"]:enabled'));
+    buttons.forEach(button => { button.disabled = true; });
+    window.addEventListener('pageshow', () => {
+      this.#necklaceCheckoutPending = false;
+      buttons.forEach(button => { if (button.isConnected) button.disabled = false; });
+    }, { once: true });
+    const errorNode = this.querySelector('[data-necklace-error]');
+    if (errorNode) errorNode.hidden = true;
+    try {
+      await enqueueCartMutation(async () => {
+        const cart = await requestCart('cart.js');
+        const protection = Object.fromEntries((cart.items || [])
+          .filter(item => item.handle === 'shipping-protection')
+          .map(item => [item.key, 0]));
+        if (Object.keys(protection).length) {
+          await requestCart('cart/update.js', { updates: protection });
+        }
+        await requestCart('cart/add.js', {
+          items: items.map(item => ({ id: Number(item.id), quantity: item.quantity })),
+        });
+      });
+      if (typeof window.preselaNecklaceCheckout === 'function') {
+        await window.preselaNecklaceCheckout();
+      } else {
+        window.location.assign('/checkout');
+      }
+    } catch (error) {
+      console.error('[necklace-checkout]', error);
+      if (errorNode) {
+        errorNode.textContent = error.message || 'Unable to continue. Please try again.';
+        errorNode.hidden = false;
+      }
+      this.#necklaceCheckoutPending = false;
+      buttons.forEach(button => { if (button.isConnected) button.disabled = false; });
+    }
   }
 
   /** @param {Array<{variantId: string, quantity: number}>} items */
@@ -619,10 +744,13 @@ class ProductFormComponent extends Component {
         id: Number(item.variantId),
         quantity: item.quantity,
       })),
-      sections: cartItemComponentsSectionIds.join(','),
+      ...(cartItemComponentsSectionIds.length && {
+        sections: [...new Set(cartItemComponentsSectionIds)].slice(0, 5).join(','),
+        sections_url: location.pathname,
+      }),
     };
 
-    fetch(Theme.routes.cart_add_url, {
+    return enqueueCartMutation(() => fetch(Theme.routes.cart_add_url, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -651,6 +779,8 @@ class ProductFormComponent extends Component {
                 detail: {
                   didError: true,
                   items: ajaxCart.items,
+                  absoluteItemCount: ajaxCart.item_count,
+                  cartTotal: ajaxCart.total_price,
                   source: 'product-form-component',
                   sourceId: this.id.toString(),
                   itemCount: totalQuantity,
@@ -699,9 +829,11 @@ class ProductFormComponent extends Component {
           cart: CartLinesUpdateEvent.createCartFromAjaxResponse(cart),
           detail: {
             items: cart.items,
+            absoluteItemCount: cart.item_count,
+            cartTotal: cart.total_price,
             source: 'product-form-component',
             sourceId: this.id.toString(),
-            itemCount: totalQuantity,
+            itemCount: cart.item_count,
             productId: this.dataset.productId,
             sections: response.sections,
             didError: false,
@@ -719,7 +851,7 @@ class ProductFormComponent extends Component {
             code: 'SERVICE_UNAVAILABLE',
           })
         );
-      });
+      }));
   }
 
   /**
@@ -768,14 +900,6 @@ class ProductFormComponent extends Component {
     }
   }
 
-  /** @param {Event} event */
-  selectQuantityPreset(event) {
-    if (!(event.target instanceof Element)) return;
-    const quantity = Number(event.target.closest('[data-preset-quantity]')?.getAttribute('data-preset-quantity'));
-    this.refs.quantitySelector?.selectPreset?.(quantity);
-  }
-
-
   /**
    * @param {ProductSelectEvent} event
    */
@@ -805,12 +929,15 @@ class ProductFormComponent extends Component {
         return;
       }
 
-      const currentStatus = this.closest('.product-details')?.querySelector('.ps-purchase-status');
-      const nextStatus = currentStatus?.id && html.getElementById(currentStatus.id);
-      if (currentStatus && nextStatus) morph(currentStatus, nextStatus);
-
       const { variantId } = this.refs;
       variantId.value = resource?.id ?? '';
+      this.querySelector('presela-purchase')?.updateVariant?.(html.querySelector('presela-purchase'));
+      this.querySelector('presela-cup-bundle')?.updateVariant?.(html.querySelector('presela-cup-bundle'));
+      const deliveryEstimate = this.querySelector('presela-delivery-estimate');
+      if (deliveryEstimate) {
+        const nextEstimate = html.querySelector('presela-delivery-estimate[data-eligible]');
+        deliveryEstimate.toggleAttribute('data-eligible', Boolean(resource?.available && nextEstimate));
+      }
 
       const { addToCartButtonContainer: currentAddToCartButtonContainer, acceleratedCheckoutButtonContainer } =
         this.refs;

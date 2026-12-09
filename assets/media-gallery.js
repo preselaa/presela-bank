@@ -20,6 +20,9 @@ export class MediaGallery extends Component {
     const target = this.closest('.shopify-section, dialog');
 
     target?.addEventListener(StandardEvents.productSelect, this.#handleProductSelect, { signal });
+    if (this.hasAttribute('data-presela-holiday-gallery')) {
+      target?.addEventListener('click', this.#handleHolidayOptionClick, { signal });
+    }
     this.refs.zoomDialogComponent?.addEventListener(ThemeEvents.zoomMediaSelected, this.#handleZoomMediaSelected, {
       signal,
     });
@@ -49,11 +52,25 @@ export class MediaGallery extends Component {
         const newMediaGallery = html.querySelector('media-gallery');
         if (!newMediaGallery) return;
 
+        if (newMediaGallery.hasAttribute('data-presela-holiday-gallery')) {
+          const index = Number(newMediaGallery.dataset.preselaSelectedMediaIndex);
+          const slideshow = newMediaGallery.querySelector('slideshow-component');
+          if (slideshow && Number.isInteger(index) && index >= 0) {
+            slideshow.setAttribute('initial-slide', String(index));
+          }
+        }
         this.replaceWith(newMediaGallery);
       })
       .catch((error) => {
         if (error?.name !== 'AbortError') console.warn('[media-gallery] Event promise rejected:', error);
       });
+  };
+
+  #handleHolidayOptionClick = (event) => {
+    if (!(event.target instanceof HTMLInputElement) || !event.target.closest('variant-picker') || !event.target.checked) return;
+    if (event.target.dataset.variantId !== this.dataset.preselaSelectedVariant) return;
+    const index = Number(this.dataset.preselaSelectedMediaIndex);
+    if (Number.isInteger(index) && index >= 0) this.slideshow?.select(index, undefined, { animate: false });
   };
 
   /**

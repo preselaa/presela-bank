@@ -1,0 +1,436 @@
+{
+  "sections": {
+    "main": {
+      "type": "product-information",
+      "blocks": {
+        "media-gallery": {
+          "type": "_product-media-gallery",
+          "static": true,
+          "settings": {
+            "media_presentation": "carousel",
+            "media_columns": "two",
+            "image_gap": 8,
+            "large_first_image": false,
+            "icons_style": "arrow",
+            "slideshow_controls_style": "thumbnails",
+            "slideshow_mobile_controls_style": "thumbnails",
+            "thumbnail_position": "bottom",
+            "thumbnail_width": 72,
+            "thumbnail_radius": 2,
+            "presela_thumbnail_arrows": false,
+            "presela_media_background": "#ECF5FA",
+            "aspect_ratio": "adapt",
+            "constrain_to_viewport": true,
+            "media_fit": "contain",
+            "media_radius": 2,
+            "extend_media": false,
+            "zoom": true,
+            "video_loop": false,
+            "hide_variants": false,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "product-details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "details_position": "flex-start",
+            "gap": 17,
+            "sticky_details_desktop": true,
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 24,
+            "padding-block-end": 24,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "group_icgrde": {
+              "type": "group",
+              "name": "t:names.header",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 9,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "text_xpVMaM": {
+                  "type": "text",
+                  "name": "t:names.title",
+                  "settings": {
+                    "text": "<h1>{{ closest.product.title }}</h1>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "h2",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "presela_leopard_intro": {
+                  "type": "presela-leopard-intro",
+                  "settings": {},
+                  "blocks": {}
+                },
+                "price_tVjtKg": {
+                  "type": "price",
+                  "settings": {
+                    "show_sale_price_first": true,
+                    "show_installments": false,
+                    "show_tax_info": false,
+                    "type_preset": "h5",
+                    "width": "100%",
+                    "alignment": "left",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "padding-block-start": 4,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_xpVMaM",
+                "presela_leopard_intro",
+                "price_tVjtKg"
+              ]
+            },
+            "variant_picker_R3rGDr": {
+              "type": "variant-picker",
+              "settings": {
+                "variant_style": "buttons",
+                "show_swatches": false,
+                "alignment": "left",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "buy_buttons_eYQEYi": {
+              "type": "buy-buttons",
+              "settings": {
+                "presela_faq_target": true,
+                "presela_full_width": true,
+                "presela_delivery_estimate": true,
+                "presela_delivery_label": "Order now for estimated delivery by:",
+                "presela_delivery_days": 4,
+                "presela_bundle_choices": true,
+                "presela_subscription_choices": true,
+                "presela_label_1": "Buy 1",
+                "presela_qty_1": 1,
+                "presela_label_2": "Buy 2",
+                "presela_qty_2": 2,
+                "presela_label_3": "Buy 3",
+                "presela_qty_3": 3,
+                "stacking": false,
+                "show_pickup_availability": false,
+                "gift_card_form": true,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "quantity": {
+                  "type": "quantity",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                },
+                "add-to-cart": {
+                  "type": "add-to-cart",
+                  "static": true,
+                  "settings": {
+                    "style_class": "button-custom",
+                    "custom_button_background": "#19376A",
+                    "custom_button_text": "#FFFFFF",
+                    "custom_button_border": "#19376A"
+                  },
+                  "blocks": {}
+                },
+                "accelerated-checkout": {
+                  "type": "accelerated-checkout",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                }
+              },
+              "block_order": []
+            },
+            "presela_payment": {
+              "type": "payment-icons",
+              "name": "Accepted payment icons",
+              "settings": {
+                "presela_color_brands": true,
+                "presela_font_awesome": false,
+                "presela_use_checkout_types": false,
+                "presela_payment_types": "apple_pay,google_pay,master,visa,american_express,discover,diners_club",
+                "presela_payment_tiles": false,
+                "presela_payment_width": 42,
+                "horizontal_alignment": "center",
+                "gap": 10
+              }
+            },
+            "presela_stock_notice": {
+              "type": "product-inventory",
+              "name": "Stock notice above options",
+              "settings": {
+                "presela_stock_notice": true,
+                "presela_notice_low": "LOW STOCK - SELLING FAST",
+                "presela_notice_available": "LOW STOCK - SELLING FAST",
+                "presela_notice_rule": "#BCDCE4",
+                "inventory_threshold": 10,
+                "text_color": "#19376A"
+              }
+            },
+            "presela_product_dropdowns": {
+              "type": "presela-product-dropdowns",
+              "settings": {
+                "show_topic_icons": true,
+                "use_refund_link": false,
+                "title_1": "Description",
+                "use_product_description": false,
+                "answer_1": "<p>Meet Mitzy Reindeer, a charming little companion with soft tan fur, cream-colored antlers, a fluffy white chest, and sweet linen hooves. Its woodland-inspired look makes it a cozy addition to a bed, shelf, or gift basket.</p><p>From its tiny antlers to its warm neutral coloring, Mitzy adds a little winter magic without needing a special occasion.</p><p><strong>Details:</strong> Tan reindeer plush, cream antlers, fluffy white chest, and linen-look hooves.</p>",
+                "title_2": "Our Guarantee",
+                "answer_2": "<p>We offer a 30-day money-back guarantee.</p>",
+                "title_3": "Shipping & Delivery",
+                "answer_3": "<p>All orders ship within 24 hours. Delivery takes 3\u20135 days for all orders.</p>",
+                "text_color": "#19376A",
+                "divider_color": "#D6E7F0"
+              }
+            },
+            "presela_dispatch_status": {
+              "type": "product-inventory",
+              "name": "Stock and dispatch",
+              "settings": {
+                "presela_fulfillment": true,
+                "presela_stock_text": "In stock",
+                "presela_dispatch_text": "Ships within 24 hours",
+                "text_color": "#19376A"
+              }
+            },
+            "presela_shop_notice": {
+              "type": "custom-liquid",
+              "name": "Shopping notice",
+              "settings": {
+                "custom_liquid": "{% if product.handle == 'leopard-jelly-cat' %}\n<aside aria-labelledby=\"presela-low-stock-heading\" style=\"display:grid;grid-template-columns:22px minmax(0,1fr);gap:11px;align-items:start;padding:12px 14px;border:2px dashed #fff;border-radius:9px;background:#fceaea;color:#171717;font-size:.875rem;line-height:1.4\">\n  <span aria-hidden=\"true\" style=\"display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border:2px solid #fff;border-radius:50%;background:#c62347;color:#fff;font-size:.875rem;font-weight:800;line-height:1\">i</span>\n  <div>\n    <strong id=\"presela-low-stock-heading\" style=\"display:block;margin-bottom:3px;font-size:.95rem\">WARNING: Low Stock Notice</strong>\n    <p style=\"margin:0\">This product sold out 12 times last year. We encourage you to take advantage of the limited time sale and buy now. PS: Only available here, don\u2019t buy fakes on Amazon/eBay</p>\n  </div>\n</aside>\n{% else %}\n<aside aria-label=\"Shopping notice\" style=\"display:grid;grid-template-columns:17px minmax(0,1fr);gap:9px;align-items:start;padding:11px 13px;border:1px dashed #ce9693;border-radius:9px;background:#fff0ef;color:#713b36;font-size:.825rem;line-height:1.45\">\n  <span aria-hidden=\"true\" style=\"display:grid;place-items:center;width:17px;height:17px;margin-top:2px;border-radius:50%;background:#ab4038;color:#fff;font-size:.72rem;font-weight:800;line-height:1\">!</span>\n  <div><strong style=\"display:block;margin-bottom:2px;color:#8b3029;font-size:.875rem\">Watch Out For Cheap Replicas</strong>Our brand guarantees the highest quality, and our products are loved by thousands.</div>\n</aside>\n{% endif %}"
+              }
+            },
+            "presela_review_summary": {
+              "type": "custom-liquid",
+              "name": "Trustpilot review banner",
+              "settings": {
+                "custom_liquid": "<div class=\"presela-plush-trustpilot\" style=\"margin:0 0 -9px;width:100%;max-width:100%;position:relative;top:3px\"><img src=\"{{ '694f5e8f83f9_trustpilot-50000-customers_4.png' | file_url }}\" alt=\"Trustpilot \u2014 50k+ Satisfied Customers\" width=\"1388\" height=\"113\" loading=\"eager\" style=\"display:block;width:100%;max-width:285px;height:auto;object-fit:contain;object-position:left center\"></div>"
+              }
+            },
+            "presela_plush_customer_reviews": {
+              "type": "custom-liquid",
+              "name": "Plush customer reviews",
+              "settings": {
+                "custom_liquid": "<style>\n.ps-plush-reviews{color:#19376a;margin:18px 0 28px;min-width:0}\n.ps-plush-reviews h2{font-weight:800;font-size:clamp(22px,3vw,29px);line-height:1.18;letter-spacing:-.025em;text-align:center;margin:0 0 18px}\n.ps-plush-reviews .ps-plush-carousel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:2px;padding:3px 2px 15px;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#c5d7e7 transparent}\n.ps-plush-reviews .ps-plush-card{scroll-snap-align:start;flex:0 0 min(86%,365px);min-width:0;box-sizing:border-box;background:#fff;border:1px solid #dce5ee;border-radius:15px;padding:21px 19px;box-shadow:0 5px 18px rgba(25,55,106,.045);display:flex;flex-direction:column;min-height:264px}\n.ps-plush-reviews .ps-plush-stars{display:flex;gap:3px;margin:0 0 14px;color:#00a66d}\n.ps-plush-reviews .ps-plush-stars span{display:grid;place-items:center;background:#00a66d;color:#fff;width:24px;height:24px;font-size:17px;line-height:1}\n.ps-plush-reviews h3{font-size:16px;font-weight:800;color:#19376a;line-height:1.35;margin:0 0 7px}\n.ps-plush-reviews .ps-plush-quote{font-size:15px;line-height:1.55;color:#394b66;margin:0 0 18px;flex:1}\n.ps-plush-reviews .ps-plush-author{display:flex;align-items:center;gap:11px;border-top:1px solid #e7edf2;padding-top:14px;margin-top:auto}\n.ps-plush-reviews .ps-plush-avatar{width:44px;height:44px;border-radius:50%;background:#eaf3f9;color:#19376a;display:grid;place-items:center;font-size:18px;font-weight:750;flex-shrink:0}\n.ps-plush-reviews .ps-plush-author-info{min-width:0;display:grid;gap:4px}\n.ps-plush-reviews .ps-plush-name{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:14px;color:#19376a;font-weight:800}\n.ps-plush-reviews .ps-plush-verified{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#19376a;white-space:nowrap}\n.ps-plush-reviews .ps-plush-verified svg{flex-shrink:0}\n.ps-plush-reviews .ps-plush-date{font-size:12px;color:#66778e}\n.ps-plush-reviews .ps-plush-controls{display:flex;align-items:center;justify-content:flex-end;gap:9px;margin:0 2px 10px}\n.ps-plush-reviews .ps-plush-controls button{width:35px;height:35px;display:grid;place-items:center;border:1px solid #bdd1e1;border-radius:50%;background:#fff;color:#19376a;cursor:pointer;font:inherit;font-size:21px;line-height:1}\n.ps-plush-reviews .ps-plush-controls button:focus-visible{outline:2px solid #19376a;outline-offset:2px}\n@media(min-width:750px){.ps-plush-reviews .ps-plush-card{flex-basis:min(60%,390px)}}\n@media(min-width:1200px){.ps-plush-reviews .ps-plush-card{flex-basis:calc((100% - 24px)/3)}}\n@media(max-width:749px){.ps-plush-reviews .ps-plush-card{min-height:295px;padding:18px 16px}.ps-plush-reviews{margin-top:15px}}\n\n.ps-plush-reviews h2{display:flex;flex-direction:column;gap:2px;line-height:1.13;margin-bottom:18px}\n.ps-plush-reviews h2 strong{font-weight:800;font-style:normal;color:#19376a}\n.ps-plush-reviews h2 em{font-weight:400;font-style:italic;color:#67768b}\n.ps-plush-reviews .ps-plush-controls{display:none!important}\n.ps-plush-reviews .ps-plush-carousel{align-items:flex-start}\n.ps-plush-reviews .ps-plush-card{min-height:0!important;height:auto;padding-block:17px 16px}\n.ps-plush-reviews .ps-plush-quote{flex:initial;margin-bottom:10px}\n.ps-plush-reviews .ps-plush-author{margin-top:8px;padding-top:11px}\n@media(max-width:749px){.ps-plush-reviews .ps-plush-card{min-height:0!important;padding:17px 16px}.ps-plush-reviews .ps-plush-carousel{padding-bottom:8px}}\n</style>\n<section class=\"ps-plush-reviews\" aria-label=\"Customer reviews\">\n<h2><strong>Don't take our word.</strong><em>Take theirs.</em></h2>\n\n<div class=\"ps-reindeer-gallery\" style=\"max-width:900px;margin:28px auto 32px;padding:0 12px;\">\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:14px;\">\n    <img src=\"{{ 'reindeer-1.jpg' | asset_url }}\" alt=\"Mitzy Reindeer held outdoors\" loading=\"lazy\" style=\"width:100%;height:auto;border-radius:12px;object-fit:cover;aspect-ratio:1/1;\">\n    <img src=\"{{ 'reindeer-2.jpg' | asset_url }}\" alt=\"Mitzy Reindeer close-up with plant\" loading=\"lazy\" style=\"width:100%;height:auto;border-radius:12px;object-fit:cover;aspect-ratio:1/1;\">\n    <img src=\"{{ 'reindeer-3.jpg' | asset_url }}\" alt=\"Mitzy Reindeer on bed\" loading=\"lazy\" style=\"width:100%;height:auto;border-radius:12px;object-fit:cover;aspect-ratio:1/1;\">\n    <img src=\"{{ 'reindeer-4.jpg' | asset_url }}\" alt=\"Mitzy Reindeer studio shot\" loading=\"lazy\" style=\"width:100%;height:auto;border-radius:12px;object-fit:cover;aspect-ratio:1/1;\">\n  </div>\n</div>\n<div class=\"ps-plush-carousel\" role=\"region\" aria-label=\"Swipe through customer reviews\" tabindex=\"0\">\n<article class=\"ps-plush-card\"><div class=\"ps-plush-stars\" aria-label=\"5 out of 5 stars\" role=\"img\"><span>\u2605</span><span>\u2605</span><span>\u2605</span><span>\u2605</span><span>\u2605</span></div><h3>Absolutely adorable!</h3><p class=\"ps-plush-quote\">This reindeer is even cuter in person. Soft, well made, and the perfect size. My daughter loves it.</p><div class=\"ps-plush-author\"><div class=\"ps-plush-avatar\">S</div><div class=\"ps-plush-author-info\"><div class=\"ps-plush-name\">Sarah <span class=\"ps-plush-verified\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\"><path d=\"M6 0L7.5 3.5L11.5 4L8.5 6.5L9.5 10.5L6 8.5L2.5 10.5L3.5 6.5L0.5 4L4.5 3.5L6 0Z\" fill=\"#00a66d\"/></svg> Verified</span></div><div class=\"ps-plush-date\">2 days ago</div></div></div></article>\n<article class=\"ps-plush-card\"><div class=\"ps-plush-stars\" aria-label=\"5 out of 5 stars\" role=\"img\"><span>\u2605</span><span>\u2605</span><span>\u2605</span><span>\u2605</span><span>\u2605</span></div><h3>Great quality</h3><p class=\"ps-plush-quote\">The fur is so soft and the antlers are perfect. Arrived quickly and looks just like the photos.</p><div class=\"ps-plush-author\"><div class=\"ps-plush-avatar\">M</div><div class=\"ps-plush-author-info\"><div class=\"ps-plush-name\">Mike <span class=\"ps-plush-verified\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\"><path d=\"M6 0L7.5 3.5L11.5 4L8.5 6.5L9.5 10.5L6 8.5L2.5 10.5L3.5 6.5L0.5 4L4.5 3.5L6 0Z\" fill=\"#00a66d\"/></svg> Verified</span></div><div class=\"ps-plush-date\">5 days ago</div></div></div></article>\n<article class=\"ps-plush-card\"><div class=\"ps-plush-stars\" aria-label=\"5 out of 5 stars\" role=\"img\"><span>\u2605</span><span>\u2605</span><span>\u2605</span><span>\u2605</span><span>\u2605</span></div><h3>Perfect gift</h3><p class=\"ps-plush-quote\">Bought this for my niece and she has not put it down. High quality and super cute.</p><div class=\"ps-plush-author\"><div class=\"ps-plush-avatar\">J</div><div class=\"ps-plush-author-info\"><div class=\"ps-plush-name\">Jessica <span class=\"ps-plush-verified\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\"><path d=\"M6 0L7.5 3.5L11.5 4L8.5 6.5L9.5 10.5L6 8.5L2.5 10.5L3.5 6.5L0.5 4L4.5 3.5L6 0Z\" fill=\"#00a66d\"/></svg> Verified</span></div><div class=\"ps-plush-date\">1 week ago</div></div></div></article>\n</div>\n</section>"
+              }
+            }
+          },
+          "block_order": [
+            "group_icgrde",
+            "variant_picker_R3rGDr",
+            "buy_buttons_eYQEYi",
+            "presela_payment",
+            "presela_stock_notice",
+            "presela_product_dropdowns",
+            "presela_dispatch_status",
+            "presela_shop_notice",
+            "presela_review_summary",
+            "presela_plush_customer_reviews"
+          ]
+        }
+      },
+      "block_order": [
+        "media-gallery",
+        "product-details"
+      ],
+      "settings": {
+        "content_width": "normal",
+        "desktop_media_position": "left",
+        "equal_columns": false,
+        "limit_details_width": false,
+        "gap": 48,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 0,
+        "padding-inline-start": 0,
+        "padding-inline-end": 0
+      }
+    },
+    "presela_promise": {
+      "type": "custom-liquid",
+      "name": "Promise banner",
+      "settings": {
+        "custom_liquid": "<div style=\"background:#19376a;color:#fff;text-align:center;padding:18px 16px;font-size:15px;font-weight:600\">30-Day Money-Back Guarantee \u00b7 Ships Within 24 Hours \u00b7 Free Returns</div>"
+      }
+    },
+    "presela_leopard_reviews": {
+      "type": "presela-leopard-reviews",
+      "settings": {}
+    },
+    "presela_faq": {
+      "type": "presela-product-faq",
+      "blocks": {
+        "shipping": {
+          "type": "question",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>All orders ship within 24 hours. Delivery takes 3\u20135 days for all orders.</p>",
+            "policy": "none"
+          }
+        },
+        "tracking": {
+          "type": "question",
+          "settings": {
+            "question": "How do I track my order?",
+            "answer": "<p>Check your shipping confirmation for a tracking link. If you need help finding it, use the customer support email below with your order number.</p>"
+          }
+        },
+        "returns": {
+          "type": "question",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>We offer a 30-day money-back guarantee.</p>",
+            "policy": "refund",
+            "link_text": "View refund policy"
+          }
+        }
+      },
+      "block_order": [
+        "shipping",
+        "tracking",
+        "returns"
+      ],
+      "settings": {
+        "show_purchase_button": true,
+        "purchase_button_label": "Buy now",
+        "purchase_button_color": "#19376A",
+        "purchase_button_text": "#FFFFFF",
+        "purchase_shipping_text": "Ships within 24 hours",
+        "heading": "Frequently asked questions"
+      }
+    },
+    "presela_cow_story": {
+      "type": "presela-cow-story",
+      "blocks": {
+        "comfort": {
+          "type": "benefit",
+          "settings": {
+            "icon": "heart",
+            "heading": "Irresistibly soft & squishable",
+            "text": "<p>Fluffy faux-mink plush and a plump, huggable shape make this cow the perfect cuddle companion.</p>"
+          }
+        },
+        "evening": {
+          "type": "benefit",
+          "settings": {
+            "icon": "moon",
+            "heading": "Just the right size",
+            "text": "<p>At 16.5 inches tall, it is big enough for cozy hugs and cute enough to brighten your bed, couch or desk.</p>"
+          }
+        },
+        "gift": {
+          "type": "benefit",
+          "settings": {
+            "icon": "gift",
+            "heading": "A gift they'll adore",
+            "text": "<p>Make someone smile with an adorable surprise for birthdays, holidays or just because.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "comfort",
+        "evening",
+        "gift"
+      ],
+      "settings": {
+        "heading": "Meet your new favorite cuddle buddy",
+        "intro": "<p>Big hugs, fluffy fur and the sweetest little face. Our 16.5-inch cow plush is made for cozy moments, thoughtful gifts and a little extra joy every day.</p>",
+        "benefits_heading": "So soft. So cute. So easy to love.",
+        "story_video": "shopify://files/videos/-5684328600501248248.mov"
+      }
+    },
+    "presela_reindeer_gallery": {
+      "type": "presela-reindeer-gallery",
+      "disabled": true,
+      "settings": {
+        "heading": "Meet Mitzy Reindeer"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "presela_cow_story",
+    "presela_leopard_reviews",
+    "presela_promise",
+    "presela_faq",
+    "presela_reindeer_gallery"
+  ]
+}

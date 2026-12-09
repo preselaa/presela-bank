@@ -1,0 +1,17 @@
+{{ 'presela-rose.css' | asset_url | stylesheet_tag }}
+<section class="ps-rose ps-rose-gallery{% if section.settings.blush %} ps-rose--blush{% endif %}">
+  <div class="ps-rose__inner">
+    {% render 'presela-rose-head', s: section.settings %}
+    <div class="ps-rose__grid">
+      {% for block in section.blocks %}
+        <div class="ps-rose__media" {{ block.shopify_attributes }}>{% render 'presela-rose-img', image: block.settings.image, alt: block.settings.alt, sizes: '(min-width: 750px) 25vw, 33vw' %}</div>
+      {% endfor %}
+    </div>
+    {% if section.settings.button_label != blank %}
+      <a class="ps-rose__btn" href="{{ section.settings.button_link | default: '#MainContent' }}">{{ section.settings.button_label | escape }}</a>
+    {% endif %}
+  </div>
+</section>
+{% schema %}
+{"name":"Rose: photo gallery","tag":"div","settings":[{"type":"text","id":"eyebrow","label":"Small heading"},{"type":"text","id":"heading","label":"Heading"},{"type":"richtext","id":"text","label":"Text"},{"type":"text","id":"button_label","label":"Button label"},{"type":"url","id":"button_link","label":"Button link (leave empty to scroll to the top)"},{"type":"checkbox","id":"blush","label":"Blush background","default":false}],"blocks":[{"type":"photo","name":"Photo","settings":[{"type":"image_picker","id":"image","label":"Image"},{"type":"text","id":"alt","label":"Image description"}]}],"max_blocks":12,"presets":[{"name":"Rose: photo gallery"}]}
+{% endschema %}

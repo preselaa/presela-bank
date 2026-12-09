@@ -1,15 +1,15 @@
 import { Component } from '@theme/component';
-import {
-  fetchConfig,
-  debounce,
-  onAnimationEnd,
-  prefersReducedMotion,
-  resetShimmer,
-  startViewTransition,
-} from '@theme/utilities';
+import { resetShimmer } from '@theme/utilities';
 import { morphSection, sectionRenderer } from '@theme/section-renderer';
 import { ThemeEvents, QuantitySelectorUpdateEvent, CartSectionRestoredEvent } from '@theme/events';
 import { cartPerformance } from '@theme/performance';
+import {
+  enqueueCartMutation,
+  getOrphanedProtectionUpdates,
+  getOrphanedRatFeeUpdates,
+  requestCart,
+  trackDrawerRender,
+} from '@theme/presela-cart-protection';
 import {
   createViewEventElement,
   CartErrorEvent,
@@ -47,13 +47,10 @@ export class CartItemsComponent extends createViewEventElement(Component) {
     return Array.from(CartItemsComponent.#pendingQuantityUpdates);
   }
 
-  #debouncedOnChange = debounce(
-    /** @param {Event} event */
-    (event) => {
-      if (event instanceof QuantitySelectorUpdateEvent) this.#onQuantityChange(event);
-    },
-    300
-  );
+  #handleQuantityChange = (event) => {
+    if (event instanceof QuantitySelectorUpdateEvent) this.#onQuantityChange(event);
+  };
+
   /** @type {Promise<any> | null} */
   #pendingCartFetch = null;
 
@@ -143,9 +140,11 @@ export class CartItemsComponent extends createViewEventElement(Component) {
 
   connectedCallback() {
     super.connectedCallback();
+    this.addEventListener('formdata', this.#preserveCartQuantityOrder);
+    this.addEventListener('click', this.#handleRemoveClick, true);
 
     document.addEventListener(StandardEvents.cartLinesUpdate, this.#handleCartUpdate);
-    document.addEventListener(ThemeEvents.quantitySelectorUpdate, this.#debouncedOnChange);
+    document.addEventListener(ThemeEvents.quantitySelectorUpdate, this.#handleQuantityChange);
     document.addEventListener(StandardEvents.cartDiscountUpdate, this.#handleDiscountUpdate);
     document.addEventListener(StandardEvents.cartNoteUpdate, this.#handleNoteUpdate);
     window.addEventListener('pageshow', this.#handlePageShow);
@@ -153,13 +152,33 @@ export class CartItemsComponent extends createViewEventElement(Component) {
 
   disconnectedCallback() {
     super.disconnectedCallback();
+    this.removeEventListener('formdata', this.#preserveCartQuantityOrder);
+    this.removeEventListener('click', this.#handleRemoveClick, true);
 
     document.removeEventListener(StandardEvents.cartLinesUpdate, this.#handleCartUpdate);
-    document.removeEventListener(ThemeEvents.quantitySelectorUpdate, this.#debouncedOnChange);
+    document.removeEventListener(ThemeEvents.quantitySelectorUpdate, this.#handleQuantityChange);
     document.removeEventListener(StandardEvents.cartDiscountUpdate, this.#handleDiscountUpdate);
     document.removeEventListener(StandardEvents.cartNoteUpdate, this.#handleNoteUpdate);
     window.removeEventListener('pageshow', this.#handlePageShow);
   }
+
+  /** @param {number} line */
+  #getCartRow(line) {
+    return this.refs.cartItemRows.find((row) => Number(row.dataset.lineIndex) === Number(line));
+  }
+
+  /** @param {FormDataEvent} event */
+  #preserveCartQuantityOrder = (event) => {
+    if (!this.isDrawer || !(event.target instanceof HTMLFormElement)) return;
+
+    // Drawer rows can be displayed in a different order from Shopify's cart lines.
+    const inputs = Array.from(event.target.querySelectorAll('input[name="updates[]"]:not(:disabled)'));
+    if (inputs.length !== event.formData.getAll('updates[]').length) return;
+
+    inputs.sort((a, b) => Number(a.dataset.cartLine) - Number(b.dataset.cartLine));
+    event.formData.delete('updates[]');
+    for (const input of inputs) event.formData.append('updates[]', input.value);
+  };
 
   /**
    * Re-renders the cart section when the page is restored from the back/forward cache.
@@ -221,78 +240,63 @@ export class CartItemsComponent extends createViewEventElement(Component) {
    * Handles QuantitySelectorUpdateEvent change event.
    * @param {QuantitySelectorUpdateEvent} event - The event.
    */
+  #handleRemoveClick = (event) => {
+    if (!(event.target instanceof Element)) return;
+    const button = event.target.closest('.cart-items__remove');
+    if (!button || !this.contains(button) || button.hidden || button.disabled) return;
+    const row = button.closest('.cart-items__table-row');
+    const lineKey = button.dataset.lineKey || row?.dataset.key || '';
+    if (!lineKey) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    this.removeLineByKey(lineKey);
+  };
+
   #onQuantityChange(event) {
     if (!(event.target instanceof Node) || !this.contains(event.target)) return;
 
     const { quantity, cartLine: line } = event.detail;
-
-    // Cart items require a line number
-    if (!line) return;
+    const rowFromTarget = event.target instanceof Element ? event.target.closest('tr[data-key]') : null;
+    const row = rowFromTarget || (line ? this.#getCartRow(line) : undefined);
+    const lineKey = row?.dataset.key || '';
+    if (!lineKey) return;
 
     if (quantity === 0) {
-      return this.onLineItemRemove(line);
+      return this.removeLineByKey(lineKey);
     }
 
     this.updateQuantity({
-      line,
+      line: Number(row.dataset.lineIndex) || line,
+      lineKey,
       quantity,
       action: 'change',
     });
-    const lineItemRow = this.refs.cartItemRows[line - 1];
 
-    if (!lineItemRow) return;
-
-    const textComponent = /** @type {TextComponent | undefined} */ (lineItemRow.querySelector('text-component'));
-    textComponent?.shimmer();
   }
 
   /**
    * Handles the line item removal.
    * @param {number} line - The line item index.
    */
-  onLineItemRemove(line) {
-    this.updateQuantity({
-      line,
+  async onLineItemRemove(line) {
+    const row = this.#getCartRow(line);
+    const lineKey = row?.dataset.key || '';
+    if (!lineKey) return;
+    return this.removeLineByKey(lineKey);
+  }
+
+  /**
+   * Removes one Shopify line by its stable key, after any quantity save already in flight.
+   * @param {string} lineKey
+   */
+  removeLineByKey(lineKey) {
+    if (!lineKey) return;
+    const row = this.refs.cartItemRows?.find((itemRow) => itemRow.dataset.key === lineKey);
+    return this.updateQuantity({
+      line: Number(row?.dataset.lineIndex) || 0,
+      lineKey,
       quantity: 0,
-      action: 'clear',
-    });
-
-    const cartItemRowToRemove = this.refs.cartItemRows[line - 1];
-
-    if (!cartItemRowToRemove) return;
-
-    const rowsToRemove = [
-      cartItemRowToRemove,
-      // Get all nested lines of the row to remove
-      ...this.refs.cartItemRows.filter((row) => row.dataset.parentKey === cartItemRowToRemove.dataset.key),
-    ];
-
-    // If the cart item row is the last row, optimistically trigger the cart empty state
-    const isEmptyCart = rowsToRemove.length == this.refs.cartItemRows.length;
-
-    const template = document.getElementById('empty-cart-template');
-    if (isEmptyCart && template instanceof HTMLTemplateElement) {
-      const clone = document.importNode(template.content, true);
-
-      startViewTransition(() => {
-        document.getElementById('cart-drawer-heading')?.remove();
-        this.replaceChildren(clone);
-      }, [this.isDrawer ? 'empty-cart-drawer' : 'empty-cart-page']);
-
-      return;
-    }
-
-    // Add class to the row to trigger the animation
-    rowsToRemove.forEach((row) => {
-      const remove = () => row.remove();
-
-      if (prefersReducedMotion()) return remove();
-
-      row.style.setProperty('--row-height', `${row.clientHeight}px`);
-      row.classList.add('removing');
-
-      // Remove the row after the animation ends
-      onAnimationEnd(row, remove);
+      action: 'change',
     });
   }
 
@@ -303,147 +307,141 @@ export class CartItemsComponent extends createViewEventElement(Component) {
    * @param {number} config.quantity - The quantity.
    * @param {string} config.action - The action.
    */
-  async updateQuantity(config) {
+  updateQuantity(config) {
+    if (this.classList.contains('cart-items-disabled')) return;
+    this.#disableCartItems();
+    const rowData = this.#getCartRow(config.line)?.dataset;
+    const lineSnapshot = rowData && { ...rowData };
+    let finish = (_value) => {};
+    /** @type {Promise<boolean>} */
+    const gate = new Promise((resolve) => {
+      finish = resolve;
+    });
+    CartItemsComponent.#pendingQuantityUpdates.add(gate);
+
+    return enqueueCartMutation(async () => {
+      let rejected = false;
+      try {
+        this._lastQuantityRejected = false;
+        await this.#applyQuantityUpdate(config, lineSnapshot);
+        rejected = this._lastQuantityRejected === true;
+      } catch (error) {
+        console.error('[cart-items] queued update failed:', error);
+        rejected = true;
+      } finally {
+        CartItemsComponent.#pendingQuantityUpdates.delete(gate);
+        finish(rejected);
+      }
+      return rejected;
+    });
+  }
+
+  /**
+   * @param {Object} config
+   * @param {number} config.line
+   * @param {number} config.quantity
+   * @param {string} config.action
+   * @param {string} [config.lineKey]
+   * @returns {Promise<void>}
+   */
+  async #changeLine(snapshot, lineId, quantity, sectionFields) {
+    const change = (id) => requestCart('cart/change.js', { id, quantity, ...sectionFields });
+    try {
+      return await change(lineId);
+    } catch (error) {
+      if (!snapshot || ![400, 404].includes(error.status) || !/valid id|line.*(not found|does not exist)/i.test(error.message)) {
+        throw error;
+      }
+
+      // Automatic discounts can replace a Shopify line key between renders.
+      const latest = await requestCart('cart.js');
+      const fingerprint = (properties) => JSON.stringify(
+        (Array.isArray(properties) ? [...properties] : Object.entries(properties || {})).sort()
+      );
+      const originalProperties = fingerprint(JSON.parse(snapshot.cartProperties || 'null'));
+      const matches = latest.items.filter((item) =>
+        String(item.variant_id) === snapshot.cartVariant &&
+        String(item.selling_plan_allocation?.selling_plan?.id ?? '') === snapshot.cartPlan &&
+        fingerprint(item.properties) === originalProperties
+      );
+      const exactMatches = matches.filter((item) =>
+        item.quantity === Number(snapshot.cartQuantity) &&
+        item.final_line_price === Number(snapshot.cartLineTotal)
+      );
+      const replacement = matches.length === 1 ? matches[0] : exactMatches.length === 1 ? exactMatches[0] : null;
+      if (!replacement || replacement.key === lineId) throw error;
+      return change(replacement.key);
+    }
+  }
+
+  async #applyQuantityUpdate(config, lineSnapshot) {
     const cartPerformaceUpdateMarker = cartPerformance.createStartingMarker(`${config.action}:user-action`);
     const deferredUpdatePromise = CartLinesUpdateEvent.createPromise();
     let rejected = false;
-    let completeQuantityUpdate = () => {};
-    /** @type {Promise<boolean>} */
-    const quantityUpdate = new Promise((resolve) => {
-      completeQuantityUpdate = () => resolve(rejected);
-    });
-    CartItemsComponent.#pendingQuantityUpdates.add(quantityUpdate);
-
+    let line;
     try {
-      this.#disableCartItems();
+      line = config.line;
+      const { quantity } = config;
+      const row = this.#getCartRow(line);
+      const lineId = config.lineKey || row?.dataset.key;
+      if (!lineId) throw new Error('That cart item is no longer available.');
 
-      const { line, quantity } = config;
-      const { cartTotal } = this.refs;
+      const sections = [...new Set(Array.from(document.querySelectorAll('cart-items-component[data-section-id]'),
+        (component) => component.dataset.sectionId))].filter(Boolean).slice(0, 5);
+      sections.forEach((sectionId) => sectionRenderer.abortRender(sectionId));
+      const sectionFields = { sections, sections_url: location.pathname };
 
-      const cartItemsComponents = document.querySelectorAll('cart-items-component');
-      const sectionsToUpdate = new Set([this.sectionId]);
-      for (const item of cartItemsComponents) {
-        if (item instanceof HTMLElement && item.dataset.sectionId) {
-          sectionsToUpdate.add(item.dataset.sectionId);
-        }
+      this.refs.cartTotal?.shimmer();
+      this.dispatchEvent(new CartLinesUpdateEvent({
+        action: quantity > 0 ? 'update' : 'remove',
+        context: 'cart',
+        lines: [{ id: lineId, quantity }],
+        promise: deferredUpdatePromise.promise,
+      }));
+
+      let cart = await this.#changeLine(lineSnapshot, lineId, quantity, sectionFields);
+      if (!Array.isArray(cart.items)) throw new Error('Shopify returned an invalid cart.');
+      const ratFeeUpdates = getOrphanedRatFeeUpdates(cart);
+      if (ratFeeUpdates) {
+        cart = await requestCart('cart/update.js', { updates: ratFeeUpdates, ...sectionFields });
       }
-
-      for (const sectionId of sectionsToUpdate) {
-        sectionRenderer.abortRender(sectionId);
+      const protectionUpdates = getOrphanedProtectionUpdates(cart);
+      if (protectionUpdates) {
+        cart = await requestCart('cart/update.js', { updates: protectionUpdates, ...sectionFields });
       }
-
-      const body = JSON.stringify({
-        line: line,
-        quantity: quantity,
-        sections: Array.from(sectionsToUpdate).join(','),
-        sections_url: window.location.pathname,
-      });
-
-      cartTotal?.shimmer();
-
-      const lineId = this.refs.cartItemRows[line - 1]?.dataset.key ?? '';
-      this.dispatchEvent(
-        new CartLinesUpdateEvent({
-          action: config.action === 'change' && quantity > 0 ? 'update' : 'remove',
-          context: 'cart',
-          lines: [{ id: lineId, quantity }],
-          promise: deferredUpdatePromise.promise,
-        })
-      );
-
-      const response = await fetch(`${Theme.routes.cart_change_url}`, fetchConfig('json', { body }));
-      const responseText = await response.text();
-      const parsedResponseText = JSON.parse(responseText);
 
       resetShimmer(this);
-
-      if (parsedResponseText.errors) {
-        this.#handleCartError(line, parsedResponseText);
-        rejected = true;
-        deferredUpdatePromise.reject(new Error(parsedResponseText.errors));
-        return;
-      }
-
-      const sections = /** @type {Record<string, string> | null | undefined} */ (parsedResponseText.sections);
-      const sectionHTML = sections?.[this.sectionId];
-      const parsedItemCount = Number(parsedResponseText.item_count);
-      let newCartItemCount = Number.isFinite(parsedItemCount) ? parsedItemCount : 0;
-
-      // Update data-cart-quantity for all matching variants
-      this.#updateQuantitySelectors(parsedResponseText);
-
-      if (!sectionHTML) {
-        deferredUpdatePromise.resolve({
-          cart: CartLinesUpdateEvent.createCartFromAjaxResponse(parsedResponseText),
-          detail: {
-            sections: sections ?? undefined,
-            items: parsedResponseText.items,
-            itemCount: newCartItemCount,
-            source: 'cart-items-component',
-            didError: false,
-          },
-        });
-
-        // While Check out waits, a failed edit keeps the typed quantity, so the resumed form post carries it.
-        const failedEdit = !response.ok && quantity > 0;
-        await this.#refreshCartSection({ shouldRender: () => !failedEdit || !CartItemsComponent.#checkoutHolds });
-        return;
-      }
-
-      const newSectionHTML = new DOMParser().parseFromString(sectionHTML, 'text/html');
-
-      // Grab the new cart item count from a hidden element
-      const newCartHiddenItemCount = newSectionHTML.querySelector('[ref="cartItemCount"]')?.textContent;
-      newCartItemCount = newCartHiddenItemCount ? parseInt(newCartHiddenItemCount, 10) : newCartItemCount;
-
+      this.#updateQuantitySelectors(cart);
+      await this.#renderCartUpdate(cart.sections?.[this.sectionId], cart);
       deferredUpdatePromise.resolve({
-        cart: CartLinesUpdateEvent.createCartFromAjaxResponse(parsedResponseText),
+        cart: CartLinesUpdateEvent.createCartFromAjaxResponse(cart),
         detail: {
-          sections: sections ?? undefined,
-          items: parsedResponseText.items,
-          itemCount: newCartItemCount,
+          items: cart.items,
+          itemCount: cart.item_count,
+          absoluteItemCount: cart.item_count,
+          cartTotal: cart.total_price,
+          sections: cart.sections,
           source: 'cart-items-component',
           didError: false,
         },
       });
-
-      sectionRenderer.abortRender(this.sectionId);
-      await morphSection(this.sectionId, sectionHTML, {
-        mode: this.isDrawer ? 'hydration' : 'full',
-      });
-
-      this.#updateCartQuantitySelectorButtonStates();
     } catch (error) {
-      console.error(error);
+      rejected = true;
+      resetShimmer(this);
+      await this.#refreshCartSection();
+      const message = error?.message || 'Failed to update cart';
       deferredUpdatePromise.reject(error);
-
-      this.dispatchEvent(
-        new CartErrorEvent({
-          error: error?.message || 'Failed to update cart',
-          code: 'SERVICE_UNAVAILABLE',
-        })
-      );
+      if (line && this.#getCartRow(line)) this.#handleCartError(line, { errors: message });
+      this.dispatchEvent(new CartErrorEvent({ error: message, code: 'SERVICE_UNAVAILABLE' }));
     } finally {
-      try {
-        this.#enableCartItems();
-        cartPerformance.measureFromMarker(cartPerformaceUpdateMarker);
-      } finally {
-        CartItemsComponent.#pendingQuantityUpdates.delete(quantityUpdate);
-        completeQuantityUpdate();
-      }
+      this.#enableCartItems();
+      cartPerformance.measureFromMarker(cartPerformaceUpdateMarker);
+      this._lastQuantityRejected = rejected;
     }
   }
 
   /**
-   * Check out waits for a pending quantity save. A quantity edit saves through Ajax after a short wait. A form post
-   * at the same time makes iOS Safari cancel the save, and the store answers the post with no page and no message.
-   * This flushes the wait, cancels the post, and awaits the save. A rejected quantity shows its error on the line
-   * (updateQuantity), and the buyer stays on the cart. Any other result resumes the post. A failed save keeps the
-   * typed quantity in its field (updateQuantity), so the store checks it on the post.
-   * The wait saves only the latest edit. With unsaved edits on two or more lines, the post goes at once, as before,
-   * so that it carries every typed quantity.
-   * While Check out waits, this cancels a new submit, so the wait resumes the post once. After a rejection, a keyboard
-   * submit gets the focus back in its field.
+   * Wait for any pending quantity saves before submitting checkout.
    * @param {SubmitEvent} event - The submit event on the cart form.
    */
   holdCheckoutForQuantitySave = async (event) => {
@@ -469,7 +467,6 @@ export class CartItemsComponent extends createViewEventElement(Component) {
         ? active
         : null;
     blurred?.blur();
-    this.#debouncedOnChange.flush();
 
     let pending = CartItemsComponent.pendingQuantityUpdates;
     if (!pending.length) return;
@@ -480,7 +477,6 @@ export class CartItemsComponent extends createViewEventElement(Component) {
     try {
       while (pending.length) {
         rejected = (await Promise.all(pending)).some(Boolean) || rejected;
-        this.#debouncedOnChange.flush();
         pending = CartItemsComponent.pendingQuantityUpdates;
       }
     } finally {
@@ -504,21 +500,16 @@ export class CartItemsComponent extends createViewEventElement(Component) {
    * @param {string} parsedResponseText.errors - The errors.
    */
   #handleCartError = (line, parsedResponseText) => {
-    const quantitySelector = this.refs.quantitySelectors[line - 1];
+    const quantitySelector = this.#getCartRow(line)?.querySelector('[ref="quantitySelectors[]"]');
     const quantityInput = quantitySelector?.querySelector('input');
 
-    if (!quantityInput) throw new Error('Quantity input not found');
-
-    quantityInput.value = quantityInput.defaultValue;
+    if (quantityInput) quantityInput.value = quantityInput.defaultValue;
 
     const cartItemError = this.refs[`cartItemError-${line}`];
     const cartItemErrorContainer = this.refs[`cartItemErrorContainer-${line}`];
 
-    if (!(cartItemError instanceof HTMLElement)) throw new Error('Cart item error not found');
-    if (!(cartItemErrorContainer instanceof HTMLElement)) throw new Error('Cart item error container not found');
-
-    cartItemError.textContent = parsedResponseText.errors;
-    cartItemErrorContainer.classList.remove('hidden');
+    if (cartItemError instanceof HTMLElement) cartItemError.textContent = parsedResponseText.errors;
+    if (cartItemErrorContainer instanceof HTMLElement) cartItemErrorContainer.classList.remove('hidden');
 
     this.dispatchEvent(
       new CartErrorEvent({
@@ -536,59 +527,48 @@ export class CartItemsComponent extends createViewEventElement(Component) {
   #handleCartUpdate = (event) => {
     if (event.target === this) return;
 
-    event.promise
-      ?.then(async ({ detail }) => {
-        const sections = detail?.sections;
-        const cartItemsHtml = sections?.[this.sectionId];
-        // Animate empty → non-empty in the drawer (possible in squeeze mode
-        // where the page is interactive alongside the open drawer). This also
-        // needs the response stylesheet because it adds the cart summary markup.
-        const wasEmptyCartDrawer = this.isDrawer && this.querySelector('[data-cart-drawer-empty]') !== null;
-        /** @type {'hydration' | 'full'} */
-        const mode = this.isDrawer ? 'hydration' : 'full';
-        const morphOptions = {
-          mode,
-          injectStylesheet: wasEmptyCartDrawer,
-        };
-
-        if (cartItemsHtml) {
-          sectionRenderer.abortRender(this.sectionId);
-          const existingKeys = new Set(this.refs.cartItemRows?.map((row) => row.dataset.key) ?? []);
-
-          if (wasEmptyCartDrawer) {
-            startViewTransition(() => {
-              morphSection(this.sectionId, cartItemsHtml, morphOptions);
-            }, ['fill-cart-drawer']);
-          } else {
-            await morphSection(this.sectionId, cartItemsHtml, morphOptions);
-          }
-
-          // Animate newly added rows (reverse of the remove animation).
-          if (!wasEmptyCartDrawer && !prefersReducedMotion()) {
-            for (const row of this.refs.cartItemRows ?? []) {
-              if (!existingKeys.has(row.dataset.key)) {
-                row.classList.add('adding');
-                onAnimationEnd(row, () => row.classList.remove('adding'));
-              }
-            }
-          }
-
-          // Update button states for all cart quantity selectors after morph
-          this.#updateCartQuantitySelectorButtonStates();
-        } else {
-          this.#refreshCartSection(morphOptions);
-        }
-      })
-      .catch((error) => {
-        if (error?.name !== 'AbortError') console.warn('[cart-items] Event promise rejected:', error);
-      });
+    const render = event.promise?.then(({ detail }) => this.#renderCartUpdate(detail?.sections?.[this.sectionId], {
+      items: detail?.items,
+      item_count: detail?.absoluteItemCount,
+      total_price: detail?.cartTotal,
+    }));
+    if (this.isDrawer && render) trackDrawerRender(event, render);
+    render?.catch((error) => {
+      if (error?.name !== 'AbortError') console.warn('[cart-items] Cart render failed:', error);
+    });
   };
+
+  async #renderCartUpdate(html, cart) {
+    const options = {
+      mode: this.isDrawer ? 'hydration' : 'full',
+      injectStylesheet: this.isDrawer && Boolean(this.querySelector('[data-cart-drawer-empty]')),
+    };
+    sectionRenderer.abortRender(this.sectionId);
+    if (html && this.isDrawer && Array.isArray(cart?.items)) {
+      const fragment = new DOMParser().parseFromString(html, 'text/html');
+      const snapshot = fragment.querySelector('[data-hydration-key="cart-drawer-inner"]')?.dataset;
+      const currentKeys = cart.items.map((item) => item.key).sort().join(' ');
+      const renderedKeys = snapshot?.cartKeys?.split(' ').sort().join(' ');
+      if (!snapshot || renderedKeys !== currentKeys ||
+          (Number.isInteger(cart.item_count) && Number(snapshot.cartCount) !== cart.item_count) ||
+          (Number.isInteger(cart.total_price) && Number(snapshot.cartTotal) !== cart.total_price)) {
+        html = undefined;
+      }
+    }
+    if (!html) {
+      await this.#refreshCartSection(options);
+      return;
+    }
+    await morphSection(this.sectionId, html, options);
+    this.#updateCartQuantitySelectorButtonStates();
+  }
 
   /**
    * Disables the cart items.
    */
   #disableCartItems() {
     this.classList.add('cart-items-disabled');
+    this.setAttribute('aria-busy', 'true');
   }
 
   /**
@@ -596,6 +576,7 @@ export class CartItemsComponent extends createViewEventElement(Component) {
    */
   #enableCartItems() {
     this.classList.remove('cart-items-disabled');
+    this.removeAttribute('aria-busy');
   }
 
   /**
@@ -647,6 +628,7 @@ export class CartItemsComponent extends createViewEventElement(Component) {
       const response = await fetch(`${Theme.routes.cart_url}.json`, {
         headers: { Accept: 'application/json' },
         credentials: 'same-origin',
+        cache: 'no-store',
       });
       if (!response.ok) throw new Error(`Failed to fetch cart: ${response.status} ${response.statusText}`);
       const data = await response.json();

@@ -1,0 +1,49 @@
+{{ 'presela-rose.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign layout = section.settings.layout | default: 'split'
+  assign points = section.blocks | where: 'type', 'point'
+  assign care = section.blocks | where: 'type', 'care'
+-%}
+<section class="ps-rose ps-rose-feature ps-rose-feature--{{ layout }}{% if section.settings.image_position == 'right' %} ps-rose-feature--right{% endif %}{% if section.settings.blush %} ps-rose--blush{% endif %}">
+  <div class="ps-rose__inner">
+    {% render 'presela-rose-head', s: section.settings %}
+    <div class="ps-rose-feature__layout">
+      <div class="ps-rose-feature__media">
+        <div class="ps-rose__media">{%- if section.settings.image == blank and section.settings.default_asset != blank -%}<img src="{{ section.settings.default_asset | asset_url }}" alt="{{ section.settings.heading | escape }}" loading="lazy">{%- else -%}{% render 'presela-rose-img', image: section.settings.image, alt: section.settings.heading, sizes: '(min-width: 750px) 50vw, 100vw' %}{%- endif -%}</div>
+      </div>
+      {%- if points.size > 0 -%}
+        <div class="ps-rose-feature__points" style="--cols: {{ points.size }}">
+          {%- for block in points -%}
+            {%- comment %}<locksmith:7be7>{% endcomment -%}
+              {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: block, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+            {%- comment %}</locksmith:7be7>{% endcomment -%}
+            <div class="ps-rose__point" {{ block.shopify_attributes }}>
+              {% if block.settings.icon != blank %}{{ block.settings.icon | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{% endif %}
+              {% if block.settings.heading != blank %}<h3>{{ block.settings.heading | escape }}</h3>{% endif %}
+              {% if block.settings.text != blank %}<p>{{ block.settings.text | escape }}</p>{% endif %}
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+    {%- if care.size > 0 -%}
+      <div class="ps-rose-care">
+        {%- if section.settings.care_heading != blank -%}<p class="ps-rose-care__title">{{ section.settings.care_heading | escape }}</p>{%- endif -%}
+        <ul class="ps-rose-care__list" style="--cols: {{ care.size }}">
+          {%- for block in care -%}
+            {%- comment %}<locksmith:6849>{% endcomment -%}
+              {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: block, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+            {%- comment %}</locksmith:6849>{% endcomment -%}
+            <li {{ block.shopify_attributes }}>
+              {%- render 'presela-rose-icon', name: block.settings.icon -%}
+              <span>{{ block.settings.label | escape }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{"name":"Rose: image with points","tag":"div","settings":[{"type":"select","id":"layout","label":"Layout","options":[{"value":"split","label":"Heading on top, image beside points"},{"value":"stacked","label":"Heading, large image, points in a row"}],"default":"split"},{"type":"image_picker","id":"image","label":"Image"},{"type":"text","id":"default_asset","label":"Built-in image file (used when no image is chosen)","info":"Leave as is, or pick an image above to replace it."},{"type":"select","id":"image_position","label":"Image position on desktop","options":[{"value":"left","label":"Left"},{"value":"right","label":"Right"}],"default":"left"},{"type":"text","id":"eyebrow","label":"Small heading"},{"type":"text","id":"heading","label":"Heading"},{"type":"richtext","id":"text","label":"Text"},{"type":"text","id":"care_heading","label":"Care tips heading","default":"Keep it beautiful"},{"type":"checkbox","id":"blush","label":"Blush background","default":false}],"blocks":[{"type":"point","name":"Point","settings":[{"type":"image_picker","id":"icon","label":"Icon (optional)"},{"type":"text","id":"heading","label":"Heading"},{"type":"text","id":"text","label":"Text"}]},{"type":"care","name":"Care tip","settings":[{"type":"select","id":"icon","label":"Icon","options":[{"value":"sun","label":"No direct sun"},{"value":"dry","label":"Keep dry"},{"value":"cover","label":"Cover on"},{"value":"heart","label":"Heart"},{"value":"none","label":"None"}],"default":"heart"},{"type":"text","id":"label","label":"Label"}]}],"max_blocks":9,"presets":[{"name":"Rose: image with points"}]}
+{% endschema %}

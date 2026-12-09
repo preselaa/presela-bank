@@ -1,0 +1,327 @@
+{% comment %} Sun-kissed-only, single-item color and size picker (Buy 1). {% endcomment %}
+{% assign sk_colors = product.options_with_values[0].values %}
+{% assign sk_sizes = product.options_with_values[1].values %}
+{% assign sk_first = product.selected_or_first_available_variant %}
+<presela-sunkissed-bundle class="sk-bundle" data-product-id="{{ product.id }}">
+  <fieldset class="sk-bundle__offers">
+    <legend class="visually-hidden">Choose color and size</legend>
+    <div class="sk-bundle__card is-active" data-sk-card data-count="1">
+      <button type="button" class="sk-bundle__head" data-sk-choose aria-pressed="true">
+        <span class="sk-bundle__radio" aria-hidden="true"></span>
+        <strong>Buy 1</strong>
+        <span class="sk-bundle__head-prices">
+          <span class="sk-bundle__head-price" data-sk-card-price>{{ sk_first.price | money }}</span>
+          <s class="sk-bundle__head-compare" data-sk-card-compare{% unless sk_first.compare_at_price > sk_first.price %} hidden{% endunless %}>{{ sk_first.compare_at_price | money }}</s>
+        </span>
+      </button>
+      <div class="sk-bundle__items" data-sk-items>
+        <div class="sk-bundle__item" data-sk-item>
+          <div class="sk-bundle__thumb">
+            {% assign sk_thumb = sk_first.featured_image | default: product.featured_image %}
+            {% if sk_thumb %}<img data-sk-thumb src="{{ sk_thumb | image_url: width: 200 }}" alt="{{ product.title | escape }}" width="72" height="72" loading="lazy">{% endif %}
+          </div>
+          <div class="sk-bundle__fields">
+            <div class="sk-bundle__field sk-bundle__field--color">
+              <span class="sk-bundle__label">Color:</span>
+              <button type="button" class="sk-bundle__color-toggle" data-sk-color-toggle aria-expanded="false">
+                <span class="sk-bundle__toggle-main"><img class="sk-bundle__toggle-swatch" data-sk-color-swatch alt="" hidden><span data-sk-color-label>Select color</span></span>
+                <span class="sk-bundle__caret" aria-hidden="true"></span>
+              </button>
+              <div class="sk-bundle__color-menu" data-sk-color-menu hidden>
+                {% for color in sk_colors %}
+                  {%- comment -%} Color photos live in theme assets (not the product gallery): assets/sunkissed-color-<color-handle>.jpg {%- endcomment -%}
+                  {% assign sk_cimg_file = 'sunkissed-color-' | append: color.name | handleize | append: '.jpg' %}
+                  {% assign sk_cimg_url = sk_cimg_file | asset_url %}
+                  <button type="button" data-sk-color="{{ color.name | escape }}" data-sk-color-img="{{ sk_cimg_url }}" class="sk-bundle__color-choice">
+                    <img class="sk-bundle__swatch" src="{{ sk_cimg_url }}" alt="" width="38" height="38" loading="lazy">
+                    <span>{{ color.name }}</span>
+                  </button>
+                {% endfor %}
+              </div>
+            </div>
+            <div class="sk-bundle__field sk-bundle__field--size">
+              <span class="sk-bundle__label">Size:</span>
+              <button type="button" class="sk-bundle__size-toggle" data-sk-size-toggle aria-expanded="false"><span data-sk-size-label>Select size</span><span class="sk-bundle__caret" aria-hidden="true"></span></button>
+              <div class="sk-bundle__size-menu" data-sk-size-menu hidden>
+                {% for size in sk_sizes %}
+                  <button type="button" data-sk-size-choice="{{ size.name | escape }}">{{ size.name }}</button>
+                {% endfor %}
+              </div>
+              <input type="hidden" data-sk-size value="">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </fieldset>
+  <p class="sk-bundle__error" data-sk-error role="alert" hidden>Please select a color and size.</p>
+  <script type="application/json" data-sk-variants>[{% for v in product.variants %}{"id":{{ v.id | json }},"color":{{ v.option1 | json }},"size":{{ v.option2 | json }},"available":{{ v.available | json }},"price":{{ v.price | json }},"compare":{{ v.compare_at_price | default: 0 | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+</presela-sunkissed-bundle>
+<!-- sk-guard-v6 -->
+<style>
+.sk-bundle{display:block;width:100%;color:#111}
+body:has(presela-sunkissed-bundle) presela-delivery-estimate.presela-delivery-estimate[data-eligible]:not([hidden]){margin:0!important}.sk-bundle *{box-sizing:border-box}
+.sk-bundle__offers{border:0;margin:0;padding:0;display:grid;gap:10px;min-width:0}
+.sk-bundle__card{border:1px solid #c8c8c8;background:#fafafa;position:relative;min-width:0}
+.sk-bundle__card.is-active{border:2px solid #111;background:white}
+.sk-bundle__head{width:100%;padding:14px 12px;border:0;background:transparent;display:flex;gap:12px;align-items:center;text-align:left;color:#111;cursor:pointer}
+.sk-bundle__head strong{font-size:18px;font-weight:800}
+.sk-bundle__head-prices{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}
+.sk-bundle__head-price{font-size:19px;font-weight:800;white-space:nowrap}
+.sk-bundle__head-compare{font-size:14px;color:#888;white-space:nowrap}.sk-bundle__head-compare[hidden]{display:none}
+.sk-bundle__radio{height:22px;width:22px;flex:none;border:2px solid #a1a1a1;border-radius:50%;display:grid;place-items:center}
+.is-active .sk-bundle__radio{border-color:#111}.is-active .sk-bundle__radio:after{content:"";width:12px;height:12px;background:#111;border-radius:50%}
+.sk-bundle__items{padding:0 14px 16px}.sk-bundle__items[hidden]{display:none}
+.sk-bundle__item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start}
+.sk-bundle__thumb img{display:block;width:64px;height:64px;object-fit:cover;border-radius:4px;margin-top:24px}
+.sk-bundle__fields{display:flex;flex-direction:column;gap:12px;min-width:0}
+.sk-bundle__field{display:flex;flex-direction:column;gap:5px;min-width:0;position:relative}
+.sk-bundle__field--size{width:150px;max-width:100%}
+.sk-bundle__label{font-size:14px;font-weight:750}
+.sk-bundle__color-toggle,.sk-bundle__size-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:46px;padding:0 10px;background:#fff;border:1px solid #aaa;border-radius:2px;color:#111;font-size:15px;min-width:0;touch-action:manipulation;cursor:pointer;text-align:left}
+.sk-bundle__color-toggle{min-height:54px;height:auto;padding:5px 10px;border:2px solid #111}
+.sk-bundle__toggle-main{display:flex;align-items:center;gap:10px;min-width:0}
+.sk-bundle__toggle-swatch{width:40px;height:40px;flex:none;object-fit:cover;border-radius:4px;border:1px solid #ddd}.sk-bundle__toggle-swatch[hidden]{display:none}
+.sk-bundle__color-toggle [data-sk-color-label],.sk-bundle__size-toggle [data-sk-size-label]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk-bundle__caret{flex:none;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid #111}
+.sk-bundle__color-menu,.sk-bundle__size-menu{position:absolute;z-index:30;top:100%;left:0;width:min(360px,85vw);max-height:280px;overflow-y:auto;background:white;border:1px solid #aaa;box-shadow:0 6px 18px #0002}
+.sk-bundle__size-menu{width:auto;min-width:120px}
+.sk-bundle__size-menu button{touch-action:manipulation;display:block;width:100%;padding:12px 16px;border:none;border-bottom:1px solid #eee;background:#fff;text-align:left;font-size:14px;cursor:pointer}
+.sk-bundle__size-menu button:hover{background:#f2f4f8}
+.sk-bundle__color-menu[hidden],.sk-bundle__size-menu[hidden]{display:none!important}
+.sk-bundle__color-choice{touch-action:manipulation;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 9px;background:#fff;border:0;border-bottom:1px solid #eee;color:#111;text-align:left;cursor:pointer;font-size:13px}
+.sk-bundle__color-choice:hover,.sk-bundle__color-choice:focus-visible{background:#f2f4f8}
+.sk-bundle__swatch{width:38px;height:38px;flex:none;object-fit:cover;border-radius:4px;border:1px solid #ddd;display:inline-block}
+.sk-bundle__swatch--blank{background:#e5e7eb}
+.sk-bundle__error{font-size:13px;color:#b12730;margin:8px 0}.sk-bundle__error[hidden]{display:none}
+.sk-bundle__shield{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,0.001);touch-action:manipulation}
+.sk-bundle.is-menu-open [data-sk-choose]{pointer-events:none}
+</style>
+<script>
+if(!customElements.get('presela-sunkissed-bundle')){
+  customElements.define('presela-sunkissed-bundle',class extends HTMLElement{
+    connectedCallback(){
+      if(this.initialized)return;this.initialized=true;
+      this.dataset.skGuard='v6';
+      this.variants=JSON.parse(this.querySelector('[data-sk-variants]').textContent);
+      this.form=this.closest('form');
+      this.cards=Array.from(this.querySelectorAll('[data-sk-card]'));
+      this._open=null;
+      this._swallowUntil=0;
+      this.shield=document.createElement('div');
+      this.shield.className='sk-bundle__shield';
+      this.shield.hidden=true;
+      this.shield.setAttribute('data-sk-guard','v3');
+      document.body.appendChild(this.shield);
+      const guard=(e)=>{
+        const swallowing=Date.now()<this._swallowUntil;
+        if(!this._open&&!swallowing)return;
+        const t=e.target;
+        if(this._open&&this._open.menu.contains(t))return;
+        if(!swallowing&&t.closest&&t.closest('[data-sk-color-toggle],[data-sk-size-toggle]'))return;
+        if(e.cancelable)e.preventDefault();
+        e.stopPropagation();
+        if(this._open)this.closeMenus(true);
+      };
+      ['pointerdown','pointerup','touchstart','touchend','mousedown','mouseup','click'].forEach(type=>{
+        document.addEventListener(type,guard,true);
+      });
+      this.cards.forEach(card=>card.querySelector('[data-sk-choose]').addEventListener('click',()=>{
+        if(Date.now()<this._swallowUntil||this._open)return;
+        this.selectCard(card);
+      }));
+      this.querySelectorAll('[data-sk-color-toggle]').forEach(btn=>{
+        btn.addEventListener('click',(e)=>{
+          e.preventDefault();
+          e.stopPropagation();
+          const wasOpen=this._open&&this._open.toggle===btn;
+          const menu=wasOpen?this._open.menu:btn.parentElement.querySelector('[data-sk-color-menu]');
+          this.closeMenus(false);
+          if(!wasOpen&&menu)this.openMenu(menu,btn,false);
+        });
+      });
+      this.querySelectorAll('.sk-bundle__color-choice').forEach(btn=>{
+        const pick=(e)=>{
+          e.preventDefault();
+          e.stopPropagation();
+          const field=(this._open&&this._open.home)||btn.closest('.sk-bundle__field');
+          const colorName=btn.getAttribute('data-sk-color');
+          if(field){
+            field.setAttribute('data-color',colorName);
+            const label=field.querySelector('[data-sk-color-label]');
+            if(label)label.textContent=colorName;
+            const img=btn.getAttribute('data-sk-color-img');
+            const sw=field.querySelector('[data-sk-color-swatch]');
+            if(sw){if(img){sw.src=img;sw.hidden=false}else{sw.hidden=true}}
+            const thumb=field.closest('[data-sk-item]')?.querySelector('[data-sk-thumb]');
+            if(thumb&&img)thumb.src=img;
+          }
+          // Close with a short hold: the shield swallows any trailing touch/click iOS
+          // dispatches after the menu disappears, so it cannot land on "Buy 2/3" underneath.
+          this.closeMenus(true);
+          this.sync();
+        };
+        // Pick on click only. Picking on pointerup closed the menu before iOS fired its
+        // click, so that click fell through to whatever sat under the menu.
+        btn.addEventListener('click',pick);
+      });
+      this.querySelectorAll('[data-sk-size-toggle]').forEach(btn=>{
+        btn.addEventListener('click',(e)=>{
+          e.preventDefault();
+          e.stopPropagation();
+          const wasOpen=this._open&&this._open.toggle===btn;
+          const menu=wasOpen?this._open.menu:btn.parentElement.querySelector('[data-sk-size-menu]');
+          this.closeMenus(false);
+          if(!wasOpen&&menu)this.openMenu(menu,btn,true);
+        });
+      });
+      this.querySelectorAll('[data-sk-size-choice]').forEach(btn=>{
+        const pick=(e)=>{
+          e.preventDefault();
+          e.stopPropagation();
+          const field=(this._open&&this._open.home)||btn.closest('.sk-bundle__field');
+          const size=btn.getAttribute('data-sk-size-choice');
+          if(field){
+            const input=field.querySelector('[data-sk-size]');
+            const label=field.querySelector('[data-sk-size-label]');
+            if(input)input.value=size;
+            if(label)label.textContent=size;
+          }
+          // Close with a short hold: the shield swallows any trailing touch/click iOS
+          // dispatches after the menu disappears, so it cannot land on "Buy 2/3" underneath.
+          this.closeMenus(true);
+          this.sync();
+        };
+        // Pick on click only. Picking on pointerup closed the menu before iOS fired its
+        // click, so that click fell through to whatever sat under the menu.
+        btn.addEventListener('click',pick);
+      });
+      this.selectCard(this.cards[0]);
+    }
+    openMenu(menu,toggle,isSize){
+      clearTimeout(this._holdTimer);
+      this._swallowUntil=0;
+      const home=menu.parentElement;
+      const rect=toggle.getBoundingClientRect();
+      const card=toggle.closest('[data-sk-card]');
+      const cardRect=card?card.getBoundingClientRect():rect;
+      const width=isSize?Math.max(rect.width,120):Math.max(cardRect.width,Math.min(window.innerWidth-16,440));
+      let left=isSize?rect.right-width:Math.max(8,cardRect.left);
+      if(left+width>window.innerWidth-8)left=Math.max(8,window.innerWidth-width-8);
+      this.classList.add('is-menu-open');
+      this.shield.hidden=false;
+      menu.hidden=false;
+      document.body.appendChild(menu);
+      menu.style.position='fixed';
+      menu.style.zIndex='2147483001';
+      menu.style.top=Math.round(rect.bottom+4)+'px';
+      menu.style.left=Math.round(left)+'px';
+      menu.style.width=Math.round(width)+'px';
+      menu.style.maxHeight='min(280px,60vh)';
+      toggle.setAttribute('aria-expanded','true');
+      this._open={menu,toggle,home};
+    }
+    closeMenus(hold){
+      if(this._open){
+        const {menu,toggle,home}=this._open;
+        menu.hidden=true;
+        menu.style.position='';
+        menu.style.zIndex='';
+        menu.style.top='';
+        menu.style.left='';
+        menu.style.width='';
+        menu.style.maxHeight='';
+        if(home&&menu.parentElement!==home)home.appendChild(menu);
+        toggle.setAttribute('aria-expanded','false');
+        this._open=null;
+      }
+      this.querySelectorAll('[data-sk-color-menu],[data-sk-size-menu]').forEach(m=>{if(!m.hidden)m.hidden=true});
+      this.querySelectorAll('[data-sk-color-toggle],[data-sk-size-toggle]').forEach(b=>b.setAttribute('aria-expanded','false'));
+      this.classList.remove('is-menu-open');
+      clearTimeout(this._holdTimer);
+      const HOLD=400;
+      if(hold){
+        this._swallowUntil=Date.now()+HOLD;
+        this.classList.add('is-menu-open');
+        this.shield.hidden=false;
+        this._holdTimer=setTimeout(()=>{
+          this._swallowUntil=0;
+          this.classList.remove('is-menu-open');
+          if(this.shield)this.shield.hidden=true;
+        },HOLD);
+      }else{
+        this._swallowUntil=0;
+        if(this.shield)this.shield.hidden=true;
+      }
+    }
+    selectCard(card){
+      this.closeMenus(false);
+      this.cards.forEach(c=>{
+        const active=c===card;
+        c.classList.toggle('is-active',active);
+        c.querySelector('[data-sk-choose]').setAttribute('aria-pressed',String(active));
+        c.querySelector('[data-sk-items]').hidden=!active;
+      });
+      this.updatePrice(card);
+      this.sync();
+    }
+    money(cents){return '$'+(cents/100).toFixed(2)}
+    currentVariant(){
+      const card=this.cards.find(c=>c.classList.contains('is-active'))||this.cards[0];
+      const item=card?.querySelector('[data-sk-item]');
+      const color=item?.querySelector('.sk-bundle__field--color')?.getAttribute('data-color');
+      const size=item?.querySelector('[data-sk-size]')?.value;
+      return this.variants.find(v=>v.color===color&&v.size===size)
+        ||this.variants.find(v=>v.color===color&&v.available!==false)
+        ||this.variants.find(v=>v.available!==false)
+        ||this.variants[0];
+    }
+    updatePrice(card){
+      const v=this.currentVariant();
+      if(!v)return;
+      const count=parseInt(card?.dataset.count,10)||1;
+      const total=v.price*count;
+      const compare=(v.compare>v.price)?v.compare*count:0;
+      const save=compare?Math.round((1-total/compare)*100):0;
+      const set=(sel,text,show)=>document.querySelectorAll(sel).forEach(el=>{el.textContent=text;if(show!==undefined)el.hidden=!show});
+      set('[data-sk-card-price]',this.money(total));
+      set('[data-sk-card-compare]',compare?this.money(compare):'',Boolean(compare));
+      set('[data-sk-top-now]',this.money(total));
+      set('[data-sk-top-compare]',compare?this.money(compare):'',Boolean(compare));
+      set('[data-sk-top-save]','SAVE '+save+'%',Boolean(compare));
+    }
+    getItems(){
+      const card=this.cards.find(c=>c.classList.contains('is-active'));
+      if(!card)return null;
+      const items=[];
+      for(const item of card.querySelectorAll('[data-sk-item]')){
+        const color=item.querySelector('.sk-bundle__field--color')?.getAttribute('data-color');
+        const size=item.querySelector('[data-sk-size]')?.value;
+        if(!color||!size)return null;
+        const variant=this.variants.find(v=>v.color===color&&v.size===size&&v.available!==false);
+        if(!variant)return null;
+        const existing=items.find(v=>String(v.id)===String(variant.id));
+        if(existing)existing.quantity++;
+        else items.push({id:variant.id,quantity:1});
+      }
+      return items;
+    }
+    validate(){
+      const items=this.getItems();
+      const error=this.querySelector('[data-sk-error]');
+      if(error)error.hidden=Boolean(items&&items.length);
+      return items;
+    }
+    sync(){
+      this.updatePrice(this.cards.find(c=>c.classList.contains('is-active')));
+      const items=this.getItems();
+      const error=this.querySelector('[data-sk-error]');
+      if(items&&items.length){
+        if(error)error.hidden=true;
+        const input=this.form?.querySelector('input[name="id"]');
+        if(input)input.value=items[0].id;
+      }
+    }
+  });
+}
+</script>

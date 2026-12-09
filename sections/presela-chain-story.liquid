@@ -1,0 +1,38 @@
+{% if section.settings.heading != blank %}
+  <section class="presela-chain-story{% if section.settings.reverse %} presela-chain-story--reverse{% endif %}" aria-labelledby="ChainStory-{{ section.id }}">
+    {% if section.settings.image != blank %}
+      {{ section.settings.image | image_url: width: 1100 | image_tag: widths: '360, 540, 760, 960, 1100', sizes: '(min-width: 750px) 46vw, 92vw', loading: 'lazy', class: 'presela-chain-story__image' }}
+    {% endif %}
+    <div class="presela-chain-story__copy">
+      <h2 id="ChainStory-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      {{ section.settings.copy }}
+    </div>
+  </section>
+{% endif %}
+
+{% stylesheet %}
+  .presela-chain-story{width:min(92%, 69rem);margin:clamp(2.75rem, 7vw, 5rem) auto;display:grid;gap:1.5rem;align-items:center}
+  .presela-chain-story__image{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:3px}
+  .presela-chain-story__copy{text-align:center;max-width:30rem;margin:auto;padding:0 1rem}
+  .presela-chain-story__copy h2{margin:0 0 .75rem;color:#19376a;font-size:clamp(1.5rem, 3.4vw, 2.45rem);line-height:1.12}
+  .presela-chain-story__copy p{margin:0;line-height:1.65}
+  @media(min-width:750px){
+    .presela-chain-story{grid-template-columns:repeat(2, minmax(0, 1fr));gap:clamp(2rem, 5vw, 5rem)}
+    .presela-chain-story--reverse .presela-chain-story__image{grid-column:2;grid-row:1}
+    .presela-chain-story--reverse .presela-chain-story__copy{grid-column:1;grid-row:1}
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Cross Chain feature",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "richtext", "id": "copy", "label": "Text" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "checkbox", "id": "reverse", "label": "Image on right on desktop", "default": false }
+  ],
+  "presets": [{ "name": "Cross Chain feature" }]
+}
+{% endschema %}

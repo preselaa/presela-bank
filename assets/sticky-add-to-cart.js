@@ -45,8 +45,8 @@ class StickyAddToCartComponent extends Component {
   /** @type {IntersectionObserver | null} */
   #buyButtonsIntersectionObserver = null;
 
-  /** @type {IntersectionObserver | null} */
-  #mainBottomObserver = null;
+  /** @type {number | null} */
+  #scrollFrame = null;
 
   /** @type {number | undefined} */
   #resetTimeout;
@@ -66,11 +66,9 @@ class StickyAddToCartComponent extends Component {
   /** @type {number} */
   #currentQuantity = 1;
 
-  /** @type {boolean} */
-  #hiddenByBottom = false;
-
   connectedCallback() {
     super.connectedCallback();
+    this.#abortController = new AbortController();
 
     this.#setupIntersectionObserver();
 
@@ -84,20 +82,17 @@ class StickyAddToCartComponent extends Component {
 
     this.#getInitialQuantity();
 
-    // IntersectionObserver callbacks gate visibility on #isChatActive(), but
-    // if the shopper scrolls before the Inbox bundle has upgraded
-    // <shopify-chat>, the bar shows and nothing re-runs that check. Hide it
-    // once the element is defined so the bar doesn't overlap the chat UI.
-    customElements.whenDefined('shopify-chat').then(() => {
-      if (signal.aborted) return;
-      if (this.#isStuck && this.#isChatActive()) this.#hideStickyBar();
-    });
+    window.addEventListener('scroll', this.#scheduleStickyUpdate, { passive: true, signal });
+    window.addEventListener('resize', this.#scheduleStickyUpdate, { signal });
+    window.addEventListener('pageshow', this.#updateStickyBar, { signal });
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
     this.#buyButtonsIntersectionObserver?.disconnect();
-    this.#mainBottomObserver?.disconnect();
+    if (this.#scrollFrame !== null) cancelAnimationFrame(this.#scrollFrame);
+    this.#scrollFrame = null;
+    this.#targetAddToCartButton = null;
     this.#abortController.abort();
     if (this.#animationTimeout) {
       clearTimeout(this.#animationTimeout);
@@ -111,70 +106,79 @@ class StickyAddToCartComponent extends Component {
     const productForm = this.#getProductForm();
     if (!productForm) return;
 
-    const buyButtonsBlock = productForm.closest('.buy-buttons-block');
-    if (!buyButtonsBlock) return;
+    this.#buyButtonsIntersectionObserver = new IntersectionObserver(this.#updateStickyBar);
+    this.#observeAddToCartButton(productForm);
+  }
 
-    // In themes migrated from 2.0, the footer element doesn't exist
-    const footer = document.querySelector('footer') ?? document.querySelector('[class*="footer-group"]');
-    if (!footer) return;
-
-    // Observer for buy buttons visibility
-    this.#buyButtonsIntersectionObserver = new IntersectionObserver((entries) => {
-      const [entry] = entries;
-      if (!entry) return;
-
-      // Only show sticky bar if buy buttons have been scrolled past (above viewport)
-      if (!entry.isIntersecting && !this.#isStuck) {
-        // Check if the element is above the viewport (scrolled past) or below (not yet reached)
-        const rect = entry.target.getBoundingClientRect();
-        if (rect.bottom < 0 || rect.top < 0) {
-          if (this.#isChatActive()) return;
-          this.#showStickyBar();
-        }
-        // If rect.top >= 0, element is below viewport - don't show sticky bar yet
-      } else if (entry.isIntersecting && this.#isStuck) {
-        this.#hiddenByBottom = false;
-        this.#hideStickyBar();
-      }
+  #scheduleStickyUpdate = () => {
+    if (this.#scrollFrame !== null) return;
+    this.#scrollFrame = requestAnimationFrame(() => {
+      this.#scrollFrame = null;
+      this.#updateStickyBar();
     });
+  };
 
-    // Observer for footer visibility - hides sticky bar at page bottom
-    this.#mainBottomObserver = new IntersectionObserver(
-      (entries) => {
-        const [entry] = entries;
-        if (!entry) return;
+  /** @param {HTMLElement} productForm */
+  #observeAddToCartButton(productForm) {
+    const button = productForm.querySelector('[ref="addToCartButton"]');
+    if (button === this.#targetAddToCartButton) return;
 
-        if (entry.isIntersecting && this.#isStuck) {
-          this.#hiddenByBottom = true;
-          this.#hideStickyBar();
-        } else if (!entry.isIntersecting && this.#hiddenByBottom) {
-          // Footer out of view - check if we should show sticky bar again
-          const rect = buyButtonsBlock.getBoundingClientRect();
-          // Only show if buy buttons are above the viewport (scrolled past)
-          if (rect.bottom < 0 || rect.top < 0) {
-            this.#hiddenByBottom = false;
-            if (!this.#isChatActive()) {
-              this.#showStickyBar();
-            }
-          }
-        }
-      },
-      {
-        rootMargin: '200px 0px 0px 0px',
-      }
+    if (this.#targetAddToCartButton) {
+      this.#buyButtonsIntersectionObserver?.unobserve(this.#targetAddToCartButton);
+    }
+    this.#targetAddToCartButton = button;
+
+    if (button) {
+      this.#buyButtonsIntersectionObserver?.observe(button);
+    }
+    this.#updateStickyBar();
+  }
+
+  #updateStickyBar = () => {
+    const button = this.#targetAddToCartButton;
+    const shouldShow = Boolean(
+      button?.isConnected && button.getBoundingClientRect().bottom <= 0
     );
 
-    this.#buyButtonsIntersectionObserver.observe(buyButtonsBlock);
-    this.#mainBottomObserver.observe(footer);
-    this.#targetAddToCartButton = productForm.querySelector('[ref="addToCartButton"]');
-  }
+    if (shouldShow === this.#isStuck) return;
+    if (shouldShow) {
+      this.#showStickyBar();
+    } else {
+      this.#hideStickyBar();
+    }
+  };
 
   // Public action handlers
   /**
    * Handles the add to cart button click in the sticky bar
    */
   handleAddToCartClick = async () => {
-    if (!this.#targetAddToCartButton) return;
+    if (this.hasAttribute("data-plush-scroll-to-options")) {
+      const options = this.closest(".shopify-section")?.querySelector("#presela-purchase-options");
+      options?.scrollIntoView({ behavior: "smooth", block: "center" });
+      options?.querySelector("[data-plush-variant][aria-pressed=true]")?.focus({ preventScroll: true });
+      return;
+    }
+    if (document.querySelector('presela-sunkissed-bundle')) {
+      // Sun-kissed needs a color and size first, so take shoppers up to the picker instead of adding.
+      const section = this.closest('.shopify-section');
+      const picker = section?.querySelector('presela-sunkissed-bundle') || document.querySelector('presela-sunkissed-bundle');
+      if (picker) {
+        picker.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+    }
+    if (this.dataset.productHandle === 'oval-pendant-necklace') {
+      const section = this.closest('.shopify-section');
+      const purchaseOptions = section?.querySelector('presela-necklace-bundle');
+      if (purchaseOptions) {
+        purchaseOptions.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const selectedOffer = purchaseOptions.querySelector('[data-necklace-qty][aria-pressed="true"]');
+        selectedOffer?.focus({ preventScroll: true });
+        return;
+      }
+    }
+    if (!this.#targetAddToCartButton) return
     this.#targetAddToCartButton.dataset.puppet = 'true';
     this.#targetAddToCartButton.click();
     const cartIcon = document.querySelector('.header-actions__cart-icon');
@@ -248,11 +252,9 @@ class StickyAddToCartComponent extends Component {
           this.dataset.currentVariantId = variant.id;
         }
 
-        // Re-cache the target add to cart button after morphing
+        // Observe the replacement button if the variant update changed the form.
         const productForm = this.#getProductForm();
-        if (productForm) {
-          this.#targetAddToCartButton = productForm.querySelector('[ref="addToCartButton"]');
-        }
+        if (productForm) this.#observeAddToCartButton(productForm);
 
         if (variant == null) {
           this.#handleVariantUnavailable();
@@ -335,24 +337,6 @@ class StickyAddToCartComponent extends Component {
   }
 
   // Helper methods
-  /**
-   * Checks whether the Shopify Chat is active on the page.
-   * When active, the sticky bar must stay hidden to avoid overlapping the chat UI.
-   *
-   * <shopify-chat> is rendered unconditionally by chat-drawer.liquid, but
-   * the "Ask anything" button only paints once the Inbox app has installed
-   * and upgraded the element. Gate on the registration of the custom element
-   * (the same signal chat-drawer.liquid uses via customElements.whenDefined)
-   * so the inert placeholder on shops without Inbox doesn't suppress the
-   * sticky bar.
-   *
-   * @returns {boolean}
-   */
-  #isChatActive() {
-    if (!customElements.get('shopify-chat')) return false;
-    return Boolean(document.querySelector('shopify-chat'));
-  }
-
   /**
    * Gets the product form element
    * @returns {HTMLElement | null}

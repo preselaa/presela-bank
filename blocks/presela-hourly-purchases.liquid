@@ -1,0 +1,39 @@
+{% liquid
+  assign count = block.settings.count | append: '' | strip
+  assign count_number = count | plus: 0
+%}
+<div class="ps-hourly" {{ block.shopify_attributes }}>
+  {% if count != blank and count_number > 0 %}
+    <span class="ps-hourly-dot" aria-hidden="true"></span>
+    <strong>{{ count_number }} {% if count_number == 1 %}{{ block.settings.singular_text | escape }}{% else %}{{ block.settings.plural_text | escape }}{% endif %}</strong>
+  {% else %}
+    {% if block.settings.stock_text != blank %}
+      <span class="ps-hourly-stock"><i class="ps-hourly-stock-dot" aria-hidden="true"></i>{{ block.settings.stock_text | escape }}</span>
+    {% endif %}
+    {% render 'presela-dispatch-label', text: block.settings.dispatch_text %}
+  {% endif %}
+</div>
+{% stylesheet %}
+  .ps-hourly { display:flex; width:100%; justify-content:center; align-items:center; gap:7px; color:#19376a; text-align:center; font-size:13px; line-height:1.4; }
+  .ps-hourly strong { font-weight:700; }
+  .ps-hourly { flex-wrap:wrap; column-gap:14px; }
+  .ps-hourly-stock, .ps-hourly .presela-dispatch-label { display:inline-flex; align-items:center; gap:6px; }
+  .ps-hourly-stock-dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:#3aa757; }
+  .ps-hourly-dot { position:relative; display:inline-block; width:8px; height:8px; background:#d84b47; border-radius:50%; flex:none; }
+  .ps-hourly-dot::after { content:""; position:absolute; inset:-4px; border:2px solid #d84b47; border-radius:50%; animation:ps-hourly-pulse2 1.8s ease-out infinite; }
+  @keyframes ps-hourly-pulse2 { 0% { transform:scale(.5); opacity:.7; } 75%,100% { transform:scale(1.5); opacity:0; } }
+  @media (prefers-reduced-motion:reduce) { .ps-hourly-dot::after { animation:none; opacity:0; } }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Hourly purchases",
+  "settings": [
+        {"type":"text","id":"count","label":"Number bought in the last hour","default":"27","info":"Type any number. Leave blank to show the in-stock and shipping message instead."},
+    {"type":"text","id":"singular_text","label":"Text after 1","default":"person bought this in the last hour"},
+    {"type":"text","id":"plural_text","label":"Text after 2+","default":"people bought this in the last hour"},
+    {"type":"text","id":"stock_text","label":"Fallback in-stock label","default":"In stock"},
+    {"type":"text","id":"dispatch_text","label":"Fallback shipping message","default":"Ships within 24 hours"}
+  ],
+  "presets":[{"name":"Hourly purchases"}]
+}
+{% endschema %}

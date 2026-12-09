@@ -19,17 +19,6 @@
     );
   }
 {% endjavascript %}
-{% liquid
-  assign ps_show_collection = false
-  if collection.handle != "vip-collection"
-    assign ps_show_collection = true
-  elsif customer and customer.tags contains "presela-vip-active"
-    assign ps_show_collection = true
-  endif
-%}
-{% if collection.handle == "vip-collection" %}
-  {% render 'presela-vip-dashboard' %}
-{% elsif ps_show_collection %}
 
 {% comment %} We always render this full-width, as the child blocks have width: page/full settings {% endcomment %}
 {% liquid
@@ -70,11 +59,13 @@
 
       {% paginate collection.products by products_per_page %}
         {% capture children %}
-          {% for product in collection.products %}
-            {% if product.tags contains 'presela-vip-only' or product.tags contains 'vip-only' %}{% continue %}{% endif %}
+          {%- comment %}<locksmith:413d>{% endcomment -%}
+            {%- assign locksmith_66ed_forloop__size = 0 %}{% for product in collection.products %}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, subject_parent: collection, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_66ed_forloop__size = locksmith_66ed_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_66ed_forloop__index = nil -%}
+          {%- comment %}</locksmith:413d>{% endcomment -%}
+          {% for product in collection.products %}{%- comment %}<locksmith:a531>{% endcomment -%}{%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, subject_parent: collection, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_66ed_forloop__index == nil %}{% assign locksmith_66ed_forloop__index = 1 %}{% assign locksmith_66ed_forloop__index0 = 0 %}{% else %}{% assign locksmith_66ed_forloop__index = locksmith_66ed_forloop__index | plus: 1 %}{% assign locksmith_66ed_forloop__index0 = locksmith_66ed_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_66ed_forloop__index == 1 %}{% assign locksmith_66ed_forloop__first = true %}{% else %}{% assign locksmith_66ed_forloop__first = false %}{% endif %}{% if locksmith_66ed_forloop__index == locksmith_66ed_forloop__size %}{% assign locksmith_66ed_forloop__last = true %}{% else %}{% assign locksmith_66ed_forloop__last = false %}{% endif %}{% assign locksmith_66ed_forloop__rindex = locksmith_66ed_forloop__size | minus: locksmith_66ed_forloop__index | minus: 1 %}{% assign locksmith_66ed_forloop__rindex0 = locksmith_66ed_forloop__size | minus: locksmith_66ed_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}{%- comment %}</locksmith:a531>{% endcomment -%}{% if product.handle == 'shipping-protection' %}{% continue %}{% endif %}
             <li
               id="{{ section.id }}-{{ product.id }}"
-              class="product-grid__item product-grid__item--{{ forloop.index0 }}"
+              class="product-grid__item product-grid__item--{{ locksmith_66ed_forloop__index0 }}"
               data-page="{{ paginate.current_page }}"
               data-product-id="{{ product.id }}"
               ref="cards[]"
@@ -101,7 +92,6 @@
   </results-list>
 </collection-component>
 
-{% endif %}
 {% schema %}
 {
   "name": "t:names.collection_container",

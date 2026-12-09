@@ -1,0 +1,20 @@
+{{ 'presela-rose.css' | asset_url | stylesheet_tag }}
+<section class="ps-rose ps-rose-choice{% if section.settings.blush %} ps-rose--blush{% endif %}">
+  <div class="ps-rose__inner">
+    {% render 'presela-rose-head', s: section.settings %}
+    <div class="ps-rose__media ps-rose-choice__hero">{% render 'presela-rose-img', image: section.settings.image, alt: section.settings.heading, sizes: '(min-width: 750px) 780px, 100vw', ph: 'lifestyle-2' %}</div>
+    <div class="ps-rose__grid" style="--cols: {{ section.blocks.size | at_least: 1 }}">
+      {% for block in section.blocks %}
+        <div {{ block.shopify_attributes }}>
+          {% if block.settings.link != blank %}<a href="{{ block.settings.link }}" class="ps-rose__label" style="margin:0">{% endif %}
+          <div class="ps-rose__media">{% render 'presela-rose-img', image: block.settings.image, alt: block.settings.label, ph: 'product-2' %}</div>
+          {% if block.settings.link != blank %}</a>{% endif %}
+          {% if block.settings.label != blank %}<span class="ps-rose__label">{{ block.settings.label | escape }}</span>{% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"Rose: gift choices","tag":"div","settings":[{"type":"text","id":"eyebrow","label":"Small heading"},{"type":"text","id":"heading","label":"Heading"},{"type":"richtext","id":"text","label":"Text"},{"type":"image_picker","id":"image","label":"Main image"},{"type":"checkbox","id":"blush","label":"Blush background","default":false}],"blocks":[{"type":"option","name":"Choice","settings":[{"type":"image_picker","id":"image","label":"Image"},{"type":"text","id":"label","label":"Label"},{"type":"url","id":"link","label":"Link (optional)"}]}],"max_blocks":4,"presets":[{"name":"Rose: gift choices"}]}
+{% endschema %}

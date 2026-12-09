@@ -8,40 +8,41 @@
 {% render 'text-component-shimmer-styles' %}
 {% render 'cart-typography-styles' %}
 
+{% if section_id == 'cart-drawer-section' %}{% render 'presela-shipping-protection' %}{% endif %}
 <div class="cart-totals">
   {% # We need to keep this node in place to allow morphing to work properly # %}
-  <div class="cart-totals__original-container cart-primary-typography">
-    {%- if cart.cart_level_discount_applications.size > 0 -%}
-      <span class="cart-totals__item cart-totals__original">
-        <span class="cart-totals__original-label">{{ 'content.cart_subtotal' | t }}</span>
-        <span
-          class="cart-totals__original-value cart-secondary-typography"
-          data-testid="cart-subtotal-value"
-        >
-          <bdi>{{- cart.items_subtotal_price | money -}}</bdi>
-        </span>
-      </span>
-      <ul
-        class="cart-discounts"
-        role="list"
-        aria-label="{{ 'content.discounts' | t }}"
-      >
-        {%- for discount in cart.cart_level_discount_applications -%}
-          <li class="cart-discounts__item">
-            <span class="cart-discounts__label">
-              {{- 'icon-discount.svg' | inline_asset_content -}}
-              <bdi>{{ discount.title | escape }}</bdi>
-            </span>
-            <span class="cart-discounts__value cart-secondary-typography"
-              ><bdi>-{{ discount.total_allocated_amount | money }}</bdi>
-            </span>
-          </li>
-        {%- endfor -%}
-      </ul>
-    {%- endif -%}
+  {%- liquid
+    assign reference_adjustment = 0
+    assign is_cart_drawer = false
+    assign show_discount_entry = settings.show_add_discount_code
+    if section_id == 'cart-drawer-section'
+      assign is_cart_drawer = true
+      assign show_discount_entry = false
+      for item in cart.items
+        capture line_reference
+          render 'presela-cart-line-reference', item: item, cart: cart
+        endcapture
+        assign adjustment = line_reference | plus: 0 | minus: item.original_line_price
+        assign reference_adjustment = reference_adjustment | plus: adjustment
+      endfor
+    endif
+    assign subtotal_before_savings = cart.original_total_price | plus: reference_adjustment
+    assign savings = cart.total_discount | plus: reference_adjustment
+  -%}
+  <div class="cart-totals__original-container cart-primary-typography ps-cart-breakdown">
+    {% if is_cart_drawer %}
+      <div class="cart-totals__item ps-cart-discount-row ps-cart-savings-message">
+        <span>Savings</span>
+        <bdi>{% if savings > 0 %}−{% endif %}{{ savings | money }}</bdi>
+      </div>
+    {% else %}
+      <div class="cart-totals__item"><span>Subtotal</span><bdi>{{ subtotal_before_savings | money }}</bdi></div>
+      {% if savings > 0 %}
+        <div class="cart-totals__item ps-cart-discount-row"><span>Savings</span><bdi>−{{ savings | money }}</bdi></div>
+      {% endif %}
+    {% endif %}
   </div>
-
-  {% if settings.show_cart_note or settings.show_add_discount_code %}
+  {% if settings.show_cart_note or show_discount_entry %}
     <div class="cart-actions">
       {% if settings.show_cart_note %}
         <cart-note style="display: flex;">
@@ -87,10 +88,10 @@
           %}
         </cart-note>
       {% endif %}
-      {% if settings.show_cart_note and settings.show_add_discount_code %}
+      {% if settings.show_cart_note and show_discount_entry %}
         <div class="cart-actions__divider"></div>
       {% endif %}
-      {% if settings.show_add_discount_code %}
+      {% if show_discount_entry %}
         {% liquid
           assign discount_codes = cart.cart_level_discount_applications | where: 'type', 'discount_code' | map: 'title'
           for item in cart.items
@@ -222,12 +223,13 @@
     endif
   -%}
 
+
   <div class="cart-totals__container{% if settings.show_installments %} cart-totals__container--has-installments{% endif %}">
     <span
       class="cart-totals__item cart-totals__total"
       role="status"
     >
-      <span class="cart-totals__total-label cart-primary-typography">{{ 'content.cart_estimated_total' | t }}</span>
+      <span class="cart-totals__total-label cart-primary-typography">Total</span>
       <text-component
         ref="cartTotal"
         value="{{ total_price | strip_html }}"
@@ -239,6 +241,21 @@
         <bdi>{{ total_price }}</bdi>
       </text-component>
     </span>
+    {% if is_cart_drawer %}
+      {% assign ps_has_rat = false %}
+      {% assign ps_rat_fee_amount = 0 %}
+      {% for ps_line in cart.items %}
+        {% if ps_line.product.handle == 'rat-plush' %}{% assign ps_has_rat = true %}{% endif %}
+        {% if ps_line.product.handle == 'rat-shipping-fee' or ps_line.product.handle == 'rat-handling-fee' %}
+          {% assign ps_rat_fee_amount = ps_rat_fee_amount | plus: ps_line.final_line_price %}
+        {% endif %}
+      {% endfor %}
+      {% if ps_has_rat and ps_rat_fee_amount > 0 %}
+        <div class="cart-totals__item cart-primary-typography" style="display:flex;justify-content:space-between;gap:12px;font-size:12px;line-height:1.5;margin-top:4px">
+          <span>Includes shipping &amp; handling</span><span>{{ ps_rat_fee_amount | money }}</span>
+        </div>
+      {% endif %}
+    {% endif %}
     {% if settings.show_installments %}
       <span class="cart-totals__item cart-totals__installments">
         {% form 'cart', cart %}
@@ -246,59 +263,71 @@
         {% endform %}
       </span>
     {% endif %}
+    {% unless section_id == 'cart-drawer-section' %}
     <div class="cart-totals__item cart-totals__tax-note cart-primary-typography">
       {% render 'tax-info', has_discounts_enabled: settings.show_add_discount_code %}
     </div>
+    {% endunless %}
   </div>
 </div>
 
-{% liquid
-  assign ps_membership_checkout_pending = false
-  assign ps_checkout_test_allowed = false
-  if customer and customer.tags contains 'presela-vip-demo'
-    assign ps_checkout_test_allowed = true
-  endif
-  for ps_line in cart.items
-    if ps_line.product.handle == 'presela-vip-membership' and ps_line.selling_plan_allocation == blank
-      assign ps_membership_checkout_pending = true
-    endif
-  endfor
-%}
-{% assign ps_checkout_blocked = false %}
-{% if cart == empty %}
-  {% assign ps_checkout_blocked = true %}
-{% elsif ps_membership_checkout_pending and ps_checkout_test_allowed == false %}
-  {% assign ps_checkout_blocked = true %}
-{% endif %}
+{% assign cart_product_handles = cart.items | map: 'product' | map: 'handle' %}
 <div class="cart__ctas">
-  <button
-    type="submit"
-    id="checkout"
-    class="cart__checkout-button button"
-    name="checkout"
-    {% if ps_checkout_blocked %}
-      disabled
-    {% endif %}
-    form="cart-form"
-  >
-    <span class="button-text">
-      {{ 'content.checkout' | t }}
-    </span>
-  </button>
-
-  {% if additional_checkout_buttons and settings.show_accelerated_checkout_buttons and ps_membership_checkout_pending == false %}
-    <div
-      class="
-        additional-checkout-buttons
-        {% if accelerated_checkout_buttons_layout == 'vertical' %}additional-checkout-buttons--vertical{% endif %}
-      "
+  {% if cart_product_handles contains 'presela-vip-cart-test' %}
+    <p class="cart-primary-typography">Remove the unavailable item to continue to checkout.</p>
+  {% else %}
+    <button
+      type="submit"
+      id="checkout"
+      class="cart__checkout-button button"
+      name="checkout"
+      {% if cart == empty %}
+        disabled
+      {% endif %}
+      form="cart-form"
     >
-      {{ content_for_additional_checkout_buttons }}
-    </div>
+      <span class="button-text">
+        <span class="ps-checkout-lock" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span> SECURE CHECKOUT <span aria-hidden="true">→</span>
+      </span>
+    </button>
+
+    {% liquid
+      assign ps_payment_types = shop.enabled_payment_types
+      if settings.presela_checkout_payment_types != blank
+        assign ps_payment_types = settings.presela_checkout_payment_types | downcase | replace: ' ', '' | split: ',' | uniq
+      endif
+      assign ps_supported_icons = 'visa,master,american_express,discover,diners_club,jcb,maestro,apple_pay,google_pay,paypal' | split: ','
+    %}
+    {% capture ps_payment_icons %}{% for type in ps_payment_types %}{% if ps_supported_icons contains type %}<span class="ps-payment-tile">{{ type | payment_type_svg_tag: class: 'ps-payment-icon' }}</span>{% endif %}{% endfor %}{% endcapture %}
+    {% assign ps_payment_icons = ps_payment_icons | strip %}
+    {% if is_cart_drawer and ps_payment_icons == blank %}
+      {% assign ps_drawer_brands = 'apple_pay|Apple Pay,google_pay|Google Pay,master|Mastercard,visa|Visa,american_express|American Express,discover|Discover,diners_club|Diners Club' | split: ',' %}
+      {% capture ps_payment_icons %}
+        {%- for brand in ps_drawer_brands -%}
+          {%- assign brand_parts = brand | split: '|' -%}
+          {%- assign icon = 'presela-pay-' | append: brand_parts.first | append: '.svg' -%}
+          <span class="ps-payment-tile"><img src="{{ icon | asset_url }}" alt="{{ brand_parts.last | escape }}" width="38" height="24" loading="lazy"></span>
+        {%- endfor -%}
+      {% endcapture %}
+    {% endif %}
+    {% if ps_payment_icons != blank %}<div class="ps-payment ps-checkout-payments" aria-label="Accepted payment methods">{{ ps_payment_icons }}</div>{% endif %}
   {% endif %}
 </div>
 
 {% stylesheet %}
+  .ps-cart-savings-message {
+    margin: 0;
+    padding-block: .15rem;
+    color: #235b43;
+    font-size: .875rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .ps-cart-savings-message bdi {
+    white-space: nowrap;
+  }
+
   .cart-actions {
     display: flex;
     flex-direction: column;

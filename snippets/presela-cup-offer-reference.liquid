@@ -1,0 +1,18 @@
+{%- doc -%}
+  Returns the cup offer's comparison price in presentment currency subunits.
+  @param {variant} variant - The selected variant.
+  @param {string} handle - The offer's product handle.
+  @param {string} currency - Presentment currency ISO code.
+{%- enddoc -%}
+{%- liquid
+  assign comparison = variant.compare_at_price | default: 0
+  if currency == 'USD'
+    case handle
+      when 'holiday-collectible-cups-buy-2'
+        assign comparison = 14999
+      when 'holiday-collectible-cups-buy-3'
+        assign comparison = 17999
+    endcase
+  endif
+  echo comparison
+-%}

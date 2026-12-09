@@ -190,6 +190,19 @@
       "visible_if": "{{ block.settings.slideshow_controls_style == 'thumbnails' or block.settings.slideshow_mobile_controls_style == 'thumbnails' }}"
     },
     {
+      "type": "checkbox",
+      "id": "presela_thumbnail_arrows",
+      "label": "Place arrows next to thumbnails",
+      "default": false,
+      "visible_if": "{{ block.settings.media_presentation == 'carousel' }}"
+    },
+    {
+      "type": "color",
+      "id": "presela_media_background",
+      "label": "Gallery background",
+      "info": "Shown behind product media."
+    },
+    {
       "type": "header",
       "content": "t:content.media"
     },

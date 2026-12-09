@@ -1,3 +1,4 @@
+import { waitForDrawerRender } from '@theme/presela-cart-protection';
 import { Component } from '@theme/component';
 import { StandardEvents } from '@shopify/events';
 import { DrawerOpenEvent } from '@theme/theme-drawer';
@@ -106,12 +107,9 @@ class CartDrawerComponent extends Component {
       event.target instanceof Element ? event.target.closest('dialog:modal') : null
     );
 
-    if (shouldAutoOpen && !sourceModal && !this.#isCartEmpty()) {
-      this.#themeDrawer?.open();
-    }
-
     event.promise
-      ?.then(({ detail }) => {
+      ?.then(async ({ detail }) => {
+        await waitForDrawerRender(event);
         const settle = () => requestAnimationFrame(() => this.#updateStickyState());
 
         if (!shouldAutoOpen || detail?.didError) {
@@ -134,10 +132,6 @@ class CartDrawerComponent extends Component {
         if (error?.name !== 'AbortError') console.warn('[cart-drawer] Event promise rejected:', error);
       });
   };
-
-  #isCartEmpty() {
-    return Boolean(this.querySelector('.cart-drawer--empty'));
-  }
 
   #updateStickyState() {
     const dialog = this.#dialog;

@@ -1,0 +1,50 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<section class="ps-steps" {{ block.shopify_attributes }}>
+  {% if block.settings.eyebrow != blank %}<p class="ps-steps-eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+  {% if block.settings.heading != blank %}<h2>{{ block.settings.heading | escape }}</h2>{% endif %}
+  <ol class="ps-steps-list">
+    {% for i in (1..3) %}
+      {% assign t = 'title_' | append: i %}{% assign x = 'text_' | append: i %}{% assign ic = 'icon_' | append: i %}
+      {% if block.settings[t] != blank %}
+        <li class="ps-step">
+          <div class="ps-step-badge"><i class="{{ block.settings[ic] | escape }}" aria-hidden="true"></i><span class="ps-step-num">{{ forloop.index }}</span></div>
+          <div class="ps-step-copy">
+            <h3>{{ block.settings[t] | escape }}</h3>
+            {% if block.settings[x] != blank %}<p>{{ block.settings[x] | escape }}</p>{% endif %}
+          </div>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ol>
+  {% if block.settings.footer != blank %}<p class="ps-steps-foot"><i class="fa-solid fa-paw" aria-hidden="true"></i> {{ block.settings.footer | escape }}</p>{% endif %}
+</section>
+{% stylesheet %}
+.ps-steps{position:relative;margin:30px 0 10px;padding:26px 18px 22px;border-radius:24px;background:#151515;color:#fff;overflow:hidden;isolation:isolate}
+.ps-steps::before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,106,19,.35),transparent);z-index:-1}
+.ps-steps-eyebrow{margin:0 0 6px;text-align:center;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#ff8a1c!important}
+.ps-steps h2{margin:0 0 20px;text-align:center;font-size:clamp(25px,7vw,32px);line-height:1.05;font-weight:900;letter-spacing:-.03em;color:#fff!important}
+.ps-steps-list{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.ps-steps-list::before{content:"";position:absolute;left:41px;top:42px;bottom:42px;width:2px;background:repeating-linear-gradient(to bottom,#ff6a13 0 6px,transparent 6px 12px)}
+.ps-step{position:relative;display:flex;align-items:center;gap:16px;padding:14px;border-radius:18px;background:#222;border:1px solid #2e2e2e}
+.ps-step-badge{position:relative;flex:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:56px;height:56px;margin:0;padding:0;border-radius:16px;line-height:1;background:linear-gradient(135deg,#ff6a13,#ff9f1c);box-shadow:0 8px 18px rgba(255,106,19,.35);font-size:20px;color:#fff!important}
+.ps-step-badge i{display:block;margin:0;font-size:22px;line-height:1;width:auto;color:#fff!important}
+.ps-step-num{position:absolute;top:-6px;right:-6px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#151515!important;font-size:12px;font-weight:900;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.ps-step-copy h3{margin:0 0 3px;font-size:17px;line-height:1.2;font-weight:800;color:#fff!important}
+.ps-step-copy p{margin:0;font-size:14px;line-height:1.45;color:#cfcfcf!important}
+.ps-steps-foot{margin:18px 0 0;text-align:center;font-size:13.5px;font-weight:700;color:#ffb27a!important}
+.ps-steps-foot i{color:#ff6a13!important;margin-right:4px}
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Play steps",
+  "settings": [
+    {"type":"text","id":"eyebrow","label":"Small heading","default":"So easy"},
+    {"type":"text","id":"heading","label":"Heading","default":"Playtime in 3 steps"},
+    {"type":"header","content":"Step 1"},{"type":"text","id":"icon_1","label":"Icon (Font Awesome class)","default":"fa-solid fa-plug-circle-bolt"},{"type":"text","id":"title_1","label":"Title"},{"type":"text","id":"text_1","label":"Text"},
+    {"type":"header","content":"Step 2"},{"type":"text","id":"icon_2","label":"Icon","default":"fa-solid fa-power-off"},{"type":"text","id":"title_2","label":"Title"},{"type":"text","id":"text_2","label":"Text"},
+    {"type":"header","content":"Step 3"},{"type":"text","id":"icon_3","label":"Icon","default":"fa-solid fa-dog"},{"type":"text","id":"title_3","label":"Title"},{"type":"text","id":"text_3","label":"Text"},
+    {"type":"text","id":"footer","label":"Line at the bottom","default":"No batteries. No setup. Just play."}
+  ],
+  "presets":[{"name":"Play steps"}]
+}
+{% endschema %}

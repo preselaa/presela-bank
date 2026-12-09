@@ -1,0 +1,97 @@
+{% comment %}
+  Simple black money-back guarantee section.
+{% endcomment %}
+
+<section class="presela-money-back" style="--mb-bg: {{ section.settings.background_color | default: '#000000' }}; --mb-text: {{ section.settings.text_color | default: '#ffffff' }};">
+  <div class="presela-money-back__inner">
+    {% if section.settings.heading != blank %}
+      <h2 class="presela-money-back__heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+    {% if section.settings.description != blank %}
+      <p class="presela-money-back__desc">{{ section.settings.description }}</p>
+    {% endif %}
+  </div>
+</section>
+
+{% stylesheet %}
+  .presela-money-back {
+    background: var(--mb-bg);
+    color: var(--mb-text);
+    padding: 32px 16px;
+    text-align: center;
+  }
+  .presela-money-back__inner {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .presela-money-back__heading {
+    font-size: clamp(24px, 5vw, 32px);
+    font-weight: 700;
+    margin: 0 0 12px;
+    line-height: 1.2;
+  }
+  .presela-money-back__desc {
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0;
+    opacity: 0.9;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Money Back Guarantee",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "30-Day Money Back"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "We know you will LOVE our products, but just incase you don't, you can email us!"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    }
+  ],
+  "presets": [
+    {
+      "name": "Money Back Guarantee"
+    }
+  ]
+}
+{% endschema %}
+

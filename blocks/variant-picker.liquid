@@ -5,7 +5,7 @@
   endif
 -%}
 
-{% unless product_resource == blank %}
+{% unless product_resource == blank or product_resource.handle == 'needoh-power-tower' %}
   {% render 'variant-main-picker', product_resource: product_resource, section: section, product: product %}
 {% endunless %}
 

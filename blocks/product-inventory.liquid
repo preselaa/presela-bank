@@ -1,5 +1,6 @@
 {%- liquid
   assign block_settings = block.settings
+  assign product = closest.product
   assign variant = closest.product.selected_or_first_available_variant
   if variant.inventory_management == 'shopify'
     assign inventory_managed = true
@@ -40,6 +41,10 @@
   endif
 -%}
 
+{% if inventory_managed and inventory_quantity <= 0 and inventory_policy == 'continue' and variant.available %}
+  {% assign presela_backorder = true %}
+{% endif %}
+
 {% if block_settings.text_color != blank %}
   {% style %}
     .product-inventory-{{ block.id }} {
@@ -50,34 +55,74 @@
 
 <product-inventory
   class="
-    product-inventory product-inventory-{{ block.id }} spacing-style
+    product-inventory product-inventory-{{ block.id }} spacing-style{% if block_settings.presela_stock_notice %} presela-stock-notice{% endif %}
     {% if block_settings.type_preset != '' %}{{ block_settings.type_preset }}{% endif%}
   "
   style="{% render 'spacing-style', settings: block_settings %}"
   {{ block.shopify_attributes }}
   data-product-id="{{ product.id }}"
+  data-inventory-block-id="{{ block.id }}"
 >
-  <span
-    class="product-inventory__status"
-  >
+  {% if block_settings.presela_stock_notice %}
+    {% liquid
+      assign notice = nil
+      if variant.available and presela_backorder != true
+        if status == 'low'
+          assign notice = block_settings.presela_notice_low
+        elsif status == 'in_stock'
+          assign notice = block_settings.presela_notice_available
+        endif
+      endif
+    %}
+    {% if template.suffix == 'rose-gift-box' or template.suffix == 'pearl-necklace' %}
+      {% if variant.available %}{% assign notice = block_settings.presela_notice_low %}{% endif %}
+    {% endif %}
+    {% if product.handle == 'oval-pendant-necklace' %}
+      {% assign notice = 'LOW STOCK - 17 UNITS LEFT' %}
+    {% endif %}
+    {% if notice != blank %}
+      <div class="presela-inventory-notice" role="status" style="--presela-notice-rule: {{ block_settings.presela_notice_rule }};">
+        <span>{{ notice | escape }}</span>
+      </div>
+    {% endif %}
+  {% elsif block_settings.presela_fulfillment %}
+    <div class="presela-fulfillment" role="status">
+      {% if variant.available and presela_backorder != true %}
+        {% if block_settings.presela_stock_text != blank %}
+          <span><i class="presela-stock-dot" aria-hidden="true"></i>{{ block_settings.presela_stock_text | escape }}</span>
+        {% endif %}
+        {% if variant.requires_shipping and block_settings.presela_dispatch_text != blank %}
+          {% render 'presela-dispatch-label', text: block_settings.presela_dispatch_text %}
+        {% endif %}
+      {% elsif presela_backorder %}
+        <span>{{ block_settings.presela_backorder_text | escape }}</span>
+      {% else %}
+        <span>{{ block_settings.presela_unavailable_text | escape }}</span>
+      {% endif %}
+    </div>
+  {% else %}
     <span
-      class="svg-wrapper product-inventory__icon product-inventory__icon-{{ status }}"
+      class="product-inventory__status"
     >
-      {{ 'icon-inventory.svg' | inline_asset_content }}
+      <span
+        class="svg-wrapper product-inventory__icon product-inventory__icon-{{ status }}"
+      >
+        {{ 'icon-inventory.svg' | inline_asset_content }}
+      </span>
+      <span
+        class="product-inventory__text"
+        id="Inventory-{{ section.id }}"
+        role="status"
+        aria-label="{{ 'accessibility.inventory_status' | t }}"
+      >
+        {%- if show_quantity -%}
+          {{ 'content.inventory_low_stock_show_count' | t: count: inventory_quantity }}
+        {%- else -%}
+          {{- translation_key | t -}}
+        {%- endif -%}
+      </span>
     </span>
-    <span
-      class="product-inventory__text"
-      id="Inventory-{{ section.id }}"
-      role="status"
-      aria-label="{{ 'accessibility.inventory_status' | t }}"
-    >
-      {%- if show_quantity -%}
-        {{ 'content.inventory_low_stock_show_count' | t: count: inventory_quantity }}
-      {%- else -%}
-        {{- translation_key | t -}}
-      {%- endif -%}
-    </span>
-  </span>
+  {% endif %}
 </product-inventory>
 
 {% stylesheet %}
@@ -117,6 +162,44 @@
   "name": "t:names.product_inventory",
   "tag": null,
   "settings": [
+    {"type": "checkbox", "id": "presela_stock_notice", "label": "Use stock notice above options", "default": false},
+    {"type": "text", "id": "presela_notice_low", "label": "Low-stock text", "default": "Limited stock", "visible_if": "{{ block.settings.presela_stock_notice }}"},
+    {"type": "text", "id": "presela_notice_available", "label": "Regular availability text", "default": "Available to order", "visible_if": "{{ block.settings.presela_stock_notice }}"},
+    {"type": "color", "id": "presela_notice_rule", "label": "Stock notice line color", "default": "#BCDCE4", "visible_if": "{{ block.settings.presela_stock_notice }}"},
+    {
+      "type": "checkbox",
+      "id": "presela_fulfillment",
+      "label": "Use inventory and dispatch strip",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "presela_stock_text",
+      "label": "In-stock label",
+      "default": "In stock",
+      "visible_if": "{{ block.settings.presela_fulfillment }}"
+    },
+    {
+      "type": "text",
+      "id": "presela_dispatch_text",
+      "label": "Dispatch text",
+      "default": "Ships out in 1 business day",
+      "visible_if": "{{ block.settings.presela_fulfillment }}"
+    },
+    {
+      "type": "text",
+      "id": "presela_backorder_text",
+      "label": "Backorder label",
+      "default": "Available to order",
+      "visible_if": "{{ block.settings.presela_fulfillment }}"
+    },
+    {
+      "type": "text",
+      "id": "presela_unavailable_text",
+      "label": "Sold-out label",
+      "default": "Out of stock",
+      "visible_if": "{{ block.settings.presela_fulfillment }}"
+    },
     {
       "type": "paragraph",
       "content": "t:content.resource_reference_product_inventory"

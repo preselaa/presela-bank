@@ -1,0 +1,32 @@
+{{ 'presela-pearl.css' | asset_url | stylesheet_tag }}
+<section class="ps-pearl ps-pearl-cta">
+  <div class="ps-pearl__inner">
+    {% render 'presela-pearl-head', s: section.settings %}
+    {%- assign perks = section.settings.perks | split: '|' -%}
+    {%- if section.settings.perks != blank -%}
+      <ul class="ps-pearl-cta__perks">
+        {%- for perk in perks -%}<li>{% render 'presela-pearl-icon', name: 'check', size: 15 %}{{ perk | strip | escape }}</li>{%- endfor -%}
+      </ul>
+    {%- endif -%}
+    {%- if product and product.price > 0 -%}<p class="ps-pearl-cta__price">{{ product.price | money }}{% if product.compare_at_price > product.price %} <s>{{ product.compare_at_price | money }}</s>{% endif %}</p>{%- endif -%}
+    <button type="button" class="ps-pearl__btn" data-ps-pearl-cta>{{ section.settings.button_label | escape }}</button>
+  </div>
+</section>
+<script>
+  (function () {
+    var btn = document.querySelector('#shopify-section-{{ section.id }} [data-ps-pearl-cta]');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var main = document.querySelector('.product-form-buttons .add-to-cart-button, [name="add"]');
+      if (main && !main.disabled) {
+        main.click();
+      } else {
+        var form = document.querySelector('.product-details') || document.querySelector('main');
+        if (form) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  })();
+</script>
+{% schema %}
+{"name":"Pearl: closing CTA","tag":"div","settings":[{"type":"text","id":"eyebrow","label":"Small heading"},{"type":"text","id":"heading","label":"Heading"},{"type":"richtext","id":"text","label":"Text"},{"type":"text","id":"perks","label":"Perks","info":"Separate with |"},{"type":"text","id":"button_label","label":"Button label","default":"Add to cart"}],"presets":[{"name":"Pearl: closing CTA"}]}
+{% endschema %}

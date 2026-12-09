@@ -1,0 +1,74 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "presela-vip-membership",
+      "settings": {
+        "interval": "every 28 days after your first payment",
+        "renewal": "Your first $29.99 payment is due 10 days after you enroll. Membership renews automatically until canceled.",
+        "support_copy": "<p>Use the <a href=\"https://cancel.presela.com\">membership portal</a> to manage or cancel your membership. For help, use the form below and we’ll respond by email.</p>"
+      },
+      "blocks": {
+        "benefit_exclusive": {
+          "type": "benefit",
+          "settings": {
+            "icon": "exclusive",
+            "heading": "VIP Collection",
+            "description": "Sign in with the email associated with your membership.",
+            "link": "/collections/vip-shop",
+            "link_label": "Visit the VIP Collection"
+          }
+        },
+        "benefit_account": {
+          "type": "benefit",
+          "settings": {
+            "icon": "account",
+            "heading": "Membership support",
+            "description": "Manage or cancel your membership online.",
+            "link": "https://cancel.presela.com",
+            "link_label": "Open the membership portal"
+          }
+        },
+        "faq_price": {
+          "type": "question",
+          "settings": {
+            "question": "How does billing work?",
+            "answer": "<p>Presela VIP membership is optional. Your first $29.99 payment is due 10 days after enrollment. After that, you’ll be charged $29.99 every 28 days until you cancel.</p>"
+          }
+        },
+        "faq_access": {
+          "type": "question",
+          "settings": {
+            "question": "Where do existing members go?",
+            "answer": "<p>Open the <a href=\"/collections/vip-shop\">VIP Collection</a> and sign in with the email used for membership access.</p>"
+          }
+        },
+        "faq_cancel": {
+          "type": "question",
+          "settings": {
+            "question": "How do I manage or cancel my membership?",
+            "answer": "<p>Visit the <a href=\"https://cancel.presela.com\">membership portal</a> and use your membership email. If you need help, <a href=\"#vip-cancellation\">contact support</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "benefit_exclusive",
+        "benefit_account",
+        "faq_price",
+        "faq_access",
+        "faq_cancel"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

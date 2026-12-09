@@ -372,6 +372,12 @@ export default class VariantPicker extends Component {
 
           newProduct = this.updateVariantPicker(html);
 
+          if (this.dataset.productHandle === 'cross-chain-18k-gold') {
+            const title = this.closest('.shopify-section')?.querySelector('[data-presela-chain-title]');
+            const updatedTitle = html.querySelector('[data-presela-chain-title]');
+            if (title && updatedTitle) title.textContent = updatedTitle.textContent;
+          }
+
           if (wasSwatchesExpanded) {
             const overflowListAfterMorph = overflowList;
             if (overflowListAfterMorph instanceof OverflowList) {

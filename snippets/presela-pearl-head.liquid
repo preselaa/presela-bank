@@ -1,0 +1,7 @@
+{%- if s.eyebrow != blank or s.heading != blank or s.text != blank -%}
+  <div class="ps-pearl__head">
+    {%- if s.eyebrow != blank -%}<p class="ps-pearl__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+    {%- if s.heading != blank -%}<h2 class="ps-pearl__heading">{{ s.heading | escape }}</h2>{%- endif -%}
+    {%- if s.text != blank -%}<div class="ps-pearl__text">{{ s.text }}</div>{%- endif -%}
+  </div>
+{%- endif -%}

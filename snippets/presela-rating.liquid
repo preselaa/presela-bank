@@ -1,0 +1,24 @@
+{% liquid
+  assign shown_rating = '4.8'
+  assign shown_scale = 5
+  assign shown_count = 964
+  assign rating_meta = product.metafields.reviews.rating.value
+  assign meta_count = product.metafields.reviews.rating_count.value | default: 0 | plus: 0
+  if rating_meta != blank and meta_count > 0
+    assign shown_rating = rating_meta.rating | round: 1
+    assign shown_scale = rating_meta.scale_max | default: 5 | round
+    assign shown_count = meta_count
+  elsif previous_count != blank and previous_count > 0
+    assign shown_count = previous_count
+    if previous_rating != blank
+      assign shown_rating = previous_rating
+    endif
+  endif
+%}
+<div class="ps-rating-row">
+  <span class="ps-rating-stars" aria-hidden="true">{% for i in (1..5) %}<span><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path fill="#fff" d="M12 2.4 14.85 9.1h7.05l-5.7 4.15 2.18 6.7L12 15.8 5.62 19.95l2.18-6.7L2.1 9.1h7.05z"/></svg></span>{% endfor %}</span>
+  <span>{{ shown_rating }}/{{ shown_scale }} · {{ shown_count }} Customer Reviews</span>
+</div>
+<style>
+.ps-rating-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.3;font-size:13px;margin:0 0 2px;color:#222}.ps-rating-row .ps-rating-stars{display:inline-flex;gap:3px;flex:none}.ps-rating-row .ps-rating-stars span{display:grid;place-items:center;width:18px;height:18px;background:#00b67a;border-radius:4px}.ps-rating-row .ps-rating-stars svg{display:block;width:13px;height:13px}
+</style>

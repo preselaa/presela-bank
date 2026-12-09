@@ -1,0 +1,46 @@
+{% comment %}
+  Reindeer gallery section. Only renders on the reindeer product.
+  Enable in theme editor when ready.
+{% endcomment %}
+{% if product.handle contains 'reindeer' or product.handle contains 'mitzy' or product.handle contains 'mitzi' %}
+  <section class="ps-reindeer-gallery" id="ReindeerGallery-{{ section.id }}" {{ section.shopify_attributes }}>
+    <div class="ps-reindeer-gallery__inner">
+      <h2>{{ section.settings.heading | default: 'Meet Mitzy Reindeer' }}</h2>
+      <div class="ps-reindeer-gallery__grid">
+        <img src="{{ 'reindeer-1.jpg' | asset_url }}" alt="Mitzy Reindeer plush held outdoors" loading="lazy" width="600">
+        <img src="{{ 'reindeer-2.jpg' | asset_url }}" alt="Mitzy Reindeer close-up with plant" loading="lazy" width="600">
+        <img src="{{ 'reindeer-3.jpg' | asset_url }}" alt="Mitzy Reindeer on bed" loading="lazy" width="600">
+        <img src="{{ 'reindeer-4.jpg' | asset_url }}" alt="Mitzy Reindeer studio shot" loading="lazy" width="600">
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% stylesheet %}
+.ps-reindeer-gallery{padding:40px 20px;background:#f9f7f4;text-align:center}
+.ps-reindeer-gallery__inner{max-width:900px;margin:0 auto}
+.ps-reindeer-gallery h2{font-size:28px;color:#19376a;margin-bottom:20px}
+.ps-reindeer-gallery__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.ps-reindeer-gallery__grid img{width:100%;height:auto;border-radius:12px;object-fit:cover}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Reindeer gallery (hidden)",
+  "tag": "section",
+  "class": "ps-reindeer-gallery-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Meet Mitzy Reindeer"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Reindeer gallery"
+    }
+  ]
+}
+{% endschema %}

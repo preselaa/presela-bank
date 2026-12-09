@@ -1,0 +1,38 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "16709164393c099f56-1795843788862": {
+      "type": "apps",
+      "blocks": {
+        "11161dbd-4319-4295-8710-e7b7012a9712-1795843788862": {
+          "type": "shopify://apps/track123/blocks/search2/60c49c11-a7c0-49a0-861e-2f84d2f294e6",
+          "settings": {
+            "search_by": "by_order_number_or_by_tracking_number",
+            "time_format": "hh:mm a",
+            "show_estimated_delivery_time": true,
+            "show_carrier_info": true,
+            "show_tracking_number": true,
+            "show_package_info": true,
+            "show_reorder_button": true,
+            "custom_css": ":root {\n  --main-p1: #19376A;\n  --main-p2: #EAF4F8;\n  --text-p1: #142B50;\n  --text-p2: #48576C;\n  --text-p3: #64748B;\n  --background-p1: #FFFFFF;\n  --background-p2: #F4F7FA;\n  --line-p1: #CBD5E1;\n  --line-p2: #DCE5ED;\n}\n.track_form { padding: 12px 0 !important; background: none !important; }\n.track123_form_wrapper, .track123_tab_form_wrapper {\n  max-width: 580px; width: 100%; margin: 0 auto !important;\n  box-sizing: border-box; background: #fff; color: #142B50;\n}\n.track123_track_form_title, h2.track123_title {\n  text-align: center !important; color: #142B50;\n  font-size: clamp(26px, 4vw, 36px); font-weight: 700; margin-bottom: 18px;\n}\n.track123_tab_bar {\n  border-bottom: 1px solid #CBD5E1; color: #142B50;\n  font-size: 16px; margin-bottom: 20px;\n}\n.track123_form_input {\n  box-sizing: border-box; border: 1px solid #CBD5E1 !important;\n  border-radius: 8px !important; min-height: 48px; padding: 12px !important;\n  font-size: 16px; color: #142B50; background: #fff;\n}\n.track123_form_input:focus-visible { outline: 2px solid #19376A; outline-offset: 2px; }\n.track123_form_button {\n  background: #19376A !important; color: #fff !important;\n  border: 1px solid #19376A !important; border-radius: 8px !important;\n  min-height: 52px; padding: 13px 20px; font-size: 16px; font-weight: 600;\n}\n.track123_form_button:hover { background: #10264C !important; }\n.track123_form_button:focus-visible { outline: 2px solid #19376A; outline-offset: 3px; }\n@media(max-width:749px) {\n  .track123_form_wrapper, .track123_tab_form_wrapper { max-width: 100%; }\n  .track123_form_button { width: 100%; }\n}\n"
+          }
+        }
+      },
+      "block_order": [
+        "11161dbd-4319-4295-8710-e7b7012a9712-1795843788862"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "16709164393c099f56-1795843788862"
+  ]
+}

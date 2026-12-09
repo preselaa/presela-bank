@@ -1,0 +1,44 @@
+<section class="ps-vid" {{ block.shopify_attributes }}>
+  {% if block.settings.heading != blank %}<h2>{{ block.settings.heading | escape }}</h2>{% endif %}
+  {% if block.settings.text != blank %}<p class="ps-vid-text">{{ block.settings.text | escape }}</p>{% endif %}
+  <div class="ps-vid-frame">
+    {% if block.settings.video != blank %}
+      {{ block.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, image_size: '900x', class: 'ps-vid-media' }}
+    {% elsif block.settings.video_asset != blank %}
+      <video class="ps-vid-media" src="{{ block.settings.video_asset | asset_url }}"{% if block.settings.poster_asset != blank %} poster="{{ block.settings.poster_asset | asset_url }}"{% endif %} autoplay muted loop playsinline preload="metadata"></video>
+    {% elsif block.settings.video_url != blank %}
+      {% if block.settings.video_url.type == 'youtube' %}
+        <iframe class="ps-vid-media" src="https://www.youtube.com/embed/{{ block.settings.video_url.id }}?autoplay=1&mute=1&loop=1&playlist={{ block.settings.video_url.id }}&playsinline=1&controls=0" title="{{ block.settings.heading | escape }}" allow="autoplay; encrypted-media" loading="lazy"></iframe>
+      {% else %}
+        <iframe class="ps-vid-media" src="https://player.vimeo.com/video/{{ block.settings.video_url.id }}?autoplay=1&muted=1&loop=1&background=1" title="{{ block.settings.heading | escape }}" allow="autoplay" loading="lazy"></iframe>
+      {% endif %}
+    {% else %}
+      <div class="ps-vid-empty">{{ 'hero-apparel-1' | placeholder_svg_tag }}<span>Add a video in the theme editor</span></div>
+    {% endif %}
+  </div>
+</section>
+{% stylesheet %}
+.ps-vid{margin:24px 0;text-align:center;color:#0e0f14}
+.ps-vid h2{margin:0 0 6px;font-size:clamp(26px,7vw,34px);line-height:1.05;font-weight:900;letter-spacing:-.03em;text-transform:uppercase}
+.ps-vid-text{margin:0 auto 14px;max-width:32ch;font-size:15px;line-height:1.5;color:#4a5163}
+.ps-vid-frame{position:relative;overflow:hidden;aspect-ratio:1/1;background:#f3f4f8;border-radius:22px;box-shadow:0 14px 34px rgba(20,25,45,.1)}
+.ps-vid-frame::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:linear-gradient(90deg,#ff2a4d,#ff9f1c,#2bd96b,#29b6ff,#8b5cff,#ff2a8a);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.ps-vid-media{display:block;width:100%;height:100%;object-fit:cover;border:0}
+.ps-vid-media video{width:100%;height:100%;object-fit:cover}
+.ps-vid-empty{position:absolute;inset:0;display:grid;place-items:center;color:#7d8597;font-size:14px}
+.ps-vid-empty svg{position:absolute;inset:0;width:100%;height:100%;opacity:.25;fill:#c9cdd8}
+.ps-vid-empty span{position:relative}
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Video feature",
+  "settings": [
+    {"type":"text","id":"heading","label":"Heading","default":"See it light up"},
+    {"type":"text","id":"text","label":"Text","default":"Neon light bar, glowing screen and big sound in one futuristic truck."},
+    {"type":"video","id":"video","label":"Video (upload)","info":"Plays muted on loop. Vertical (4:5 or 9:16) works best on phones."},
+    {"type":"text","id":"video_asset","label":"Theme video file","info":"Used when no video is uploaded."},{"type":"text","id":"poster_asset","label":"Theme poster file"},
+    {"type":"video_url","id":"video_url","label":"Or YouTube / Vimeo link","accept":["youtube","vimeo"]}
+  ],
+  "presets":[{"name":"Video feature"}]
+}
+{% endschema %}

@@ -1,0 +1,21 @@
+{{ 'presela-sale-banner.css' | asset_url | stylesheet_tag }}
+{% if template.suffix == 'squirrel-dog-toy' %}<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">{% endif %}
+<script type="module" src="{{ 'presela-sale-banner.js' | asset_url }}"></script>
+<presela-sale-banner class="ps-sale">
+  <div class="ps-sale-inner">
+    <a class="ps-sale-copy" href="{{ section.settings.sale_url | default: routes.all_products_collection_url }}">
+      {% if template.suffix == 'squirrel-dog-toy' %}<strong><i class="fa-solid fa-gift" aria-hidden="true"></i> {{ section.settings.heading | remove: '🎄' | remove: '🎅' | remove: '🎁' | strip | escape }}</strong>{% else %}<strong>{{ section.settings.heading | escape }}</strong>{% endif %}
+      <span>{{ section.settings.subheading | escape }}</span>
+    </a>
+    <div class="ps-sale-timer">
+      <div class="ps-sale-clock" role="timer" aria-label="Announcement countdown">
+        <div><b data-ps-hours>01</b><small>HR</small></div>
+        <div><b data-ps-minutes>45</b><small>MIN</small></div>
+        <div><b data-ps-seconds>00</b><small>SEC</small></div>
+      </div>
+    </div>
+  </div>
+</presela-sale-banner>
+{% schema %}
+{"name":"Presela sale countdown","settings":[{"type":"text","id":"heading","label":"Sale heading","default":"VIP BLACK FRIDAY SALE"},{"type":"text","id":"subheading","label":"Sale subheading","default":"Early access · Up to 70% off"},{"type":"text","id":"deadline","label":"Unused legacy deadline"},{"type":"url","id":"sale_url","label":"Sale link"},{"type":"text","id":"evergreen_heading","label":"Unused"},{"type":"text","id":"evergreen_subheading","label":"Unused"}],"presets":[{"name":"Presela sale countdown"}]}
+{% endschema %}

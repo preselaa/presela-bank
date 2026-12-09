@@ -1,0 +1,44 @@
+{{ 'presela-pearl.css' | asset_url | stylesheet_tag }}
+<section class="ps-pearl ps-pearl-delivery{% if section.settings.soft %} ps-pearl--soft{% endif %}">
+  <div class="ps-pearl__inner">
+    {% render 'presela-pearl-head', s: section.settings %}
+    {%- assign steps = section.blocks | where: 'type', 'step' -%}
+    {%- assign cards = section.blocks | where: 'type', 'card' -%}
+    {%- if steps.size > 0 -%}
+      <ol class="ps-pearl-delivery__steps">
+        {%- comment %}<locksmith:7978>{% endcomment -%}
+          {%- assign locksmith_76d6_forloop__size = 0 %}{%- for block in steps -%}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: block, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_76d6_forloop__size = locksmith_76d6_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_76d6_forloop__index = nil -%}
+        {%- comment %}</locksmith:7978>{% endcomment -%}
+        {%- for block in steps -%}
+          {%- comment %}<locksmith:b024>{% endcomment -%}
+            {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: block, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_76d6_forloop__index == nil %}{% assign locksmith_76d6_forloop__index = 1 %}{% assign locksmith_76d6_forloop__index0 = 0 %}{% else %}{% assign locksmith_76d6_forloop__index = locksmith_76d6_forloop__index | plus: 1 %}{% assign locksmith_76d6_forloop__index0 = locksmith_76d6_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_76d6_forloop__index == 1 %}{% assign locksmith_76d6_forloop__first = true %}{% else %}{% assign locksmith_76d6_forloop__first = false %}{% endif %}{% if locksmith_76d6_forloop__index == locksmith_76d6_forloop__size %}{% assign locksmith_76d6_forloop__last = true %}{% else %}{% assign locksmith_76d6_forloop__last = false %}{% endif %}{% assign locksmith_76d6_forloop__rindex = locksmith_76d6_forloop__size | minus: locksmith_76d6_forloop__index | minus: 1 %}{% assign locksmith_76d6_forloop__rindex0 = locksmith_76d6_forloop__size | minus: locksmith_76d6_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
+          {%- comment %}</locksmith:b024>{% endcomment -%}
+          <li class="ps-pearl-delivery__step" {{ block.shopify_attributes }}>
+            <span class="ps-pearl-delivery__dot">{{ locksmith_76d6_forloop__index }}</span>
+            <span>
+              <span class="ps-pearl-delivery__title">{{ block.settings.title | escape }}</span>
+              {%- if block.settings.text != blank -%}<span class="ps-pearl-delivery__desc">{{ block.settings.text | escape }}</span>{%- endif -%}
+            </span>
+          </li>
+        {%- endfor -%}
+      </ol>
+    {%- endif -%}
+    {%- if cards.size > 0 -%}
+      <ul class="ps-pearl-delivery__trust" role="list">
+        {%- for block in cards -%}
+          {%- comment %}<locksmith:f0a9>{% endcomment -%}
+            {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: block, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+          {%- comment %}</locksmith:f0a9>{% endcomment -%}
+          <li class="ps-pearl-delivery__card" {{ block.shopify_attributes }}>
+            {% render 'presela-pearl-icon', name: block.settings.icon, size: 22 %}
+            <strong>{{ block.settings.title | escape }}</strong>
+            {%- if block.settings.text != blank -%}<span>{{ block.settings.text | escape }}</span>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{"name":"Pearl: delivery timeline","tag":"div","settings":[{"type":"text","id":"eyebrow","label":"Small heading"},{"type":"text","id":"heading","label":"Heading"},{"type":"richtext","id":"text","label":"Text"},{"type":"checkbox","id":"soft","label":"Soft blush background","default":true}],"blocks":[{"type":"step","name":"Timeline step","settings":[{"type":"text","id":"title","label":"Title"},{"type":"text","id":"text","label":"Description"}]},{"type":"card","name":"Trust card","settings":[{"type":"select","id":"icon","label":"Icon","options":[{"value":"truck","label":"Truck"},{"value":"shield","label":"Shield"},{"value":"gift","label":"Gift"},{"value":"heart","label":"Heart"},{"value":"star","label":"Star"},{"value":"check","label":"Check"}],"default":"truck"},{"type":"text","id":"title","label":"Title"},{"type":"text","id":"text","label":"Description"}]}],"max_blocks":10,"presets":[{"name":"Pearl: delivery timeline"}]}
+{% endschema %}

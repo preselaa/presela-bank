@@ -1,0 +1,80 @@
+.ps-sale[hidden] { display: none !important; }
+
+.ps-sale {
+  display: block;
+  background: linear-gradient(105deg, #111c32, #19376a);
+  color: #fff;
+  border-bottom: 1px solid #91b6ce;
+  font-family: var(--font-body--family, system-ui), sans-serif;
+}
+
+.ps-sale-inner {
+  max-width: 1440px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px clamp(12px, 4vw, 50px);
+}
+
+.ps-sale-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ps-sale-copy strong {
+  font-family: var(--font-heading--family, system-ui), sans-serif;
+  font-weight: 800;
+  font-size: clamp(15px, 2vw, 24px);
+  letter-spacing: .045em;
+  line-height: 1.16;
+}
+
+.ps-sale-copy span {
+  color: #d4e8f3;
+  font-size: clamp(11px, 1.25vw, 16px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.ps-sale-timer { flex: none; }
+.ps-sale-timer-note { display: none !important; }
+
+.ps-sale-clock {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ps-sale-clock > div {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+}
+
+.ps-sale-clock b {
+  display: grid;
+  place-items: center;
+  min-width: clamp(29px, 4vw, 44px);
+  height: clamp(29px, 4vw, 38px);
+  border: 1px solid #91b6ce99;
+  border-radius: 6px;
+  background: #ffffff12;
+  color: #fff;
+  font-size: clamp(15px, 2vw, 20px);
+  font-weight: 750;
+  line-height: 1;
+}
+
+.ps-sale-clock small {
+  color: #c7dfea;
+  font-size: .5625rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+}

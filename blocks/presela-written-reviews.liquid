@@ -1,0 +1,74 @@
+<section class="presela-written-reviews" style="--ps-review-star: {{ block.settings.star_color }};" aria-labelledby="PreselaReviews-{{ block.id }}" {{ block.shopify_attributes }}>
+  <h2 id="PreselaReviews-{{ block.id }}">{{ block.settings.heading | default: 'Reviews' | escape }}</h2>
+  {% if block.settings.quote != blank %}
+    <figure class="presela-written-reviews__quote">
+      <blockquote class="rte">{{ block.settings.quote }}</blockquote>
+      <figcaption>
+        {% if block.settings.reviewer != blank %}<span>{{ block.settings.reviewer | escape }}</span>{% endif %}
+        <span class="presela-written-reviews__stars" role="img" aria-label="{{ block.settings.rating }} out of 5 stars">
+          {% for index in (1..5) %}
+            {% if index <= block.settings.rating %}<span aria-hidden="true">★</span>{% else %}<span aria-hidden="true">☆</span>{% endif %}
+          {% endfor %}
+        </span>
+      </figcaption>
+    </figure>
+  {% elsif block.settings.reviews_url == blank %}
+    <p>No written reviews to display.</p>
+  {% endif %}
+  {% if block.settings.reviews_url != blank %}
+    <a href="{{ block.settings.reviews_url }}">{{ block.settings.link_label | default: 'Read customer reviews' | escape }}</a>
+  {% endif %}
+</section>
+
+{% stylesheet %}
+  .presela-written-reviews {
+    width: 100%;
+  }
+
+  .presela-written-reviews h2 {
+    margin: 0 0 .5rem;
+    font-size: 1.15rem;
+  }
+
+  .presela-written-reviews__quote {
+    margin: 0 0 .5rem;
+  }
+
+  .presela-written-reviews__quote blockquote {
+    margin: 0;
+    font-style: italic;
+  }
+
+  .presela-written-reviews__quote figcaption {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .6rem;
+    padding-block-start: .55rem;
+    margin-block-start: .55rem;
+    border-block-start: 1px solid var(--ps-border, #D6E7F0);
+    font-size: .875rem;
+  }
+
+  .presela-written-reviews__stars {
+    color: var(--ps-review-star);
+    letter-spacing: .09em;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Presela written reviews",
+  "tag": null,
+  "settings": [
+    {"type": "text", "id": "heading", "label": "Heading", "default": "Reviews"},
+    {"type": "richtext", "id": "quote", "label": "Customer review", "info": "Enter a real review or connect a product metafield."},
+    {"type": "text", "id": "reviewer", "label": "Reviewer name"},
+    {"type": "range", "id": "rating", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5},
+    {"type": "color", "id": "star_color", "label": "Star color", "default": "#A96613"},
+    {"type": "url", "id": "reviews_url", "label": "Link to more reviews"},
+    {"type": "text", "id": "link_label", "label": "Reviews link text", "default": "Read customer reviews"}
+  ],
+  "presets": [{"name": "Presela written reviews"}]
+}
+{% endschema %}

@@ -1,0 +1,34 @@
+{{ 'presela-pearl.css' | asset_url | stylesheet_tag }}
+<section class="ps-pearl ps-pearl-wear ps-pearl--dark">
+  <div class="ps-pearl__inner">
+    {% render 'presela-pearl-head', s: section.settings %}
+    <div class="ps-pearl-wear__layout">
+      {% render 'presela-pearl-media', image: section.settings.image, label: 'Photo: necklace being worn', ratio: '4/5', sizes: '(min-width: 750px) 480px, 100vw' %}
+      <div>
+        {%- if section.blocks.size > 0 -%}
+          <ul class="ps-pearl-wear__features">
+            {%- for block in section.blocks -%}
+              <li class="ps-pearl-wear__feature" {{ block.shopify_attributes }}>{% render 'presela-pearl-icon', name: block.settings.icon, size: 22 %}{{ block.settings.label | escape }}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {%- if section.settings.quote != blank -%}
+          <blockquote class="ps-pearl-wear__quote">
+            <p>“{{ section.settings.quote | escape }}”</p>
+            {%- if section.settings.quote_by != blank -%}<cite>{{ section.settings.quote_by | escape }}</cite>{%- endif -%}
+          </blockquote>
+        {%- endif -%}
+      </div>
+    </div>
+    {%- if section.settings.metal_note != blank -%}
+      <div class="ps-pearl-wear__metal">
+        <span class="ps-pearl-wear__swatch">{%- if section.settings.gold_image != blank -%}{{ section.settings.gold_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: 'Gold' }}{%- else -%}<i class="is-gold" aria-hidden="true"></i>{%- endif -%}<small>Gold</small></span>
+        <span class="ps-pearl-wear__swatch">{%- if section.settings.silver_image != blank -%}{{ section.settings.silver_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: 'Silver' }}{%- else -%}<i class="is-silver" aria-hidden="true"></i>{%- endif -%}<small>Silver</small></span>
+        <p>{{ section.settings.metal_note | escape }}</p>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{"name":"Pearl: everyday wear","tag":"div","settings":[{"type":"text","id":"eyebrow","label":"Small heading"},{"type":"text","id":"heading","label":"Heading"},{"type":"richtext","id":"text","label":"Text"},{"type":"image_picker","id":"image","label":"Image"},{"type":"textarea","id":"quote","label":"Customer quote","info":"Use a real review from your own customers."},{"type":"text","id":"quote_by","label":"Quote attribution"},{"type":"text","id":"metal_note","label":"Gold / silver note"},{"type":"image_picker","id":"gold_image","label":"Gold thumbnail"},{"type":"image_picker","id":"silver_image","label":"Silver thumbnail"}],"blocks":[{"type":"feature","name":"Feature","settings":[{"type":"select","id":"icon","label":"Icon","options":[{"value":"check","label":"Check"},{"value":"shield","label":"Shield"},{"value":"drop","label":"Water drop"},{"value":"leaf","label":"Leaf"},{"value":"sparkle","label":"Sparkle"},{"value":"heart","label":"Heart"}],"default":"check"},{"type":"text","id":"label","label":"Label"}]}],"max_blocks":6,"presets":[{"name":"Pearl: everyday wear"}]}
+{% endschema %}

@@ -1,0 +1,209 @@
+{% liquid
+  assign rat_story_image = section.settings.story_image
+  if rat_story_image == blank and product != blank
+    assign rat_story_image = product.featured_image
+  endif
+%}
+
+<section class="ps-rat-story" aria-labelledby="RatStory-{{ section.id }}">
+  <div class="ps-rat-story__inner">
+    <div class="ps-rat-story__media">
+      {% if rat_story_image != blank %}
+        {% assign rat_image_alt = rat_story_image.alt | default: 'The Chonky Rat plush with its soft fur and little pink paws' %}
+        {{ rat_story_image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '360, 540, 720, 960, 1200, 1400', sizes: '(min-width: 990px) 49vw, (min-width: 750px) 48vw, 92vw', alt: rat_image_alt, class: 'ps-rat-story__image' }}
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag: 'ps-rat-story__placeholder' }}
+      {% endif %}
+    </div>
+    <div class="ps-rat-story__content">
+      <h2 class="ps-rat-story__headline" id="RatStory-{{ section.id }}">
+        <span>{{ section.settings.headline_top | escape }}</span> 
+        <span class="ps-rat-story__headline-bottom">{{ section.settings.headline_bottom | escape }}</span>
+      </h2>
+      <div class="ps-rat-story__intro">{{ section.settings.intro }}</div>
+      <div class="ps-rat-story__features">
+        {% for block in section.blocks %}
+          <article class="ps-rat-story__feature" {{ block.shopify_attributes }}>
+            <svg class="ps-rat-story__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{% case forloop.index %}{% when 1 %}<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>{% when 2 %}<path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/>{% else %}<circle cx="12" cy="12" r="9"/><circle cx="9" cy="8" r="1"/><circle cx="15" cy="8" r="1"/><circle cx="7" cy="13" r="1"/><circle cx="17" cy="13" r="1"/>{% endcase %}</svg>
+            <h3>{{ block.settings.title | escape }}</h3>
+            <p>{{ block.settings.description | escape }}</p>
+            
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.ps-rat-story {
+  padding: clamp(24px, 4vw, 52px) 16px;
+  background: #ffffff;
+  font-family: var(--font-body--family);
+}
+.ps-rat-story__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  align-items: stretch;
+  width: min(100%, 1160px);
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid #d9e5ed;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 15px 36px rgba(25, 55, 106, .07);
+}
+.ps-rat-story__media {
+  min-width: 0;
+  min-height: 520px;
+  background: #eee9e2;
+  overflow: hidden;
+}
+.ps-rat-story__image,
+.ps-rat-story__placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  object-fit: cover;
+  object-position: center;
+}
+.ps-rat-story__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(28px, 4.5vw, 60px);
+  color: #19376a;
+}
+.ps-rat-story__headline {
+  margin: 0 0 22px;
+  color: #19376a;
+  font-family: var(--font-heading--family, var(--font-body--family));
+  font-weight: 800;
+  font-size: clamp(36px, 4.25vw, 61px);
+  line-height: 1.035;
+  letter-spacing: -.048em;
+  text-wrap: balance;
+}
+.ps-rat-story__headline > span {
+  display: block;
+}
+.ps-rat-story__headline-bottom {
+  position: relative;
+}
+.ps-rat-story__headline-bottom::after {
+  content: '';
+  display: block;
+  width: 76px;
+  height: 5px;
+  margin-top: 18px;
+  background: #BCDCE4;
+  border-radius: 2px;
+}
+.ps-rat-story__intro {
+  max-width: 43ch;
+  margin-bottom: 24px;
+  color: #41536a;
+  font-size: clamp(15px, 1.45vw, 17px);
+  line-height: 1.58;
+}
+.ps-rat-story__intro p { margin: 0; }
+.ps-rat-story__features {
+  display: grid;
+  gap: 10px;
+}
+.ps-rat-story__feature {
+  border: 1px solid #dce9f1;
+  border-left: 4px solid #BCDCE4;
+  border-radius: 8px;
+  padding: 13px 15px;
+  background: #f5f9fb;
+}
+.ps-rat-story__feature h3 {
+  margin: 0 0 4px;
+  color: #19376a;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -.02em;
+}
+.ps-rat-story__feature p {
+  margin: 0;
+  color: #44576c;
+  font-size: 14px;
+  line-height: 1.45;
+}
+@media (max-width: 749px) {
+  .ps-rat-story { padding: 18px 14px; }
+  .ps-rat-story__inner { grid-template-columns: minmax(0, 1fr); border-radius: 12px; }
+  .ps-rat-story__media { min-height: 0; }
+  .ps-rat-story__image,
+  .ps-rat-story__placeholder { height: auto; min-height: 0; aspect-ratio: 1.15; object-fit: cover; }
+  .ps-rat-story__content { padding: 25px 21px 28px; }
+  .ps-rat-story__headline { font-size: clamp(35px, 9vw, 45px); margin-bottom: 16px; }
+  .ps-rat-story__headline-bottom::after { margin-top: 12px; height: 4px; }
+  .ps-rat-story__intro { margin-bottom: 21px; font-size: 15px; }
+  .ps-rat-story__feature { padding: 12px 13px; }
+  .ps-rat-story__feature h3 { font-size: 15px; }
+  .ps-rat-story__feature p { font-size: 13px; }
+}
+/* Centered editorial story */
+.ps-rat-story__inner { border:0; box-shadow:none; border-radius:0; align-items:center; }
+.ps-rat-story__media { border-radius:12px; }
+.ps-rat-story__content { text-align:center; align-items:center; }
+.ps-rat-story__headline { font-size:clamp(32px,3.5vw,48px); }
+.ps-rat-story__headline-bottom::after { margin:16px auto 0; width:48px; height:3px; }
+.ps-rat-story__intro { margin:0 auto 18px; }
+.ps-rat-story__features { width:100%; max-width:440px; gap:0; }
+.ps-rat-story__feature { border:0; border-top:1px solid #e2e8ef; border-radius:0; background:transparent; padding:18px 8px; }
+.ps-rat-story__feature:last-child { padding-bottom:0; }
+.ps-rat-story__icon { display:block; width:25px; height:25px; margin:0 auto 8px; color:#19376a; }
+.ps-rat-story__feature h3 { font-size:18px; margin-bottom:5px; }
+.ps-rat-story__feature p { font-size:15px; max-width:36ch; margin:0 auto; }
+.ps-rat-story__colors { display:flex; justify-content:center; gap:22px; margin-top:14px; }
+.ps-rat-story__colors span { display:grid; justify-items:center; gap:5px; font-size:12px; color:#44576c; }
+.ps-rat-story__swatch { width:24px; height:24px; border-radius:50%; border:1px solid #c8cdd2; }
+.ps-rat-story__swatch--brown { background:#998073; }
+.ps-rat-story__swatch--gray { background:#a1a0a5; }
+.ps-rat-story__swatch--white { background:#f2eee5; }
+@media(max-width:749px) {
+.ps-rat-story__content { padding:24px 12px 8px; }
+.ps-rat-story__headline { font-size:clamp(30px,8vw,38px); margin-bottom:15px; }
+.ps-rat-story__feature { padding:16px 8px; }
+.ps-rat-story__feature h3 { font-size:17px; }
+.ps-rat-story__feature p { font-size:14px; }
+}
+.ps-rat-story__headline { white-space:nowrap; font-size:clamp(22px,2.7vw,38px); }
+.ps-rat-story__headline > span { display:inline; }
+.ps-rat-story__headline-bottom::after { display:none; }
+.ps-rat-story__headline::after { content:''; display:block; width:48px; height:3px; background:#BCDCE4; margin:14px auto 0; border-radius:2px; }
+@media(max-width:749px){.ps-rat-story__headline{font-size:clamp(20px,6.4vw,32px);letter-spacing:-.045em;}}
+.ps-rat-story__headline { white-space:nowrap; font-size:clamp(23px,2.7vw,38px); }
+.ps-rat-story__headline > span { display:inline; }
+.ps-rat-story__headline-bottom { position:static; }
+.ps-rat-story__headline-bottom::after { display:none; }
+.ps-rat-story__headline::after { content:''; display:block; width:48px; height:3px; background:#BCDCE4; margin:14px auto 0; border-radius:2px; }
+@media(max-width:749px){ .ps-rat-story__headline { font-size:clamp(19px,6.3vw,32px); letter-spacing:-.045em; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Chonky Rat story",
+  "tag": "section",
+  "settings": [
+    {"type": "image_picker", "id": "story_image", "label": "Lifestyle photo (defaults to product's main photo)"},
+    {"type": "text", "id": "headline_top", "label": "First headline line", "default": "Small paws."},
+    {"type": "text", "id": "headline_bottom", "label": "Second headline line", "default": "Serious chonk."},
+    {"type": "richtext", "id": "intro", "label": "Introduction", "default": "<p>Ridiculously round, unexpectedly lovable, and just the right amount of ridiculous. Meet the plush rat with a squishy belly, soft fur, and tiny pink paws.</p>"}
+  ],
+  "blocks": [
+    {"type": "feature", "name": "Feature", "settings": [
+      {"type": "text", "id": "title", "label": "Heading"},
+      {"type": "textarea", "id": "description", "label": "Description"}
+    ]}
+  ],
+  "max_blocks": 4,
+  "presets": [{"name": "Chonky Rat story"}]
+}
+{% endschema %}

@@ -1,0 +1,623 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "presela_cup_popup_preview": {
+      "type": "presela-cup-popup-preview",
+      "disabled": true,
+      "settings": {}
+    },
+    "main": {
+      "type": "product-information",
+      "blocks": {
+        "disclosures": {
+          "type": "disclosures",
+          "settings": {
+            "heading": "Disclosures",
+            "heading_preset": "h4",
+            "open_by_default": false,
+            "icon": "caret",
+            "disclosure_heading_preset": "h5",
+            "text_color": "",
+            "dividers": true,
+            "divider_color": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "media-gallery": {
+          "type": "_product-media-gallery",
+          "static": true,
+          "settings": {
+            "media_presentation": "carousel",
+            "media_columns": "two",
+            "image_gap": 8,
+            "large_first_image": false,
+            "icons_style": "arrow",
+            "slideshow_controls_style": "thumbnails",
+            "slideshow_mobile_controls_style": "thumbnails",
+            "thumbnail_position": "bottom",
+            "thumbnail_width": 72,
+            "thumbnail_radius": 8,
+            "presela_thumbnail_arrows": false,
+            "presela_media_background": "#ecf5fa",
+            "aspect_ratio": "1",
+            "constrain_to_viewport": false,
+            "media_fit": "cover",
+            "media_radius": 2,
+            "extend_media": false,
+            "zoom": true,
+            "video_loop": false,
+            "hide_variants": false,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "product-details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "details_position": "flex-start",
+            "gap": 17,
+            "sticky_details_desktop": true,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 24,
+            "padding-block-end": 24,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "presela_review_summary": {
+              "type": "custom-liquid",
+              "name": "Customer review stars",
+              "settings": {
+                "custom_liquid": "<style>\n#shopify-section-{{ section.id }} .slideshow-controls__thumbnails {gap:8px;padding:10px 14px 8px;margin-inline:0;}\n#shopify-section-{{ section.id }} .slideshow-controls__thumbnails .slideshow-control {flex:0 0 auto;width:76px;aspect-ratio:1;border-radius:8px;background:#f4f4f4;overflow:hidden;outline:none;border:2px solid transparent;box-sizing:border-box;}\n#shopify-section-{{ section.id }} .slideshow-controls__thumbnails .slideshow-control[aria-selected=\"true\"] {border-color:#19376a;outline:none;}\n#shopify-section-{{ section.id }} .slideshow-controls__thumbnails .slideshow-control:focus-visible {outline:2px solid #19376a;outline-offset:2px;}\n#shopify-section-{{ section.id }} .slideshow-controls__thumbnails .slideshow-control img {width:100%;height:100%;object-fit:contain;border-radius:6px;}\n@media(max-width:749px){#shopify-section-{{ section.id }} .slideshow-controls__thumbnails .slideshow-control {width:calc((100vw - 52px)/4);max-width:105px;}}\n\n#shopify-section-{{ section.id }} .variant-picker .variant-option--buttons {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:100%;min-width:0;}\n#shopify-section-{{ section.id }} .variant-picker .variant-option--buttons legend {font-size:14px;font-weight:700;color:#19376a;margin:0 0 10px;}\n#shopify-section-{{ section.id }} .variant-picker .variant-option--buttons .variant-option__button-label {position:relative;isolation:isolate;display:flex!important;align-items:center;justify-content:center;width:100%!important;min-width:0;max-width:none;min-height:48px;padding:10px 12px!important;border:1px solid #c4d9e4!important;border-radius:9px!important;background:#f2f7fa!important;color:#19376a!important;font-size:15px;font-weight:600;line-height:1.25;box-shadow:none!important;box-sizing:border-box;text-align:center;overflow:hidden;cursor:pointer;}\n#shopify-section-{{ section.id }} .variant-picker .variant-option--buttons .variant-option__button-label__pill {display:none!important;visibility:hidden!important;}\n#shopify-section-{{ section.id }} .variant-picker .variant-option--buttons .variant-option__button-label__text {position:relative!important;z-index:2!important;display:block!important;opacity:1!important;visibility:visible!important;color:#19376a!important;-webkit-text-fill-color:#19376a!important;overflow-wrap:anywhere;pointer-events:none;}\n#shopify-section-{{ section.id }} .variant-picker .variant-option--buttons .variant-option__button-label:has(input:checked) {background:#19376a!important;color:#fff!important;border:1px solid #19376a!important;}\n#shopify-section-{{ section.id }} .variant-picker .variant-option--buttons .variant-option__button-label:has(input:checked) .variant-option__button-label__text {color:#fff!important;-webkit-text-fill-color:#fff!important;}\n#shopify-section-{{ section.id }} .variant-picker .variant-option--buttons .variant-option__button-label:has(input[data-option-available=\"false\"]) {background:#f5f6f7!important;color:#687589!important;border-color:#d7dfe5!important;cursor:not-allowed;}\n#shopify-section-{{ section.id }} .variant-picker .variant-option--buttons .variant-option__button-label:has(input[data-option-available=\"false\"]) .variant-option__button-label__text {color:#687589!important;-webkit-text-fill-color:#687589!important;text-decoration:line-through;}\n#shopify-section-{{ section.id }} .variant-picker .variant-option--buttons .variant-option__button-label:has(input:focus-visible) {outline:2px solid #19376a!important;outline-offset:2px;}\n</style><a href=\"#customer-reviews\" style=\"display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#222;text-decoration:none;font-size:13px;line-height:1.3\"><img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAAAkCAMAAADo18WhAAAASFBMVEX////9//73/fvv+vfd9e2r59NKy6AVvIULuYADt3sCt3sCtnsBtnsBtnoBtnkBtHYAt3sAtnoAtnkAtXkAtXgAtXcAtHYAsXGnnIGpAAADRklEQVR42u3Yy4KjIBBAUTFiCYjpRMH//9MBnzwKi8Us42rSOZPkNkrZaT7UoZfh1byGZaxhUMkMzbqmBTuSH6/5BfwC/neA1lUBOINKZmiGBaQMDZjnqoBlrgooMEMzLCBlSIC0AFaRASUGlSwOGDGWB+QMCRAr56sgA0oMKpmhWR6QMyRA266zmgzwbNFkQJGZZKF4N9GnUM7yALfmjIGVRICy0KIMMKaIAM+a3goiAGF5gFj7pulXQQQUGVQykzG+UgEIywO04Q5Fq44FaOvZrIkA6VmHMZMzrYmAnSmNBuj9kH6V3H98y+MHSQDJIGcM3iJjJmQGZVfAzV4puwLm5bsdfpUY86u+P/b7bhBAM3hi8xwFEOwMSBgP2RnwHYaPdIcQE9+QEMI//gzDNwioYFDJTM66hB0BN3vn7AjQC/DuOFjjDnY+4rDoK+CJGX0FhKwtMUOzPeCZnSvgTlbeIAf3O+W9AiPNoJIZmh0r8Miua0DatX81LWNsf9b9o21evfUmuAZQ1oYMKpmh2XkNPLF7FxrF6kLZ1edPtn5VMtmFdtaUGQSMsTIzNLt2oeNNMRbOAWHF/dEc5sMx8+I5QDCoZOZkU5EFc6DIokEmJ7dU+6+DudNnXQQ6yFI2C3SQEcyM5JuGg0xqfxpdzC4Cm8RyGjbkE2EVY2ESqycGleyaxEqXWDSJRy06hMUB26Q4fhNimEu3EjGbSrcSF2sxZjCmYCrdSoTsO2j8Xsjfa7DtCul5x21pBR4ZVLI7oMiSgJ29YhYFqAW2xeS9Hxjuoyg0QCfMKDTgZi+MmTF4eLE2ZGFAiUUBfpX2zd9vu/ddcBLwzCBkbGcdwgzNwoDgTSMW70LbLbK7QuS2O/Pzz5U0IGJNwoIAzjYmUGbuV3OnD8riAJyFAdsr88lvsNsm7j6yRgIiNmUMIiZ2tnD/hEYCUnadHHGA/hZYNMjcTtuvk7x253OdkkG29t0DA4zpnJkxf9OEhYNse+a7M7W9dD7I5Lt3S6TvO4v+LZGAiOmMQZFNCgnY2RgyjQQUWXINhH8vC1u4Bp4ZVDJDs/Aa+CuweA6M0XdGUhfmQMJKc+CZGZrFkzj8AuSjxt+307+AX8B5/AOqBFu7Up1k+QAAAABJRU5ErkJggg==\" alt=\"\" width=\"96\" height=\"18\" style=\"display:block;width:96px;height:18px;object-fit:contain\"><span>4.8/5 • 1,100+ Customer Reviews</span></a>"
+              },
+              "blocks": {}
+            },
+            "group_icgrde": {
+              "type": "group",
+              "name": "t:names.header",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 9,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "background_color": "",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "text_xpVMaM": {
+                  "type": "text",
+                  "name": "t:names.title",
+                  "settings": {
+                    "text": "<h1>{{ closest.product.title }}</h1>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "h2",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "presela_leopard_intro": {
+                  "type": "presela-leopard-intro",
+                  "settings": {},
+                  "blocks": {}
+                },
+                "price_tVjtKg": {
+                  "type": "price",
+                  "settings": {
+                    "show_sale_price_first": true,
+                    "show_installments": false,
+                    "show_tax_info": false,
+                    "type_preset": "h5",
+                    "width": "100%",
+                    "alignment": "left",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "text_color": "",
+                    "padding-block-start": 4,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_xpVMaM",
+                "presela_leopard_intro",
+                "price_tVjtKg"
+              ]
+            },
+            "presela_stock_line": {
+              "type": "custom-liquid",
+              "name": "Stock availability line",
+              "settings": {
+                "custom_liquid": "<div style=\"display:flex;align-items:center;gap:11px;width:100%;color:#19376a;font-size:13px;font-weight:750;letter-spacing:.025em;line-height:1.3;text-align:center\"><span aria-hidden=\"true\" style=\"height:2px;background:#bed8e4;flex:1\"></span><span>LOW STOCK - 16 UNITS LEFT</span><span aria-hidden=\"true\" style=\"height:2px;background:#bed8e4;flex:1\"></span></div>"
+              },
+              "blocks": {}
+            },
+            "presela_bearista_design": {
+              "type": "variant-picker",
+              "settings": {
+                "variant_style": "buttons",
+                "show_swatches": false,
+                "option_label_text_color": "",
+                "variant_style_class": "custom",
+                "custom_variant_background": "#f2f7fa",
+                "custom_variant_text": "#19376a",
+                "custom_variant_border": "#c4d9e4",
+                "selected_variant_style_class": "custom",
+                "custom_selected_variant_background": "#19376a",
+                "custom_selected_variant_text": "#ffffff",
+                "custom_selected_variant_border": "#19376a",
+                "alignment": "left",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "buy_buttons_eYQEYi": {
+              "type": "buy-buttons",
+              "settings": {
+                "presela_faq_target": true,
+                "presela_full_width": true,
+                "presela_delivery_estimate": true,
+                "presela_delivery_label": "Order now for estimated delivery by:",
+                "presela_delivery_days": 4,
+                "presela_bundle_choices": true,
+                "presela_subscription_choices": false,
+                "presela_bundle_heading": "Choose your quantity",
+                "presela_unit_label": "unit",
+                "presela_units_label": "units",
+                "presela_plan_heading": "Purchase options",
+                "presela_one_time_label": "One-time purchase",
+                "presela_plan_note": "Select a recurring plan only if you want repeat deliveries. Manage or cancel through your subscription portal.",
+                "presela_label_1": "Buy 1",
+                "presela_qty_1": 1,
+                "presela_label_2": "Buy 2",
+                "presela_qty_2": 2,
+                "presela_label_3": "Buy 3",
+                "presela_qty_3": 3,
+                "stacking": false,
+                "text_color": "",
+                "show_pickup_availability": false,
+                "show_physical_stores": true,
+                "gift_card_form": true,
+                "recipient_button_style": "default",
+                "recipient_button_background": "{{ settings.color_palette.background }}",
+                "recipient_button_text": "{{ settings.color_palette.foreground }}",
+                "recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_style": "default",
+                "selected_recipient_button_background": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_text": "{{ settings.color_palette.background }}",
+                "selected_recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "input_style": "default",
+                "input_background_color": "{{ settings.color_palette.background }}",
+                "input_text_color": "{{ settings.color_palette.foreground }}",
+                "input_border_color": "{{ settings.color_palette.foreground }}",
+                "border_width": 1,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "quantity": {
+                  "type": "quantity",
+                  "disabled": true,
+                  "static": true,
+                  "settings": {
+                    "input_style": "default",
+                    "input_background_color": "{{ settings.color_palette.background }}",
+                    "input_text_color": "{{ settings.color_palette.foreground }}",
+                    "input_border_color": "{{ settings.color_palette.foreground }}",
+                    "border_width": 1,
+                    "border_radius": 0
+                  },
+                  "blocks": {}
+                },
+                "add-to-cart": {
+                  "type": "add-to-cart",
+                  "static": true,
+                  "settings": {
+                    "button_label": "",
+                    "style_class": "button-custom",
+                    "custom_button_background": "#19376a",
+                    "custom_button_text": "#ffffff",
+                    "custom_button_border": "#19376a"
+                  },
+                  "blocks": {}
+                },
+                "accelerated-checkout": {
+                  "type": "accelerated-checkout",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                }
+              },
+              "block_order": []
+            },
+            "presela_dispatch_status": {
+              "type": "product-inventory",
+              "name": "Stock and dispatch",
+              "settings": {
+                "presela_stock_notice": false,
+                "presela_notice_low": "Limited stock",
+                "presela_notice_available": "Available to order",
+                "presela_notice_rule": "#bcdce4",
+                "presela_fulfillment": true,
+                "presela_stock_text": "In stock",
+                "presela_dispatch_text": "Ships within 24 hours",
+                "presela_backorder_text": "Available to order",
+                "presela_unavailable_text": "Out of stock",
+                "inventory_threshold": 10,
+                "show_inventory_quantity": true,
+                "text_color": "#19376a",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "presela_payment": {
+              "type": "payment-icons",
+              "name": "Accepted payment icons",
+              "settings": {
+                "presela_color_brands": true,
+                "presela_font_awesome": false,
+                "presela_use_checkout_types": false,
+                "presela_payment_types": "apple_pay,google_pay,master,visa,american_express,discover,diners_club",
+                "presela_payment_tiles": false,
+                "presela_payment_width": 42,
+                "horizontal_alignment": "center",
+                "gap": 10,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "presela_sellout_notice": {
+              "type": "custom-liquid",
+              "name": "Sellout notice",
+              "settings": {
+                "custom_liquid": "{% assign bearista_low_stock = false %}{% assign bearista_sold_out = false %}{% for v in closest.product.variants %}{% unless v.available %}{% assign bearista_sold_out = true %}{% endunless %}{% if v.inventory_management != blank and v.available and v.inventory_policy == 'deny' and v.inventory_quantity > 0 and v.inventory_quantity <= 5 %}{% assign bearista_low_stock = true %}{% endif %}{% endfor %}<aside aria-labelledby=\"presela-bearista-sellout-heading\" style=\"display:grid;grid-template-columns:20px minmax(0,1fr);gap:11px;align-items:start;padding:15px 16px;border:2px dashed #fff;border-radius:8px;background:#fce8e9;color:#171717;font-size:14px;line-height:1.5\"><span aria-hidden=\"true\" style=\"display:grid;place-items:center;width:20px;height:20px;box-sizing:border-box;margin-top:1px;border:2px solid #fff;border-radius:50%;background:#c62347;color:#fff;font-size:13px;font-weight:800;line-height:1\">i</span><div><strong id=\"presela-bearista-sellout-heading\" style=\"display:block;margin-bottom:6px;font-size:16px;font-weight:800;line-height:1.3\">{% if bearista_low_stock %}WARNING: Low Stock Notice{% elsif bearista_sold_out %}WARNING: Limited Availability{% else %}Stock Notice{% endif %}</strong><p style=\"margin:0\">This product sold out 12 times last year.{% if bearista_sold_out %} Some designs are currently sold out.{% endif %} Choose your favorite available design.</p></div></aside>"
+              },
+              "blocks": {}
+            },
+            "presela_product_dropdowns": {
+              "type": "presela-product-dropdowns",
+              "settings": {
+                "show_topic_icons": true,
+                "use_refund_link": false,
+                "title_1": "Description",
+                "use_product_description": true,
+                "answer_1": "",
+                "title_2": "Our Guarantee",
+                "answer_2": "<p>We offer a 30-day money-back guarantee.</p>",
+                "title_3": "Shipping & Delivery",
+                "answer_3": "<p>Ships within 24 hours. Shipping options and estimated delivery are shown at checkout.</p>",
+                "text_color": "#19376a",
+                "divider_color": "#d6e7f0"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "presela_review_summary",
+            "group_icgrde",
+            "presela_stock_line",
+            "presela_bearista_design",
+            "buy_buttons_eYQEYi",
+            "presela_dispatch_status",
+            "presela_payment",
+            "presela_sellout_notice",
+            "presela_product_dropdowns"
+          ]
+        }
+      },
+      "block_order": [
+        "disclosures"
+      ],
+      "settings": {
+        "content_width": "content-center-aligned",
+        "desktop_media_position": "left",
+        "equal_columns": true,
+        "limit_details_width": false,
+        "gap": 44,
+        "enable_sticky_add_to_cart": true,
+        "background_color": "",
+        "padding-block-start": 0,
+        "padding-block-end": 24
+      }
+    },
+    "bearista_clips": {
+      "type": "presela-chain-clips",
+      "settings": {
+        "heading": "Even Cuter in Real Life",
+        "photo_heading": "Even Cuter in Real Life",
+        "video_1": "shopify://files/videos/B2967336-0847-4178-AC71-6BA98F454DF3.mov",
+        "photo_1": "shopify://shop_images/starbucks-bearista-joy-studio.png",
+        "video_2": "shopify://files/videos/-5392137327408727945.mp4",
+        "photo_2": "shopify://shop_images/7d3c203253d0_6004da38-62dd-4efd-bc6d-4aafd5fd24c4.webp",
+        "video_3": "shopify://files/videos/-4967506856218037388.mp4",
+        "photo_3": "shopify://shop_images/4005EF22-A770-405E-82F5-96579284A471.png"
+      }
+    },
+    "bearista_christmas_banner": {
+      "type": "custom-liquid",
+      "name": "Christmas sale banner",
+      "settings": {
+        "custom_liquid": "<style>#shopify-section-{{ section.id }}:has(.presela-holiday-sale-banner) { margin:0; } body:has(.presela-holiday-sale-banner) .presela-chain-clips { margin-bottom:12px; }</style><div class=\"presela-holiday-sale-banner\" style=\"width:100%;max-width:1000px;margin:0 auto;\"><img src=\"https://cdn.shopify.com/s/files/1/0862/3122/0452/files/42ebb4f0dbbd_a_polished_high_contrast_holiday_promotional_bann.png?v=1796359138\" alt=\"Christmas sale: 80% off and free shipping. Sale ends today.\" width=\"1671\" height=\"941\" loading=\"lazy\" style=\"display:block;width:100%;height:auto;\"></div>",
+        "background_color": "",
+        "section_width": "full-width",
+        "padding-block-start": 12,
+        "padding-block-end": 24
+      }
+    },
+    "bearista_quality_marquee": {
+      "type": "custom-liquid",
+      "name": "Moving quality strip",
+      "settings": {
+        "custom_liquid": "<style>\n#shopify-section-{{ section.id }}{overflow:hidden}\n.ps-bearista-marquee{width:100%;overflow:hidden;background:#19376a;color:#fff;padding:18px 0;font-family:var(--font-body--family);font-size:clamp(13px,1.1vw,16px);font-weight:700;letter-spacing:.07em;line-height:1.4;text-transform:uppercase}\n.ps-bearista-marquee__track{display:flex;width:max-content;will-change:transform}\n.ps-bearista-marquee__group{display:flex;align-items:center;flex:none}\n.ps-bearista-marquee__item{display:inline-flex;align-items:center;gap:32px;padding-right:32px;white-space:nowrap}\n.ps-bearista-marquee__star{font-size:18px;line-height:1}\n@media(prefers-reduced-motion:reduce){.ps-bearista-marquee__track{width:100%;will-change:auto}.ps-bearista-marquee__group{width:100%;justify-content:center;flex-wrap:wrap;gap:12px 20px;padding:0 16px}.ps-bearista-marquee__group[aria-hidden=\"true\"],.ps-bearista-marquee__repeat{display:none}.ps-bearista-marquee__item{padding:0;gap:14px;white-space:normal;text-align:center}}\n</style>\n<div class=\"ps-bearista-marquee\" id=\"BearistaMarquee-{{ section.id }}\" role=\"region\" aria-label=\"Professionally made. Heavyweight figure glass. Anything but ordinary.\">\n  <div class=\"ps-bearista-marquee__track\">\n    {% for copy in (1..2) %}\n      <div class=\"ps-bearista-marquee__group\"{% if copy == 2 %} aria-hidden=\"true\"{% endif %}>\n        {% for repeat in (1..2) %}\n          <span class=\"ps-bearista-marquee__item{% if repeat == 2 %} ps-bearista-marquee__repeat{% endif %}\">Professionally Made <span class=\"ps-bearista-marquee__star\" aria-hidden=\"true\">✦</span></span>\n          <span class=\"ps-bearista-marquee__item{% if repeat == 2 %} ps-bearista-marquee__repeat{% endif %}\">Heavyweight Figure Glass <span class=\"ps-bearista-marquee__star\" aria-hidden=\"true\">✦</span></span>\n          <span class=\"ps-bearista-marquee__item{% if repeat == 2 %} ps-bearista-marquee__repeat{% endif %}\">Anything But Ordinary <span class=\"ps-bearista-marquee__star\" aria-hidden=\"true\">✦</span></span>\n        {% endfor %}\n      </div>\n    {% endfor %}\n  </div>\n</div>\n<script>\n(()=>{\n  const root=document.getElementById('BearistaMarquee-{{ section.id }}');\n  if(!root)return;\n  const track=root.querySelector('.ps-bearista-marquee__track');\n  const preference=window.matchMedia('(prefers-reduced-motion: reduce)');\n  let motion;\n  const start=()=>{\n    if(motion)motion.cancel();\n    if(!preference.matches)motion=track.animate([{transform:'translateX(0)'},{transform:'translateX(-50%)'}],{duration:32000,iterations:Infinity,easing:'linear'});\n  };\n  start();\n  preference.addEventListener('change',start);\n})();\n</script>",
+        "background_color": "",
+        "section_width": "full-width",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "presela_leopard_reviews": {
+      "type": "presela-leopard-reviews",
+      "blocks": {
+        "madison": {
+          "type": "review",
+          "settings": {
+            "photo": "natalie",
+            "title": "",
+            "review": "I literally screamed when I saw the little reindeer antlers 😭🎄 Reiny is even cuter in person and I swear this is the most adorable holiday cup I've ever owned!!",
+            "reviewer": "Madison",
+            "purchase_date": "2026-10-04",
+            "rating": 5
+          }
+        },
+        "emily": {
+          "type": "review",
+          "settings": {
+            "photo": "natalie",
+            "title": "",
+            "review": "Got Joy for my sister for Christmas because she's obsessed with snow globes. The little skating bear detail is EVERYTHING and I already know she's going to lose her mind opening this 🥹",
+            "reviewer": "Emily",
+            "purchase_date": "2026-10-10",
+            "rating": 5
+          }
+        },
+        "ashley": {
+          "type": "review",
+          "settings": {
+            "photo": "natalie",
+            "title": "",
+            "review": "Okay I might have a problem because I ended up getting ALL FIVE 😂😭 I couldn't pick a favorite and now they're all sitting on my kitchen shelf looking ridiculously cute. Best holiday purchase ever!!",
+            "reviewer": "Ashley",
+            "purchase_date": "2026-11-01",
+            "rating": 5
+          }
+        },
+        "lauren": {
+          "type": "review",
+          "settings": {
+            "photo": "natalie",
+            "title": "",
+            "review": "WAIT the Bunny one changes color with cold drinks?? 😭 I was already obsessed with the little winter look but that makes it even better. She's seriously the cutest!!",
+            "reviewer": "Lauren",
+            "purchase_date": "2026-10-30",
+            "rating": 5
+          }
+        },
+        "jessica": {
+          "type": "review",
+          "settings": {
+            "photo": "natalie",
+            "title": "",
+            "review": "GOLDIE!!! 💛 I wanted the golden one more than anything and the little gift box hat is just too precious. I'm genuinely so happy to have this one in my collection.",
+            "reviewer": "Jessica",
+            "purchase_date": "2026-11-24",
+            "rating": 5
+          }
+        },
+        "rachel": {
+          "type": "review",
+          "settings": {
+            "photo": "natalie",
+            "title": "",
+            "review": "Not gonna lie, I originally wanted the reindeer but Aspen completely won me over. The little ski goggles are hilarious and adorable at the same time 😂 She's got so much personality!",
+            "reviewer": "Rachel",
+            "purchase_date": "2026-11-11",
+            "rating": 5
+          }
+        }
+      },
+      "block_order": [
+        "madison",
+        "emily",
+        "ashley",
+        "lauren",
+        "jessica",
+        "rachel"
+      ],
+      "settings": {
+        "review_count_label": "",
+        "photo_1": "https://cdn.shopify.com/s/files/1/0862/3122/0452/files/3f648ab35d4e_img_5020.webp?v=1796343319",
+        "photo_2": "https://cdn.shopify.com/s/files/1/0862/3122/0452/files/95c9fcd65d53_img_5021.webp?v=1796343321",
+        "photo_3": "https://cdn.shopify.com/s/files/1/0862/3122/0452/files/a457c7b4f0a2_img_5022.webp?v=1796343311",
+        "photo_4": "https://cdn.shopify.com/s/files/1/0862/3122/0452/files/2c09c7caae88_img_5023.webp?v=1796343165"
+      }
+    },
+    "presela_promise": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<style>\n  #shopify-section-{{ section.id }},\n  #shopify-section-{{ section.id }} > .section {\n    width: 100%;\n    min-width: 0;\n    max-width: 100%;\n  }\n\n  .ps-promise--monkey {\n    width: 100%;\n    max-width: 700px;\n    margin-inline: auto;\n    overflow: hidden;\n    border: 1px solid #d6e7f0;\n    border-radius: 1rem;\n    background: #f5f8fc;\n    color: #142b50;\n    font-family: var(--font-body--family);\n    text-align: center;\n  }\n\n  .ps-promise--monkey .ps-promise__ribbon {\n    padding: .75rem 1rem;\n    background: #19376a;\n    color: #fff;\n    font-size: .8125rem;\n    font-weight: 700;\n    letter-spacing: .12em;\n    line-height: 1.3;\n    text-transform: uppercase;\n  }\n\n  .ps-promise--monkey .ps-promise__body {\n    padding: clamp(1.25rem, 4vw, 2rem);\n  }\n\n  .ps-promise--monkey .ps-promise__header {\n    display: grid;\n    justify-items: center;\n    gap: .625rem;\n    margin-block-end: .875rem;\n  }\n\n  .ps-promise--monkey .ps-promise__shield {\n    display: grid;\n    place-items: center;\n    flex: none;\n    width: 2.625rem;\n    height: 2.625rem;\n    border-radius: .75rem;\n    background: #e4eff8;\n    color: #19376a;\n  }\n\n  .ps-promise--monkey .ps-promise__shield svg {\n    width: 1.375rem;\n    height: 1.375rem;\n  }\n\n  .ps-promise--monkey .ps-promise__tag {\n    padding: .35rem .75rem;\n    border-radius: 999px;\n    background: #e4eff8;\n    color: #19376a;\n    font-size: .875rem;\n    font-weight: 700;\n    line-height: 1.25;\n  }\n\n  .ps-promise--monkey h2 {\n    margin: 0 0 .625rem;\n    color: #142b50;\n    font-family: var(--font-heading--family);\n    font-size: clamp(1.625rem, 4.5vw, 2.25rem);\n    font-weight: 700;\n    line-height: 1.12;\n    letter-spacing: -.035em;\n    text-wrap: balance;\n  }\n\n  .ps-promise--monkey .ps-promise__description {\n    max-width: 54ch;\n    margin: 0 auto;\n    color: #465872;\n    font-size: .9375rem;\n    line-height: 1.6;\n  }\n\n  .ps-promise--monkey .ps-promise__rows {\n    display: grid;\n    gap: .5rem;\n    max-width: 31rem;\n    margin: 1rem auto 0;\n    padding: 0;\n    list-style: none;\n    text-align: start;\n  }\n\n  .ps-promise--monkey .ps-promise__rows li {\n    display: flex;\n    align-items: center;\n    gap: .625rem;\n    padding: .625rem .75rem;\n    border: 1px solid #d6e7f0;\n    border-radius: .625rem;\n    background: #fff;\n    font-size: .875rem;\n    font-weight: 600;\n    line-height: 1.4;\n  }\n\n  .ps-promise--monkey .ps-promise__check {\n    flex: none;\n    width: 1rem;\n    height: 1rem;\n    color: #19376a;\n  }\n\n  .ps-promise--monkey .ps-promise__foot {\n    margin: .625rem 0 0;\n    color: #465872;\n    font-size: .8125rem;\n    line-height: 1.4;\n  }\n</style>\n<section class=\"ps-promise--monkey\" id=\"holiday-bearista-guarantee\" aria-labelledby=\"PromiseHeading-{{ section.id }}\">\n  <div class=\"ps-promise__ribbon\">Our Promise To You</div>\n  <div class=\"ps-promise__body\">\n  <header class=\"ps-promise__header\">\n    <span class=\"ps-promise__shield\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2 3.5 5.5v6.2c0 4.8 3.5 8.1 8.5 10.3 5-2.2 8.5-5.5 8.5-10.3V5.5L12 2Z\"/><path d=\"m8.2 12 2.5 2.5 5.1-5.2\"/></svg></span>\n    <span class=\"ps-promise__tag\">30-Day Money Back Guarantee</span>\n  </header>\n  <h2 id=\"PromiseHeading-{{ section.id }}\">Love It or Your Money Back</h2>\n  <p class=\"ps-promise__description\">We're confident you'll love your purchase. If you're not satisfied, our 30-day money-back guarantee applies in accordance with our return policy.</p>\n  <ul class=\"ps-promise__rows\" role=\"list\">\n    {% assign promise_items = '30-day money-back guarantee|Refunds for eligible returns|Contact our support team for help' | split: '|' %}\n    {% for item in promise_items %}\n      <li>\n        <svg class=\"ps-promise__check\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m3.5 8.2 2.8 2.8 6.2-6.2\"/></svg>\n        {{ item | escape }}\n      </li>\n    {% endfor %}\n  </ul>\n  <p class=\"ps-promise__foot\">Your satisfaction is our priority.</p>\n  </div>\n</section>",
+        "background_color": "",
+        "section_width": "page-width",
+        "padding-block-start": 20,
+        "padding-block-end": 24
+      }
+    },
+    "presela_faq": {
+      "type": "presela-product-faq",
+      "blocks": {
+        "included": {
+          "type": "question",
+          "settings": {
+            "question": "What comes with my order?",
+            "answer": "<p>Your order includes the holiday cup design and quantity you selected. Choose your favorite available design before adding it to your cart.</p>",
+            "open_by_default": false,
+            "policy": "none",
+            "link_text": ""
+          }
+        },
+        "shipping": {
+          "type": "question",
+          "settings": {
+            "question": "When will my order ship?",
+            "answer": "<p>Orders ship within 24 hours. Shipping options and estimated delivery are shown at checkout.</p>",
+            "open_by_default": false,
+            "policy": "shipping",
+            "link_text": "View shipping policy"
+          }
+        },
+        "tracking": {
+          "type": "question",
+          "settings": {
+            "question": "How do I track my order?",
+            "answer": "<p>Check your shipping confirmation for a tracking link. If you need help finding it, use the customer support email below with your order number.</p>",
+            "open_by_default": false,
+            "policy": "none",
+            "link_text": ""
+          }
+        },
+        "returns": {
+          "type": "question",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>We offer a 30-day money-back guarantee.</p>",
+            "open_by_default": false,
+            "policy": "refund",
+            "link_text": "View refund policy"
+          }
+        }
+      },
+      "block_order": [
+        "included",
+        "shipping",
+        "tracking",
+        "returns"
+      ],
+      "settings": {
+        "show_purchase_button": false,
+        "purchase_button_label": "Buy now",
+        "purchase_link": "",
+        "purchase_button_color": "#19376a",
+        "purchase_button_text": "#ffffff",
+        "purchase_shipping_text": "Ships within 24 hours",
+        "eyebrow": "Good to know",
+        "heading": "Before it joins your collection.",
+        "introduction": "",
+        "background": "#f3f8fc",
+        "card_background": "",
+        "border_color": "#d6e7f0",
+        "text_color": "#19376a",
+        "content_width": 860,
+        "padding_top": 48,
+        "padding_bottom": 56
+      }
+    }
+  },
+  "order": [
+    "presela_cup_popup_preview",
+    "main",
+    "bearista_clips",
+    "bearista_christmas_banner",
+    "bearista_quality_marquee",
+    "presela_leopard_reviews",
+    "presela_promise",
+    "presela_faq"
+  ]
+}

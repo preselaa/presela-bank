@@ -109,6 +109,7 @@
             {% for media in thumbnails %}
               <button
                 class="slideshow-control button button-unstyled slideshow-controls__thumbnail"
+                {% if product.handle == '1996-archive-long-sleeve-collection' %}data-archive-media="{{ media.id }}"{% endif %}
                 aria-label="{{ 'accessibility.slide_status' | t: index: forloop.index, length: forloop.length }}"
                 on:click="/select/{{ forloop.index0 }}"
                 style="--aspect-ratio: {% if aspect_ratio == 'adapt' %}{{ media.preview_image.aspect_ratio | default: 1.0 }}{% else %}{{ aspect_ratio }}{% endif %};"

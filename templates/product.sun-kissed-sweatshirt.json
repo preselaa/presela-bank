@@ -1,0 +1,586 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "product-information",
+      "blocks": {
+        "media-gallery": {
+          "type": "_product-media-gallery",
+          "static": true,
+          "settings": {
+            "media_presentation": "carousel",
+            "media_columns": "one",
+            "image_gap": 8,
+            "large_first_image": false,
+            "icons_style": "arrow",
+            "slideshow_controls_style": "thumbnails",
+            "slideshow_mobile_controls_style": "thumbnails",
+            "thumbnail_position": "bottom",
+            "thumbnail_width": 64,
+            "thumbnail_radius": 4,
+            "presela_thumbnail_arrows": false,
+            "presela_media_background": "#ffffff",
+            "aspect_ratio": "adapt",
+            "constrain_to_viewport": true,
+            "media_fit": "contain",
+            "media_radius": 0,
+            "extend_media": false,
+            "zoom": true,
+            "video_loop": false,
+            "hide_variants": false,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "product-details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "details_position": "flex-start",
+            "gap": 4,
+            "sticky_details_desktop": true,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 6,
+            "padding-block-end": 16,
+            "padding-inline-start": 16,
+            "padding-inline-end": 16
+          },
+          "blocks": {
+            "review_carousel": {
+              "type": "custom-liquid",
+              "name": "Swipeable reviews",
+              "settings": {
+                "custom_liquid": "<style>\n.sk-reviews{margin:0 0 14px;padding:0;position:relative}\n.sk-reviews-track{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:0;scrollbar-width:none;-ms-overflow-style:none}\n.sk-reviews-track::-webkit-scrollbar{display:none}\n.sk-review-card{flex:0 0 100%;align-self:flex-start;scroll-snap-align:start;background:#f3f4f6;border-radius:8px;padding:10px 12px 8px;display:flex;gap:10px;align-items:flex-start;box-sizing:border-box}\n.sk-avatar{width:36px;height:36px;border-radius:50%;background:#19376a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;overflow:hidden}\n.sk-avatar img{width:100%;height:100%;object-fit:cover}\n.sk-review-body{flex:1;min-width:0}\n.sk-review-text{font-size:13px;line-height:1.4;color:#222;margin:0 0 6px}\n.sk-review-divider{height:1px;background:#e0e0e0;margin:0 0 6px}\n.sk-review-meta{display:flex;align-items:center;gap:5px;font-size:12px;color:#555}\n.sk-stars{color:#f5b400;letter-spacing:1px;font-size:12px}\n.sk-check{color:#19376a;font-size:12px}\n.sk-name{font-weight:600;color:#111}\n.sk-dots{display:flex;justify-content:center;gap:6px;margin:6px 0 0}\n.sk-dot{width:8px;height:8px;border-radius:50%;background:#d0d0d0;cursor:pointer;border:0;padding:0}\n.sk-dot.active{background:#19376a}\n</style><link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" crossorigin=\"anonymous\" /><div class=\"sk-reviews\"><div class=\"sk-reviews-track\" id=\"skReviewTrack\">\n<div class=\"sk-review-card\"><div class=\"sk-avatar\">K</div><div class=\"sk-review-body\"><p class=\"sk-review-text\">I can't believe I was paying $130 when I could've bought this for $24. The quality feels the same and it looks amazing!</p><div class=\"sk-review-divider\"></div><div class=\"sk-review-meta\"><span class=\"sk-name\">Kayda P.</span><i class=\"fa-solid fa-circle-check sk-check\"></i><span class=\"sk-stars\">★★★★★</span></div></div></div>\n<div class=\"sk-review-card\"><div class=\"sk-avatar\">C</div><div class=\"sk-review-body\"><p class=\"sk-review-text\">The quality is the same as the real one. I literally have both to compare.</p><div class=\"sk-review-divider\"></div><div class=\"sk-review-meta\"><span class=\"sk-name\">Catherine H.</span><i class=\"fa-solid fa-circle-check sk-check\"></i><span class=\"sk-stars\">★★★★★</span></div></div></div>\n<div class=\"sk-review-card\"><div class=\"sk-avatar\">M</div><div class=\"sk-review-body\"><p class=\"sk-review-text\">So soft and the fit is perfect. Already ordered another color!</p><div class=\"sk-review-divider\"></div><div class=\"sk-review-meta\"><span class=\"sk-name\">Mia R.</span><i class=\"fa-solid fa-circle-check sk-check\"></i><span class=\"sk-stars\">★★★★★</span></div></div></div>\n<div class=\"sk-review-card\"><div class=\"sk-avatar\">J</div><div class=\"sk-review-body\"><p class=\"sk-review-text\">Best purchase this year. Super comfortable and looks expensive.</p><div class=\"sk-review-divider\"></div><div class=\"sk-review-meta\"><span class=\"sk-name\">Jordan L.</span><i class=\"fa-solid fa-circle-check sk-check\"></i><span class=\"sk-stars\">★★★★★</span></div></div></div>\n</div><div class=\"sk-dots\" id=\"skReviewDots\"></div></div><script>\n(function(){\n  var track=document.getElementById('skReviewTrack');\n  var dotsEl=document.getElementById('skReviewDots');\n  if(!track||!dotsEl) return;\n  var cards=track.querySelectorAll('.sk-review-card');\n  var dots=[];\n  cards.forEach(function(_,i){\n    var d=document.createElement('button');\n    d.className='sk-dot'+(i===0?' active':'');\n    d.onclick=function(){track.scrollTo({left:i*track.clientWidth,behavior:'smooth'});};\n    dotsEl.appendChild(d);\n    dots.push(d);\n  });\n  track.addEventListener('scroll',function(){\n    var i=Math.round(track.scrollLeft/track.clientWidth);\n    dots.forEach(function(d,n){d.classList.toggle('active',n===i);});\n  });\n})();\n</script>"
+              },
+              "blocks": {}
+            },
+            "flash_sale_banner": {
+              "type": "custom-liquid",
+              "name": "Flash sale banner",
+              "settings": {
+                "custom_liquid": "<div style=\"text-align:center;margin:4px 0 12px\"><span style=\"display:inline-block;border:3px solid #111;color:#111;padding:8px 14px;font-size:15px;font-weight:900;letter-spacing:.04em;line-height:1.2;text-transform:uppercase;background:#ffffff;white-space:nowrap;max-width:100%\">Flash Sale | Sale Ends Today</span></div>"
+              },
+              "blocks": {}
+            },
+            "trustpilot_image": {
+              "type": "custom-liquid",
+              "name": "Trustpilot reviews",
+              "settings": {
+                "custom_liquid": "<div style=\"margin:0 0 4px;text-align:left\"><img src=\"{{ '694f5e8f83f9_trustpilot-50000-customers_4.png' | file_url }}\" alt=\"50k+ Satisfied Customers - Trustpilot\" style=\"max-width:100%;height:auto;display:block;max-height:26px;width:auto\"></div>"
+              },
+              "blocks": {}
+            },
+            "group_title_price": {
+              "type": "group",
+              "name": "Title and price",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 2,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "background_color": "",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "product_title": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h1>{{ closest.product.title }}</h1>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "h2",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "custom_price": {
+                  "type": "custom-liquid",
+                  "name": "Custom price with save",
+                  "settings": {
+                    "custom_liquid": "{%- assign skp = closest.product | default: product -%}{%- assign skv = skp.selected_or_first_available_variant -%}{%- assign sk_has_compare = false -%}{%- if skv.compare_at_price > skv.price -%}{%- assign sk_has_compare = true -%}{%- assign sk_pct = skv.compare_at_price | minus: skv.price | times: 100.0 | divided_by: skv.compare_at_price | round -%}{%- endif -%}<div data-sk-top-price style=\"display:flex;align-items:center;gap:8px;margin:2px 0 2px;flex-wrap:wrap\"><span data-sk-top-now style=\"font-size:28px;font-weight:800;color:#19376a;letter-spacing:-0.5px\">{{ skv.price | money }}</span><s data-sk-top-compare style=\"font-size:15px;color:#999;font-weight:500\"{% unless sk_has_compare %} hidden{% endunless %}>{{ skv.compare_at_price | money }}</s><span data-sk-top-save style=\"background:#19376a;color:#fff;padding:3px 7px;border-radius:4px;font-size:11px;font-weight:700;letter-spacing:0.02em\"{% unless sk_has_compare %} hidden{% endunless %}>SAVE {{ sk_pct }}%</span></div><style>[data-sk-top-price] [hidden]{display:none!important}</style>"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "product_title",
+                "custom_price"
+              ]
+            },
+            "short_benefits": {
+              "type": "custom-liquid",
+              "name": "Short benefits",
+              "settings": {
+                "custom_liquid": "<style>\nbody:has(.sun-kissed-style) .product-details h1{font-size:26px!important;line-height:1.12!important;color:#111!important;letter-spacing:-.6px;margin:0 0 2px}\nbody:has(.sun-kissed-style) .product-information .ps-bundle-grid--stacked .ps-bundle-card{background:#fafafa!important;border:1px solid #d2d2d2!important;border-radius:7px!important;min-height:78px!important;padding:14px 14px!important;color:#111!important;position:relative}\nbody:has(.sun-kissed-style) .product-information .ps-bundle-grid--stacked .ps-bundle-card[aria-pressed=true]{background:#f0f4ff!important;border:2px solid #19376a!important}\nbody:has(.sun-kissed-style) .ps-bundle-card .ps-bundle-radio{border-color:#aaa!important}\nbody:has(.sun-kissed-style) .ps-bundle-card[aria-pressed=true] .ps-bundle-radio{border-color:#19376a!important}\nbody:has(.sun-kissed-style) .ps-bundle-card[aria-pressed=true] .ps-bundle-radio:after{background:#19376a!important}\nbody:has(.sun-kissed-style) .ps-bundle-card .ps-bundle-price,body:has(.sun-kissed-style) .ps-bundle-card strong{color:#111!important}\nbody:has(.sun-kissed-style) .ps-bundle-save{display:none!important}\nbody:has(.sun-kissed-style) .ps-bundle-lowstock{background:#f6dce0!important;color:#971d34!important;padding:2px 7px!important;border-radius:4px!important;font-size:11px!important;font-weight:700!important;margin-left:6px!important}\nbody:has(.sun-kissed-style) .ps-bundle-compare{color:#888!important;font-size:13px!important;margin-left:4px!important}\nbody:has(.sun-kissed-style) .product-information .product-details{color:#111}\nbody:has(.sun-kissed-style) .product-information .product-details .add-to-cart-button{background:#19376a!important;color:white!important}\nbody:has(.sun-kissed-style) .product-information .product-details .ps-bundle-grid{gap:12px!important}\n.sun-kissed-benefits{list-style:none;margin:0 0 8px;padding:0;color:#222;font-size:15.5px;line-height:1.55}\n.sun-kissed-benefits li{display:flex;align-items:center;gap:8px;margin-bottom:2px}\n.sun-kissed-benefits .benefit-icon{font-size:16px;width:22px;text-align:center;flex-shrink:0}\n.early-winter-heading{display:flex;align-items:center;gap:12px;margin:16px 0 6px;font-size:12px;font-weight:700;letter-spacing:.08em;color:#333;text-align:center}\n.early-winter-heading::before,.early-winter-heading::after{content:'';flex:1;height:1px;background:#ccc}\n</style><div class=\"sun-kissed-style\"><ul class=\"sun-kissed-benefits\"><li><span class=\"benefit-icon\">🏁</span> Limited Drops Available!</li><li><span class=\"benefit-icon\">✨</span> Premium Material for Comfort</li><li><span class=\"benefit-icon\">💵</span> 30-Day Money Back Guarantee</li></ul><div class=\"early-winter-heading\">EARLY WINTER SALE – 70% OFF TODAY</div></div>"
+              },
+              "blocks": {}
+            },
+            "variant_picker": {
+              "type": "variant-picker",
+              "settings": {
+                "variant_style": "dropdown",
+                "show_swatches": false,
+                "option_label_text_color": "",
+                "variant_style_class": "default",
+                "custom_variant_background": "{{ settings.color_palette.background }}",
+                "custom_variant_text": "{{ settings.color_palette.foreground }}",
+                "custom_variant_border": "{{ settings.color_palette.foreground }}",
+                "selected_variant_style_class": "default",
+                "custom_selected_variant_background": "{{ settings.color_palette.foreground }}",
+                "custom_selected_variant_text": "{{ settings.color_palette.background }}",
+                "custom_selected_variant_border": "{{ settings.color_palette.foreground }}",
+                "alignment": "left",
+                "padding-block-start": 0,
+                "padding-block-end": 8,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "buy_buttons": {
+              "type": "buy-buttons",
+              "settings": {
+                "presela_faq_target": false,
+                "presela_full_width": true,
+                "presela_delivery_estimate": true,
+                "presela_delivery_label": "Order now for estimated delivery by:",
+                "presela_delivery_days": 6,
+                "presela_bundle_choices": true,
+                "presela_subscription_choices": true,
+                "presela_bundle_heading": "Choose your quantity",
+                "presela_unit_label": "unit",
+                "presela_units_label": "units",
+                "presela_plan_heading": "Purchase options",
+                "presela_one_time_label": "One-time purchase",
+                "presela_plan_note": "Select a recurring plan only if you want repeat deliveries. Manage or cancel through your subscription portal.",
+                "presela_label_1": "Buy 1",
+                "presela_qty_1": 1,
+                "presela_label_2": "Buy 2",
+                "presela_qty_2": 2,
+                "presela_label_3": "Buy 3",
+                "presela_qty_3": 3,
+                "stacking": false,
+                "text_color": "",
+                "show_pickup_availability": false,
+                "show_physical_stores": true,
+                "gift_card_form": true,
+                "recipient_button_style": "default",
+                "recipient_button_background": "{{ settings.color_palette.background }}",
+                "recipient_button_text": "{{ settings.color_palette.foreground }}",
+                "recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_style": "default",
+                "selected_recipient_button_background": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_text": "{{ settings.color_palette.background }}",
+                "selected_recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "input_style": "default",
+                "input_background_color": "{{ settings.color_palette.background }}",
+                "input_text_color": "{{ settings.color_palette.foreground }}",
+                "input_border_color": "{{ settings.color_palette.foreground }}",
+                "border_width": 1,
+                "border_radius": 0,
+                "padding-block-start": 8,
+                "padding-block-end": 4,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "quantity": {
+                  "type": "quantity",
+                  "static": true,
+                  "settings": {
+                    "input_style": "default",
+                    "input_background_color": "{{ settings.color_palette.background }}",
+                    "input_text_color": "{{ settings.color_palette.foreground }}",
+                    "input_border_color": "{{ settings.color_palette.foreground }}",
+                    "border_width": 1,
+                    "border_radius": 0
+                  },
+                  "blocks": {}
+                },
+                "add-to-cart": {
+                  "type": "add-to-cart",
+                  "static": true,
+                  "settings": {
+                    "button_label": "",
+                    "style_class": "button-custom",
+                    "custom_button_background": "#19376a",
+                    "custom_button_text": "#ffffff",
+                    "custom_button_border": "#19376a"
+                  },
+                  "blocks": {}
+                },
+                "accelerated-checkout": {
+                  "type": "accelerated-checkout",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                }
+              },
+              "block_order": []
+            },
+            "payment_icons": {
+              "type": "payment-icons",
+              "settings": {
+                "presela_color_brands": false,
+                "presela_font_awesome": false,
+                "presela_use_checkout_types": false,
+                "presela_payment_types": "apple_pay,google_pay,master,visa,american_express,discover",
+                "presela_payment_tiles": false,
+                "presela_payment_width": 38,
+                "horizontal_alignment": "center",
+                "gap": 8,
+                "padding-block-start": 4,
+                "padding-block-end": 4,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "social_proof": {
+              "type": "custom-liquid",
+              "name": "Social proof",
+              "settings": {
+                "custom_liquid": "<style>\n.presela-bought{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0 10px;font-size:14px;color:#333;font-weight:500}\n.presela-pulse{width:10px;height:10px;background:#e53935;border-radius:50%;position:relative}\n.presela-pulse::after{content:'';position:absolute;inset:-4px;border-radius:50%;background:#e53935;opacity:.6;animation:presela-pulse 1.5s ease-out infinite}\n@keyframes presela-pulse{0%{transform:scale(.8);opacity:.8}100%{transform:scale(1.8);opacity:0}}\n</style><div class=\"presela-bought\"><span class=\"presela-pulse\"></span><span>157 people bought this in the last hour</span></div>"
+              },
+              "blocks": {}
+            },
+            "product_dropdowns": {
+              "type": "presela-product-dropdowns",
+              "settings": {
+                "show_topic_icons": true,
+                "size_guide_image": "",
+                "use_refund_link": false,
+                "title_1": "Size Chart / Product Details",
+                "use_product_description": false,
+                "answer_1": "<p>Our pieces fit true to size — order the size you normally wear. Between sizes? Size up for a relaxed fit or down for a snug one.</p>",
+                "title_2": "Shipping & Processing",
+                "answer_2": "<p>All orders ship within 24 hours. Shipping takes 5 to 8 days for all orders.</p>",
+                "title_3": "Satisfaction Guarantee",
+                "answer_3": "<p>Not completely happy with your order? Simply contact us within 30 days of delivery. We'll help you with the return and refund process. Your satisfaction comes first.</p>",
+                "text_color": "#000000",
+                "divider_color": "#e5e5e5"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "review_carousel",
+            "flash_sale_banner",
+            "trustpilot_image",
+            "group_title_price",
+            "short_benefits",
+            "variant_picker",
+            "buy_buttons",
+            "payment_icons",
+            "social_proof",
+            "product_dropdowns"
+          ]
+        }
+      },
+      "settings": {
+        "content_width": "content-center-aligned",
+        "desktop_media_position": "left",
+        "equal_columns": true,
+        "limit_details_width": false,
+        "gap": 16,
+        "enable_sticky_add_to_cart": true,
+        "background_color": "",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "scrolling_banner": {
+      "type": "presela-scrolling-banner",
+      "settings": {
+        "banner_text": "OUR BIGGEST SALE OF THE YEAR",
+        "background_color": "#000000",
+        "text_color": "#ffffff",
+        "scroll_speed": 18,
+        "padding_top": 8,
+        "padding_bottom": 8
+      }
+    },
+    "video_showcase": {
+      "type": "presela-video-showcase",
+      "blocks": {
+        "video_iWBhyy": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/a3cb7730af1c4eb4bcadd59acb70705e.HD-1080p-7.2Mbps-93980495.mp4"
+          }
+        },
+        "video_QEF4qn": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/218e05754d3f490bab7bf04b548864d5.HD-1080p-7.2Mbps-93980496.mp4"
+          }
+        },
+        "video_eFjKUr": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/copy_9737D0EF-1E1E-444B-A4DB-83AF30FC7710.mov"
+          }
+        }
+      },
+      "block_order": [
+        "video_iWBhyy",
+        "video_QEF4qn",
+        "video_eFjKUr"
+      ],
+      "settings": {
+        "heading_line_1": "The Most Flattering Set",
+        "heading_line_2": "EVERYWHERE",
+        "accent_color": "#19376a",
+        "autoplay_seconds": 2,
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "stacked_reviews": {
+      "type": "presela-stacked-reviews",
+      "blocks": {
+        "r1": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/IMG_5691.jpg",
+            "rating": 5,
+            "title": "Can't beat it",
+            "text": "mine came in!! they feel and look so real which made me love them more!",
+            "author": "Hannah L.",
+            "date": ""
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/IMG_5692.jpg",
+            "rating": 5,
+            "title": "its so perfect!!",
+            "text": "bought it and absolutely fell in love. honestly might buy the other 5 colors lol",
+            "author": "Sarah H.",
+            "date": ""
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/IMG_5693.jpg",
+            "rating": 5,
+            "title": "IT LOOKS SO GOOD",
+            "text": "i bought it and it looks so freaking good!",
+            "author": "Olivia D.",
+            "date": ""
+          }
+        },
+        "r4": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/IMG_5694.jpg",
+            "rating": 5,
+            "title": "IT FITS SO GOOD",
+            "text": "You literally can't beat $24 for a mockneck",
+            "author": "Taylor P.",
+            "date": ""
+          }
+        },
+        "r5": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/IMG_5695.jpg",
+            "rating": 5,
+            "title": "Obsessed!",
+            "text": "I honestly thought it was too good to be true for $24… but wow. The quality is legit. Super soft, fits perfectly, and gives that sporty ‘clean girl’ vibe. I’ve already worn it like 4 times this week.",
+            "author": "Abbie F.",
+            "date": ""
+          }
+        },
+        "r6": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/IMG_5696.jpg",
+            "rating": 5,
+            "title": "",
+            "text": "",
+            "author": "",
+            "date": "",
+            "hidden": true
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6"
+      ],
+      "settings": {
+        "show_summary": true,
+        "rating_value": "4.8",
+        "review_total": 2448,
+        "heading": "Customer Reviews",
+        "bg": "#ffffff",
+        "card_bg": "#f4f4f4",
+        "padding_top": 24,
+        "padding_bottom": 32
+      }
+    },
+    "customer_reviews": {
+      "type": "presela-image-reviews",
+      "disabled": true,
+      "settings": {
+        "heading": "Customer Reviews",
+        "review_count_text": "",
+        "show_stars": false,
+        "initial_visible": 6,
+        "padding_top": 32,
+        "padding_bottom": 32
+      }
+    },
+    "presela_promise": {
+      "type": "custom-liquid",
+      "name": "Our Promise",
+      "settings": {
+        "custom_liquid": "<style>\n#shopify-section-{{ section.id }},#shopify-section-{{ section.id }}>.section{width:100%;min-width:0;max-width:100%}\n.ps-promise{width:100%;max-width:700px;min-width:0;box-sizing:border-box;margin:0 auto;border:1.5px solid #19376a;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#f2f6fc,#fff);color:#19376a;text-align:center}\n.ps-promise *{box-sizing:border-box}\n.ps-promise__ribbon{background:#19376a;color:#fff;font-size:11px;letter-spacing:.22em;font-weight:650;padding:10px 8px;text-transform:uppercase}\n.ps-promise__body{padding:20px 16px 16px}\n.ps-promise__shield{display:grid;place-items:center;margin:0 auto 12px;width:58px;height:58px;border-radius:50%;border:2px dashed #bdd5e9;background:#e7f1fa;color:#19376a}\n.ps-promise__shield svg{width:29px;height:29px}\n.ps-promise__tag{display:inline-block;border-radius:999px;padding:5px 13px;background:#19376a;color:#fff;font-size:11px;font-weight:600}\n.ps-promise h2{font-size:clamp(22px,4.5vw,28px);font-weight:650;line-height:1.2;margin:12px 0 8px;color:#19376a}\n.ps-promise p{font-size:14px;line-height:1.55;margin:0 auto;color:#465872;max-width:550px}\n.ps-promise__rows{display:grid;gap:8px;margin:18px 0 0;padding:0;list-style:none;text-align:left}\n.ps-promise__rows li{display:flex;align-items:center;gap:10px;border:1px solid #dce7f0;border-radius:8px;background:#fff;padding:10px 12px;font-size:13px;line-height:1.4}\n.ps-promise__check{display:grid;place-items:center;background:#19376a;color:#fff;border-radius:5px;width:23px;height:23px;flex:none;font-weight:bold}\n.ps-promise__foot{margin-top:15px!important;font-size:12px!important;font-style:italic}\n.ps-promise__foot a{color:#19376a;text-decoration:underline}\n@media(max-width:600px){.ps-promise__body{padding:16px 12px 14px}.ps-promise__rows{margin-top:14px}.ps-promise__rows li{padding:9px 10px}}\n</style>\n<div class=\"ps-promise\">\n<div class=\"ps-promise__ribbon\">Our Promise To You</div>\n<div class=\"ps-promise__body\">\n<div class=\"ps-promise__shield\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2 3.5 5.5v6.2c0 4.8 3.5 8.1 8.5 10.3 5-2.2 8.5-5.5 8.5-10.3V5.5L12 2Z\"/><path d=\"m8.2 12 2.5 2.5 5.1-5.2\"/></svg></div>\n<span class=\"ps-promise__tag\">30-Day Money Back Guarantee</span>\n<h2>Love It or Your Money Back</h2>\n{% if product.handle == 'leopard-jelly-cat' %}<p>If you don’t love it, send it back within 30 days and we’ll refund you.</p>{% else %}<p>We're confident you'll love your purchase. If you're not satisfied, our 30-day money-back guarantee applies in accordance with our return policy.</p>{% endif %}\n<ul class=\"ps-promise__rows\"><li><span class=\"ps-promise__check\" aria-hidden=\"true\">✓</span>30-day money-back guarantee</li><li><span class=\"ps-promise__check\" aria-hidden=\"true\">✓</span>Refunds for eligible returns</li><li><span class=\"ps-promise__check\" aria-hidden=\"true\">✓</span>Contact our support team for help</li></ul>\n<p class=\"ps-promise__foot\">Your satisfaction is our priority.</p>\n</div></div>",
+        "background_color": "",
+        "section_width": "page-width",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "presela_faq": {
+      "type": "presela-product-faq",
+      "blocks": {
+        "shipping": {
+          "type": "question",
+          "settings": {
+            "question": "When will my order ship?",
+            "answer": "<p>All orders ship within 24 hours. Shipping takes 5 to 8 days for all orders.</p>",
+            "open_by_default": false,
+            "policy": "shipping",
+            "link_text": "View shipping policy"
+          }
+        },
+        "tracking": {
+          "type": "question",
+          "settings": {
+            "question": "How do I track my order?",
+            "answer": "<p>Check your shipping confirmation for a tracking link. If you need help finding it, use the customer support email below with your order number.</p>",
+            "open_by_default": false,
+            "policy": "none",
+            "link_text": ""
+          }
+        },
+        "returns": {
+          "type": "question",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>We offer a 30-day money-back guarantee.</p>",
+            "open_by_default": false,
+            "policy": "refund",
+            "link_text": "View refund policy"
+          }
+        }
+      },
+      "block_order": [
+        "shipping",
+        "tracking",
+        "returns"
+      ],
+      "settings": {
+        "show_purchase_button": true,
+        "purchase_button_label": "Buy now",
+        "purchase_link": "",
+        "purchase_button_color": "#19376a",
+        "purchase_button_text": "#ffffff",
+        "purchase_shipping_text": "Ships within 24 hours",
+        "eyebrow": "",
+        "heading": "Frequently asked questions",
+        "introduction": "",
+        "background": "#f3f8fc",
+        "card_background": "",
+        "border_color": "#d6e7f0",
+        "text_color": "#19376a",
+        "content_width": 860,
+        "padding_top": 48,
+        "padding_bottom": 56
+      }
+    }
+  },
+  "order": [
+    "main",
+    "scrolling_banner",
+    "video_showcase",
+    "stacked_reviews",
+    "customer_reviews",
+    "presela_promise",
+    "presela_faq"
+  ]
+}

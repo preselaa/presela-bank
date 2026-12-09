@@ -67,7 +67,7 @@
           "name": "t:names.button",
           "settings": {
             "label": "Continue shopping",
-            "link": "shopify://collections/all",
+            "link": "shopify://collections/shop",
             "open_in_new_tab": false,
             "style_class": "button",
             "width": "fit-content",
@@ -246,7 +246,7 @@
       },
       "name": "t:names.featured_collection",
       "settings": {
-        "collection": "all",
+        "collection": "shop",
         "layout_type": "grid",
         "carousel_on_mobile": false,
         "max_products": 4,

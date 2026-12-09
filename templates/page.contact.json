@@ -9,16 +9,15 @@
  */
 {
   "sections": {
-    "contact": {
+    "main": {
       "type": "presela-contact",
       "settings": {
-        "address": "<p><strong>Presela LLC</strong><br>30 N Gould St<br>Sheridan, WY 82801<br>United States</p>",
-        "hours": "<p>Every day<br>8 AM – midnight Pacific Time</p>",
+        "hours": "Every day\n8 AM – midnight Pacific Time",
         "phone": "+1 (888) 837-1163"
       }
     }
   },
   "order": [
-    "contact"
+    "main"
   ]
 }
