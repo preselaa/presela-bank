@@ -6,8 +6,7 @@
         "heading": "Gifts they'll actually love.",
         "description": "<p>Fun, thoughtful finds for pet lovers, plush fans, tech lovers and people of faith. Ships fast, backed by our 30-day guarantee.</p>",
         "button_label": "Shop gifts",
-        "button_link": "shopify://collections/gifts",
-        "hero_image": "shopify://shop_images/IMG_5877.jpg"
+        "button_link": "shopify://collections/gifts"
       }
     },
     "gifts_list": {
