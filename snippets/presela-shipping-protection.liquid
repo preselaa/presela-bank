@@ -19,7 +19,7 @@
     <div class="ps-protection-main">
       <span class="ps-protection-icon">{% if ps_protection.featured_image != blank %}{{ ps_protection.featured_image | image_url: width: 144 | image_tag: loading: 'lazy', alt: 'Shipping protection' }}{% else %}<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4 6v5c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>{% endif %}</span>
       <div class="ps-protection-copy"><div class="ps-protection-title"><strong>Shipping Protection</strong><b>{{ ps_variant.price | money }}</b></div><span>Protect your order from loss, damage, or theft in transit.</span></div>
-      <label class="ps-protection-switch"><input type="checkbox" data-protection-toggle aria-label="Add optional shipping protection for {{ ps_variant.price | money | strip_html | escape }}" {% if ps_has_protection or ps_has_merchandise %}checked{% endif %}><span aria-hidden="true"></span></label>
+      <label class="ps-protection-switch"><input type="checkbox" data-protection-toggle aria-label="Add optional shipping protection for {{ ps_variant.price | money | strip_html | escape }}" {% if ps_has_protection %}checked{% endif %}><span aria-hidden="true"></span></label>
     </div>
     {% if ps_protection.description != blank %}<details class="ps-protection-details"><summary>Protection details</summary>{{ ps_protection.description }}</details>{% endif %}
     <p data-protection-error class="ps-protection-error" role="alert" hidden></p>
