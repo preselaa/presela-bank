@@ -26,19 +26,11 @@ class PreselaShippingProtection extends HTMLElement {
   }
 
   selectByDefault(dialog) {
+    // Shipping protection is opt-in only: reflect what is in the cart, never add it automatically.
     if (!this.isConnected) return;
     const input = this.querySelector('[data-protection-toggle]');
     if (!input) return;
-    const inCart = this.dataset.inCart === 'true';
-    if (optedOut) {
-      if (!inCart) input.checked = false;
-      return;
-    }
-    if (!dialog.open) return;
-    if (!input.disabled && !inCart && !this.hasAttribute('data-protection-only')) {
-      input.checked = true;
-      this.change(input, true);
-    }
+    input.checked = this.dataset.inCart === 'true';
   }
 
   async change(input, automatic = false) {
