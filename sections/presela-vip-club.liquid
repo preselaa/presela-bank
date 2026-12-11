@@ -39,7 +39,7 @@
           <input type="hidden" name="id" value="{{ member_variant.id }}">
           <input type="hidden" name="quantity" value="1">
           <input type="hidden" name="selling_plan" value="{{ member_plan.id }}">
-          <label class="ps-vip-consent"><input type="checkbox" name="properties[Membership consent]" value="I agree to $29.99 every 28 days until canceled" required><span>I agree to $29.99 every 28 days until I cancel. <a href="{{ portal_url | escape }}">Manage or cancel membership</a>.</span></label>
+          <label class="ps-vip-consent"><input type="checkbox" name="properties[Membership consent]" value="I agree to $39.99 every 28 days until canceled" required><span>I agree to $39.99 every 28 days until I cancel. <a href="{{ portal_url | escape }}">Manage or cancel membership</a>.</span></label>
           <button type="submit" class="ps-vip-button">Join &amp; Save <span aria-hidden="true">→</span></button>
           <p class="ps-vip-error" role="status" aria-live="polite"></p>
         {% endform %}
@@ -61,7 +61,7 @@
   </div>
   <section class="ps-vip-join-price" aria-label="Membership pricing">
     <p class="ps-vip-kicker">JOIN TODAY</p>
-        <div class="ps-vip-price"><strong>$29.99</strong><span>every 28 days</span></div>
+        <div class="ps-vip-price"><strong>$39.99</strong><span>every 28 days</span></div>
     <p class="ps-vip-renewal">{% if ready %}Renews until canceled. Optional membership.{% else %}Planned membership price. Enrollment has not opened.{% endif %}</p>
 
   </section>
@@ -77,7 +77,7 @@
   <section class="ps-vip-section ps-vip-faq">
     <h2>Frequently asked questions</h2>
     <details><summary>How do I join?</summary><p>{% if ready %}Add the membership to your cart after reviewing the recurring billing terms and complete checkout.{% else %}New enrollment is not available yet.{% endif %}</p></details>
-    <details><summary>Is the membership fee a recurring charge?</summary><p>Yes. Membership is $29.99 every 28 days when enrollment is available, and renews until canceled. Enrollment is optional.</p></details>
+    <details><summary>Is the membership fee a recurring charge?</summary><p>Yes. Membership is $39.99 every 28 days when enrollment is available, and renews until canceled. Enrollment is optional.</p></details>
     <details><summary>How do I access my VIP benefits?</summary><p>Sign in with your active membership email and visit the <a href="{{ vip_url | escape }}">VIP collection</a>.</p></details>
     <details><summary>How do I cancel my membership?</summary><p>Visit the <a href="{{ portal_url | escape }}">membership cancellation page</a> to manage or cancel your membership, or contact customer support.</p></details>
   </section>

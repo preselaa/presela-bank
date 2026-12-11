@@ -29,7 +29,7 @@ async function ensureVip(target, variant, consent) {
     if (lines.length) {
       cart = await requestCart('cart/update.js', { updates: Object.fromEntries(lines.map((l, i) => [l.key, i === 0 ? 1 : 0])), ...sectionFields() });
     } else {
-      await requestCart('cart/add.js', { items: [{ id: variant, quantity: 1, properties: { 'Membership terms': '10-day free trial, then $29.99 USD every 28 days until canceled', 'Subscription consent': consent } }] });
+      await requestCart('cart/add.js', { items: [{ id: variant, quantity: 1, properties: { 'Membership terms': '10-day free trial, then $39.99 USD every 28 days until canceled', 'Subscription consent': consent } }] });
       cart = await requestCart('cart/update.js', { updates: {}, ...sectionFields() });
     }
     if (!cart.items.some((i) => i.variant_id === variant)) throw new Error('VIP not added');
@@ -70,7 +70,7 @@ class PreselaVipOffer extends HTMLElement {
       if (on) {
         setOpt(true);
         await ensureVip(this, this.variant, this.dataset.consent);
-        this.status.textContent = 'Presela VIP (10-day free trial, then $29.99 every 28 days) is in your cart.';
+        this.status.textContent = 'Presela VIP (10-day free trial, then $39.99 every 28 days) is in your cart.';
       } else {
         setOpt(false);
         await removeVip(this, this.variant);
